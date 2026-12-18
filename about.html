@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | RotaKit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">Rota<span>Kit</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="trip.html">Trip Planner</a></li>
+        <li><a href="cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="login.html" id="account-link">Login</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Dark / light mode">🌙</button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>About Us</h1>
+        <p class="muted">Why we started RotaKit.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-grid">
+        <div>
+          <h2 class="section-title">Packing should not be stressful</h2>
+          <p>Every traveller asks the same questions before a trip: Will it rain? Do I need an
+            adapter? How much is the local money worth? RotaKit answers these questions with live
+            data and turns the answers into a packing list.</p>
+          <br>
+          <p>Our Trip Planner checks the weather forecast, the exchange rate, the plug type and the
+            public holidays of your destination. Every product we suggest comes with a clear reason,
+            so you only buy what you really need.</p>
+          <br>
+          <h3>What makes us different</h3>
+          <ul class="feature-list">
+            <li>Packing lists made for your city and your dates</li>
+            <li>Live weather and exchange rates</li>
+            <li>Only useful products, each with a reason</li>
+          </ul>
+        </div>
+
+        <!-- ===== Contact form (with validation) ===== -->
+        <div class="contact-box" id="contact">
+          <h2 class="section-title">Contact Us</h2>
+          <p class="muted" style="margin-bottom:18px">Questions about an order or a product? Write to us.</p>
+
+          <div id="contact-message"></div>
+
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="contact-name">Name</label>
+              <input class="form-control" type="text" id="contact-name">
+              <div class="error-text" id="contact-name-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email</label>
+              <input class="form-control" type="email" id="contact-email">
+              <div class="error-text" id="contact-email-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <select class="form-control" id="contact-subject">
+                <option value="">Choose a subject</option>
+                <option>Order</option>
+                <option>Product question</option>
+                <option>Trip Planner</option>
+                <option>Other</option>
+              </select>
+              <div class="error-text" id="contact-subject-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="contact-text">Message</label>
+              <textarea class="form-control" id="contact-text" rows="5"></textarea>
+              <div class="error-text" id="contact-text-error"></div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span id="year"></span> RotaKit - MIS326 Web Programming Final Project</p>
+      <p>Product photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a> · <a href="about.html#contact">Contact us</a></p>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

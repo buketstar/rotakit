@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RotaKit - travel gear shop that packs your suitcase for you.">
+  <title>RotaKit | Smart Travel Gear</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header / navigation (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">Rota<span>Kit</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="trip.html">Trip Planner</a></li>
+        <li><a href="cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="login.html" id="account-link">Login</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Dark / light mode">🌙</button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero banner ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="greeting hidden" id="greeting"></span>
+          <h1>Tell us where you go.<br>We pack your suitcase.</h1>
+          <p>RotaKit checks the weather, currency and plug type of your destination and
+            prepares a packing list made only for your trip.</p>
+          <div class="hero-buttons">
+            <a href="shop.html" class="btn btn-light">Shop Now</a>
+            <a href="trip.html" class="btn btn-accent">Plan My Trip</a>
+          </div>
+        </div>
+
+        <!-- Quick trip form: sends the city to trip.html -->
+        <form class="hero-card" action="trip.html" method="get">
+          <h3>✈️ Where are you going?</h3>
+          <input class="form-control" type="text" name="city" placeholder="e.g. London, Rome, Tokyo" required>
+          <select class="form-control" name="type" aria-label="Trip type">
+            <option value="city">🏙️ City break</option>
+            <option value="beach">🏖️ Beach</option>
+            <option value="ski">⛷️ Ski / Winter</option>
+            <option value="business">💼 Business</option>
+            <option value="nature">🥾 Nature &amp; Hiking</option>
+          </select>
+          <button class="btn btn-accent btn-block" type="submit">Prepare my suitcase</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Last planned trip (only if the user planned one) ===== -->
+    <div class="container">
+      <div class="last-trip hidden" id="last-trip"></div>
+    </div>
+
+    <!-- ===== How it works ===== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-subtitle">Three steps from "where?" to a ready suitcase.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Enter your trip</h3>
+            <p class="muted">City, start date and number of days.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>We check live data</h3>
+            <p class="muted">Weather forecast, exchange rate, plug type and public holidays.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Get your packing list</h3>
+            <p class="muted">Each item comes with a reason. Add them all to cart in one click.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Featured products ===== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Popular travel gear</h2>
+        <p class="section-subtitle">Most loved items of our travellers.</p>
+        <div class="product-grid" id="featured-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span id="year"></span> RotaKit - MIS326 Web Programming Final Project</p>
+      <p>Product photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a> · <a href="about.html#contact">Contact us</a></p>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

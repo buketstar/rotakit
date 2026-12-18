@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | RotaKit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">Rota<span>Kit</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="trip.html">Trip Planner</a></li>
+        <li><a href="cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="login.html" id="account-link">Login</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Dark / light mode">🌙</button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Shop</h1>
+        <p class="muted">Everything you need for your next trip.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container shop-layout">
+
+        <!-- ===== Filters ===== -->
+        <aside class="filters">
+          <h3>Filters</h3>
+
+          <div class="form-group">
+            <label for="search">Search</label>
+            <input class="form-control" type="search" id="search" placeholder="Product name...">
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select class="form-control" id="category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Price (₺)</label>
+            <div class="price-row">
+              <input class="form-control" type="number" id="min-price" placeholder="Min" min="0">
+              <input class="form-control" type="number" id="max-price" placeholder="Max" min="0">
+            </div>
+          </div>
+
+          <button class="btn btn-outline btn-block" id="clear-filters">Clear filters</button>
+        </aside>
+
+        <!-- ===== Products ===== -->
+        <div>
+          <div class="shop-toolbar">
+            <p class="muted" id="result-count"></p>
+            <select class="form-control" id="sort">
+              <option value="default">Sort: Recommended</option>
+              <option value="price-asc">Price: Low to high</option>
+              <option value="price-desc">Price: High to low</option>
+              <option value="rating">Best rated</option>
+            </select>
+          </div>
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span id="year"></span> RotaKit - MIS326 Web Programming Final Project</p>
+      <p>Product photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a> · <a href="about.html#contact">Contact us</a></p>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

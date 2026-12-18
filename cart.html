@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | RotaKit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">Rota<span>Kit</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="trip.html">Trip Planner</a></li>
+        <li><a href="cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="login.html" id="account-link">Login</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Dark / light mode">🌙</button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Your Cart</h1>
+        <p class="muted">Check your items before checkout.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cart-layout">
+        <!-- Cart items are drawn here by cart.js -->
+        <div id="cart-items"></div>
+
+        <aside class="summary-box" id="summary">
+          <h3 style="margin-bottom:16px">Order summary</h3>
+          <div class="summary-row"><span>Subtotal</span><span id="subtotal">0</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="shipping">0</span></div>
+          <p class="muted" id="shipping-note" style="font-size:0.85rem;margin-bottom:10px"></p>
+          <div class="summary-row total"><span>Total</span><span id="total">0</span></div>
+
+          <!-- API: Frankfurter exchange rates -->
+          <div class="form-group" style="margin-top:14px">
+            <label for="currency">Show total in</label>
+            <select class="form-control" id="currency">
+              <option value="TRY">₺ Turkish Lira</option>
+              <option value="EUR">€ Euro</option>
+              <option value="USD">$ US Dollar</option>
+              <option value="GBP">£ British Pound</option>
+            </select>
+          </div>
+          <div class="converted hidden" id="converted"></div>
+
+          <button class="btn btn-accent btn-block" id="checkout-btn">Complete Order</button>
+          <div id="order-message" style="margin-top:12px"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© <span id="year"></span> RotaKit - MIS326 Web Programming Final Project</p>
+      <p>Product photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a> · <a href="about.html#contact">Contact us</a></p>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
