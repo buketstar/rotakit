@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return `
       <article class="trip-tile">
-        <div class="trip-tile-photo" style="background-image:url('${tripPhoto(trip.types)}')">
+        <div class="trip-tile-photo" style="background-image:url('${tripPhoto(trip.types, trip.city)}')">
           <img class="trip-tile-flag" src="${flagURL(trip.countryCode)}" alt="Flag of ${trip.country}">
           ${story && story.shared ? `<span class="trip-tile-status">${icon("users")} Shared</span>` : ""}
           <button class="trip-tile-delete" data-action="delete" data-id="${trip.id}" title="Delete trip" aria-label="Delete trip">${icon("trash-2")}</button>
@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
 
     const { overlay, close } = openSheet(`
-      <div class="sheet-cover" style="background-image:url('${tripPhoto(trip.types)}')">
+      <div class="sheet-cover" style="background-image:url('${tripPhoto(trip.types, trip.city)}')">
         <img src="${flagURL(trip.countryCode)}" alt="">
         <div>
           <h2>How was ${trip.city}?</h2>

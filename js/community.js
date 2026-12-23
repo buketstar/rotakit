@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return `
       <article class="story-card">
-        <div class="story-photo" style="background-image:url('${tripPhoto(story.types)}')">
+        <div class="story-photo" style="background-image:url('${tripPhoto(story.types, story.city)}')">
           <div class="story-place">
             <img src="${flagURL(story.countryCode)}" alt="">
             <div><h3>${escapeHTML(story.city)}</h3><span>${escapeHTML(story.country)} · ${story.days} days</span></div>
