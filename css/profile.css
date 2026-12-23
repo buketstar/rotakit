@@ -793,119 +793,75 @@
   margin: 0;
 }
 
-/* Numbers under the title: one glass card with three cells and the flags */
-.stat-panel {
-  margin-top: 28px;
-  max-width: 480px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-body.dark .stat-panel {
-  background: rgba(44, 44, 46, 0.72);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.stat-cells {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.stat-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 18px 20px;
-}
-
-.stat-cell + .stat-cell {
-  border-left: 1px solid rgba(128, 128, 128, 0.18);
-}
-
-.stat-icon {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin-bottom: 8px;
-  border-radius: 10px;
-}
-
-.stat-icon .icon {
-  width: 18px;
-  height: 18px;
-}
-
-.stat-icon.blue {
-  background: rgba(0, 113, 227, 0.12);
-  color: #0071e3;
-}
-
-.stat-icon.purple {
-  background: rgba(175, 82, 222, 0.12);
-  color: #af52de;
-}
-
-.stat-icon.green {
-  background: rgba(52, 199, 89, 0.14);
-  color: #28a745;
-}
-
-.stat-cell strong {
-  font-size: 1.9rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-cell small {
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.stat-flags {
+/* Under the title: two buttons and the travellers who shared */
+.hero-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  border-top: 1px solid rgba(128, 128, 128, 0.18);
-  font-size: 0.9rem;
-  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 30px;
 }
 
-.stat-flags strong {
-  color: var(--text);
+.hero-actions .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  font-size: 1rem;
 }
 
-/* Overlapping round flags */
-.flag-circles {
-  display: flex;
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.flag-circles img {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--surface);
-  margin-left: -8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+.hero-link .icon {
+  transform: rotate(90deg); /* arrow points down to the stories */
   transition: transform 0.2s;
 }
 
-.flag-circles img:first-child {
+.hero-link:hover .icon {
+  transform: rotate(90deg) translateX(3px);
+}
+
+.hero-people {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hero-people strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.hero-people .avatar-stack .story-avatar {
+  width: 36px;
+  height: 36px;
+  margin-left: -10px;
+  border: 3px solid var(--bg);
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+
+.hero-people .avatar-stack .story-avatar:first-child {
   margin-left: 0;
 }
 
-.flag-circles img:hover {
+.hero-people .avatar-stack .story-avatar:hover {
   transform: translateY(-3px);
+}
+
+/* The stories section does not hide under the fixed menu after the jump */
+#stories {
+  scroll-margin-top: 70px;
 }
 
 /* Featured stories: cards that can be turned like a deck */
@@ -2011,14 +1967,6 @@ body.dark .stat-panel {
     opacity: 0;
     pointer-events: none;
     transform: translateX(-50%) scale(0.9);
-  }
-
-  .stat-cell {
-    padding: 14px;
-  }
-
-  .stat-cell strong {
-    font-size: 1.5rem;
   }
 
   .detail-photo {

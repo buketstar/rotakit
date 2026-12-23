@@ -65,50 +65,25 @@ document.addEventListener("DOMContentLoaded", () => {
     return { story: fans[0], text: firstSentence(fans[0].text) }; // no sentence names it
   }
 
-  // ---------- Numbers and flags under the title ----------
+  // ---------- Travellers who shared, under the title ----------
+  // Avatars of the newest travellers and a sentence with their names:
+  // "Elif, Mert, Zeynep and 2 others shared trips to 6 countries"
   function renderStats() {
-    const countries = [...new Set(stories.map((story) => story.countryCode))];
-    const travellers = new Set(stories.map((story) => story.uid)).size;
-    const items = stories.reduce((sum, story) => sum + story.items.length, 0);
+    const newest = [...stories].sort((a, b) => b.createdAt.seconds - a.createdAt.seconds);
+    const people = newest.filter((story, index) => newest.findIndex((other) => other.uid === story.uid) === index);
+    const countries = new Set(stories.map((story) => story.countryCode)).size;
+    if (people.length === 0) return;
 
-    // [number, label, icon, colour class]
-    const cells = [
-      [stories.length, stories.length === 1 ? "Story" : "Stories", "book-open", "blue"],
-      [travellers, travellers === 1 ? "Traveller" : "Travellers", "users", "purple"],
-      [items, "Items reviewed", "package", "green"],
-    ];
+    const names = people.slice(0, 3).map((story) => escapeHTML(story.name));
+    const others = people.length - names.length;
+    let who = names.join(", ");
+    if (others > 0) who += ` and ${others} ${others === 1 ? "other" : "others"}`;
 
-    const panel = document.getElementById("community-stats");
-    panel.innerHTML = `
-      <div class="stat-cells">
-        ${cells
-          .map(([value, label, iconName, colour]) => `
-            <div class="stat-cell">
-              <span class="stat-icon ${colour}">${icon(iconName)}</span>
-              <strong data-count="${value}">0</strong>
-              <small>${label}</small>
-            </div>`)
-          .join("")}
-      </div>
-      <div class="stat-flags">
-        <div class="flag-circles">
-          ${countries.map((code) => `<img src="${flagURL(code)}" alt="" title="${code}">`).join("")}
-        </div>
-        <span>Trips to <strong>${countries.length}</strong> ${countries.length === 1 ? "country" : "countries"}</span>
-      </div>`;
-    panel.classList.remove("hidden");
-
-    // Numbers count up from 0 in about 0.8 seconds
-    panel.querySelectorAll("[data-count]").forEach((number) => {
-      const target = Number(number.dataset.count);
-      const start = performance.now();
-      function step(now) {
-        const progress = Math.min(1, (now - start) / 800);
-        number.textContent = Math.round(target * progress);
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
+    const box = document.getElementById("community-people");
+    box.innerHTML = `
+      <span class="avatar-stack">${fanAvatars(people, 5)}</span>
+      <span><strong>${who}</strong> shared trips to ${countries} ${countries === 1 ? "country" : "countries"}</span>`;
+    box.classList.remove("hidden");
   }
 
   // ---------- Photo of a story: the traveller's own photo, or one of ours ----------
@@ -279,10 +254,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${escapeHTML(names[0])}, ${escapeHTML(names[1])} +${names.length - 2} found it useful`;
   }
 
-  function fanAvatars(fans) {
+  function fanAvatars(fans, max = 3) {
     const unique = fans.filter((story, index) => fans.findIndex((other) => other.uid === story.uid) === index);
     return unique
-      .slice(0, 3)
+      .slice(0, max)
       .map((story) => `<span class="story-avatar" style="background:${escapeHTML(story.color)}">${escapeHTML(story.name.charAt(0).toUpperCase())}</span>`)
       .join("");
   }
