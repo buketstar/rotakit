@@ -6,43 +6,54 @@
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("product-grid");
   const searchInput = document.getElementById("search");
-  const categoryBox = document.getElementById("category-chips");
+  const categorySelect = document.getElementById("category");
   const priceSelect = document.getElementById("price");
   const sortSelect = document.getElementById("sort");
   const resultCount = document.getElementById("result-count");
-  const clearButton = document.getElementById("clear-filters");
+  const tagBox = document.getElementById("active-filters");
 
-  // The current filter choices
-  let category = "all";
-  let min = 0;
-  let max = Infinity;
+  // Fill the category list from the CATEGORIES array
+  CATEGORIES.forEach((name) => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    categorySelect.appendChild(option);
+  });
 
   // A category can come from the URL, e.g. shop.html?category=Electronics
   const params = new URLSearchParams(window.location.search);
-  if (CATEGORIES.includes(params.get("category"))) category = params.get("category");
+  if (CATEGORIES.includes(params.get("category"))) categorySelect.value = params.get("category");
 
-  // One button per category
-  function categoryButton(value, label) {
-    const active = value === category ? " active" : "";
-    return `<button class="chip${active}" data-category="${value}">${label}</button>`;
+  // Price value looks like "500-1500"; an empty end means no limit
+  function priceRange() {
+    const [low, high] = priceSelect.value.split("-");
+    return { min: Number(low), max: high === "" ? Infinity : Number(high) };
   }
 
-  categoryBox.innerHTML =
-    categoryButton("all", "All") + CATEGORIES.map((name) => categoryButton(name, name)).join("");
+  // Show each chosen filter as a small tag with an x button
+  function drawTags(text) {
+    const tags = [];
+    if (text) tags.push({ key: "search", label: `"${text}"` });
+    if (categorySelect.value !== "all") tags.push({ key: "category", label: categorySelect.value });
+    if (priceSelect.value !== "0-") {
+      tags.push({ key: "price", label: priceSelect.options[priceSelect.selectedIndex].text });
+    }
 
-  // On phones the buttons scroll sideways: bring the chosen one into view
-  const activeChip = categoryBox.querySelector(".chip.active");
-  categoryBox.scrollLeft = activeChip.offsetLeft - categoryBox.offsetLeft - 8;
+    tagBox.innerHTML = tags
+      .map((tag) => `<button class="filter-tag" data-key="${tag.key}">${tag.label} <span>✕</span></button>`)
+      .join("");
+    if (tags.length > 1) tagBox.innerHTML += `<button class="link-btn" data-key="all">Clear all</button>`;
 
-  // Make only the clicked button look selected
-  function selectChip(chip) {
-    categoryBox.querySelectorAll(".chip").forEach((button) => button.classList.remove("active"));
-    chip.classList.add("active");
+    // An orange border shows which dropdowns are in use
+    categorySelect.classList.toggle("in-use", categorySelect.value !== "all");
+    priceSelect.classList.toggle("in-use", priceSelect.value !== "0-");
   }
 
   // Apply all filters and draw the result
   function updateList() {
     const text = searchInput.value.trim().toLowerCase();
+    const category = categorySelect.value;
+    const { min, max } = priceRange();
 
     let list = PRODUCTS.filter((product) => {
       const matchText = product.name.toLowerCase().includes(text);
@@ -59,29 +70,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     resultCount.textContent = `${list.length} products`;
-    // Show "Clear filters" only when a filter is in use
-    clearButton.hidden = text === "" && category === "all" && min === 0 && max === Infinity;
+    drawTags(searchInput.value.trim());
     renderProductGrid(grid, list);
   }
 
-  // Category button clicked
-  categoryBox.addEventListener("click", (event) => {
-    const chip = event.target.closest(".chip");
-    if (!chip) return;
-    category = chip.dataset.category;
-    selectChip(chip);
-    updateList();
-  });
-
-  // Price range chosen, e.g. "500-1500" (an empty end means no limit)
-  priceSelect.addEventListener("change", () => {
-    const [low, high] = priceSelect.value.split("-");
-    min = Number(low);
-    max = high === "" ? Infinity : Number(high);
-    updateList();
-  });
-
+  // Redraw on every change
   searchInput.addEventListener("input", updateList);
+  categorySelect.addEventListener("change", updateList);
+  priceSelect.addEventListener("change", updateList);
   sortSelect.addEventListener("change", updateList);
 
   // Ratings come from the database a moment later (ratings.js):
@@ -90,13 +86,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sortSelect.value === "rating") updateList();
   });
 
-  clearButton.addEventListener("click", () => {
-    searchInput.value = "";
-    category = "all";
-    min = 0;
-    max = Infinity;
-    priceSelect.value = "0-";
-    selectChip(categoryBox.querySelector(".chip"));
+  // A tag's x removes that one filter; "Clear all" removes every filter
+  tagBox.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const key = button.dataset.key;
+    if (key === "search" || key === "all") searchInput.value = "";
+    if (key === "category" || key === "all") categorySelect.value = "all";
+    if (key === "price" || key === "all") priceSelect.value = "0-";
     updateList();
   });
 

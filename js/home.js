@@ -27,7 +27,29 @@ document.addEventListener("DOMContentLoaded", () => {
     box.classList.remove("hidden");
   }
 
-  // 3. Featured products
+  // 3. Example packing list: real products with the reason they were picked
+  const example = [
+    { id: "rain-jacket", reason: "Rain is likely on 2 of 3 days" },
+    { id: "travel-umbrella", reason: "Small enough for a day bag" },
+    { id: "universal-adapter", reason: "The UK uses type G plugs" },
+    { id: "packing-cubes", reason: "Fits 3 days in a cabin case" },
+  ];
+  document.getElementById("example-list").innerHTML = example
+    .map((item) => {
+      const product = PRODUCTS.find((p) => p.id === item.id);
+      if (!product) return "";
+      return `
+        <li>
+          <a href="product-detail.html?id=${product.id}">
+            <img src="${product.image}" alt="" loading="lazy">
+            <span class="example-text"><strong>${product.name}</strong><small>${item.reason}</small></span>
+            <span class="example-price">${formatPrice(product.price)}</span>
+          </a>
+        </li>`;
+    })
+    .join("");
+
+  // 4. Featured products
   const grid = document.getElementById("featured-grid");
   const featured = PRODUCTS.filter((product) => product.featured);
   renderProductGrid(grid, featured);

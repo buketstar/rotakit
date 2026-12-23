@@ -567,7 +567,12 @@ body.dark .gallery-stage {
   }
 }
 
-/* ===== Shop filters: top bar with chips ===== */
+/* ===== Shop filters: one tidy bar of dropdowns ===== */
+:root {
+  --orange: #ff8a00;
+  --orange-dark: #e07000;
+}
+
 .shop-filters {
   background: var(--surface);
   border-radius: 22px;
@@ -615,35 +620,6 @@ body.dark .gallery-stage {
   min-width: 0;
 }
 
-.category-chips {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-}
-
-.chip {
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  border-radius: 980px;
-  padding: 7px 14px;
-  font-size: 0.88rem;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.2s, color 0.2s;
-}
-
-.chip:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.chip.active {
-  background: var(--primary);
-  color: #fff;
-}
-
 .sort-select {
   height: 42px;
   border: 1px solid var(--border);
@@ -655,14 +631,63 @@ body.dark .gallery-stage {
   cursor: pointer;
 }
 
+.sort-select:focus,
+.search-box:focus-within {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+/* A dropdown with a chosen filter gets an orange border */
+.sort-select.in-use {
+  border-color: var(--orange);
+  color: var(--orange-dark);
+  font-weight: 600;
+}
+
 .shop-toolbar {
   margin-bottom: 18px;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The open list stays black; only the closed box is orange */
+.sort-select option {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.filter-tag {
+  border: none;
+  background: var(--orange);
+  color: #fff;
+  border-radius: 980px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-tag span {
+  margin-left: 4px;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.filter-tag:hover {
+  background: var(--orange-dark);
 }
 
 .link-btn {
   border: none;
   background: none;
-  color: var(--primary);
+  color: var(--orange-dark);
   font-size: 0.9rem;
   cursor: pointer;
   padding: 0;
@@ -674,13 +699,303 @@ body.dark .gallery-stage {
 
 /* Phones: categories scroll sideways instead of taking many rows */
 @media (max-width: 600px) {
-  .category-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .sort-select {
+    flex: 1 1 40%;
+  }
+}
+
+/* =========================================================
+   Home page polish
+   ========================================================= */
+
+/* Hero form: a solid card that reads clearly on any photo */
+.hero-form-wrap .hero-card {
+  background: var(--surface);
+  color: var(--text);
+  border: none;
+  backdrop-filter: none;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  padding: 26px;
+}
+
+.hero-card h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.hero-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hero-card .form-control {
+  background: var(--surface-2);
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.hero-card .btn {
+  margin-top: 4px;
+}
+
+.hero-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* How it works: steps on the left, example plan on the right */
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.how-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0 0 32px;
+  padding: 0;
+}
+
+.how-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 28px 60px;
+}
+
+/* the number in a circle */
+.how-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  color: var(--primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* the thin line joining the numbers */
+.how-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 48px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+
+.how-steps h3 {
+  font-size: 1.15rem;
+  margin: 8px 0 4px;
+}
+
+.example-plan {
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  padding: 28px;
+}
+
+.example-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.example-head .muted {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.example-head h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.example-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.example-facts span {
+  background: var(--surface-2);
+  border-radius: 980px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.example-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.example-list li + li {
+  border-top: 1px solid var(--surface-2);
+}
+
+.example-list a {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  color: inherit;
+}
+
+.example-list img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.example-text strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.example-text small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.example-price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.example-list a:hover strong {
+  color: var(--primary);
+}
+
+/* Section heading with a link on the right */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.see-all {
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 36px;
+  white-space: nowrap;
+}
+
+.see-all:hover {
+  text-decoration: underline;
+}
+
+/* Footer: link columns and a bottom line */
+.site-footer {
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-top: 48px;
+  padding-bottom: 36px;
+}
+
+.footer-brand p {
+  margin-top: 10px;
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.footer-col a {
+  display: block;
+  color: var(--muted);
+  padding: 4px 0;
+}
+
+.site-footer .footer-col a:hover {
+  color: var(--text);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
+  padding-top: 18px;
+  padding-bottom: 22px;
+  font-size: 0.78rem;
+}
+
+/* the line above stays inside the content width (container has 20px padding) */
+.footer-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: var(--border);
+}
+
+@media (max-width: 900px) {
+  /* the form sits under the photo here, on the page colour */
+  .hero-slider {
+    background: var(--bg);
   }
 
-  .sort-select {
-    flex: 1;
+  .how-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .see-all {
+    margin: -20px 0 24px;
   }
 }

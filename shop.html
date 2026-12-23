@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224e">
-  <link rel="stylesheet" href="css/apple.css?v=20261224e">
+  <link rel="stylesheet" href="css/style.css?v=20261224f">
+  <link rel="stylesheet" href="css/apple.css?v=20261224f">
 </head>
 <body>
 
@@ -46,6 +46,10 @@
               <input type="search" id="search" placeholder="Search products..." aria-label="Search products">
             </div>
 
+            <select class="sort-select" id="category" aria-label="Category">
+              <option value="all">All categories</option>
+            </select>
+
             <select class="sort-select" id="price" aria-label="Price">
               <option value="0-">Any price</option>
               <option value="0-500">Under ₺500</option>
@@ -60,15 +64,13 @@
               <option value="rating">Best rated</option>
             </select>
           </div>
-
-          <!-- Category buttons are added by js/shop.js -->
-          <div class="category-chips" id="category-chips" role="group" aria-label="Category"></div>
         </div>
 
         <!-- ===== Products ===== -->
         <div class="shop-toolbar">
           <p class="muted" id="result-count"></p>
-          <button class="link-btn" id="clear-filters" hidden>Clear filters ✕</button>
+          <!-- The chosen filters are shown here as tags (js/shop.js) -->
+          <div class="active-filters" id="active-filters"></div>
         </div>
         <div class="product-grid" id="product-grid"></div>
 
@@ -77,16 +79,40 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Rota<span>Kit</span></a>
+        <p>Travel gear picked for your trip: tell us where you go, we pack your suitcase.</p>
+      </div>
+      <nav class="footer-col" aria-label="Shop">
+        <h4>Shop</h4>
+        <a href="shop.html">All products</a>
+        <a href="shop.html?category=Luggage%20%26%20Bags">Luggage &amp; Bags</a>
+        <a href="shop.html?category=Electronics">Electronics</a>
+        <a href="shop.html?category=Sun%20%26%20Beach">Sun &amp; Beach</a>
+      </nav>
+      <nav class="footer-col" aria-label="Plan">
+        <h4>Plan</h4>
+        <a href="trip.html">Trip Planner</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <nav class="footer-col" aria-label="Company">
+        <h4>Company</h4>
+        <a href="about.html">About us</a>
+        <a href="about.html#contact">Contact us</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
       <p>© <span id="year"></span> RotaKit - MIS326 Web Programming Final Project</p>
-      <p>Banner photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a> · <a href="about.html#contact">Contact us</a></p>
+      <p>Banner photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a></p>
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224e"></script>
-  <script src="js/common.js?v=20261224e"></script>
-  <script src="js/shop.js?v=20261224e"></script>
+  <script src="js/products.js?v=20261224f"></script>
+  <script src="js/common.js?v=20261224f"></script>
+  <script src="js/shop.js?v=20261224f"></script>
   <!-- type="module" lets us import Firebase from its CDN -->
-  <script type="module" src="js/ratings.js?v=20261224e"></script>
+  <script type="module" src="js/ratings.js?v=20261224f"></script>
 </body>
 </html>
