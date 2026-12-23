@@ -1329,6 +1329,19 @@ img {
 
 /* ---------- 12b. Interactive images: hover zoom, Quick View, lightbox ---------- */
 
+/* Product card: square photo, like most online shops */
+.product-card .product-image {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+/* Tall thin products: show the whole photo on white */
+.fit-contain img,
+.fit-contain .gallery-slide img {
+  object-fit: contain;
+  background: #fff;
+}
+
 /* Product card: photo grows a little on hover */
 .card-media {
   position: relative;
@@ -1813,6 +1826,10 @@ img {
 .swatch-dots {
   display: flex;
   gap: 5px;
+}
+
+.swatch-dots span[data-photo] {
+  cursor: pointer;
 }
 
 .swatch-dots span {

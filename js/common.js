@@ -135,7 +135,7 @@ function productImageHTML(product, extraClass = "") {
   const photo = product.image
     ? `<img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.remove()">`
     : "";
-  return `<div class="product-image ${extraClass}" style="background:${product.color}">
+  return `<div class="product-image ${extraClass} fit-${product.fit}" style="background:${product.color}">
       <span>${product.icon}</span>${photo}</div>`;
 }
 
@@ -185,6 +185,16 @@ function productCardHTML(product) {
     </article>`;
 }
 
+// Hovering a colour dot on a card shows the photo of that colour
+function enableSwatchHover(container) {
+  container.addEventListener("mouseover", (event) => {
+    const dot = event.target.closest(".swatch-dots span[data-photo]");
+    if (!dot) return;
+    const img = dot.closest(".product-card").querySelector(".product-image img");
+    if (img) img.src = dot.dataset.photo;
+  });
+}
+
 // Draw a list of products inside a container element
 function renderProductGrid(container, products) {
   if (products.length === 0) {
@@ -197,6 +207,7 @@ function renderProductGrid(container, products) {
 // One click listener for all "Add to Cart" and wishlist buttons
 // inside a grid (event delegation)
 function enableGridButtons(container) {
+  enableSwatchHover(container);
   container.addEventListener("click", (event) => {
     const addBtn = event.target.closest("[data-add]");
     const wishBtn = event.target.closest("[data-wish]");
@@ -223,8 +234,10 @@ function enableGridButtons(container) {
 // Small colour dots on product cards
 function swatchDotsHTML(product) {
   if (product.colors.length < 2) return "";
+  // data-photo: hovering a dot shows that colour's photo on the card
   return `<div class="swatch-dots" title="${product.colors.length} colours">
-    ${product.colors.map((c) => `<span style="background:${c.hex}"></span>`).join("")}
+    ${product.colors.map((c) => `<span style="background:${c.hex}" title="${c.name}"
+      ${c.photo ? `data-photo="${c.photo}"` : ""}></span>`).join("")}
   </div>`;
 }
 
@@ -372,7 +385,12 @@ function openQuickView(productId) {
   });
   document.addEventListener("keydown", onKey);
 
-  const picker = setupVariantPicker(modal, product);
+  // Picking a colour shows that colour's photo (if it has one)
+  const picker = setupVariantPicker(modal, product, (colorName) => {
+    const color = product.colors.find((c) => c.name === colorName);
+    const img = modal.querySelector(".modal-image img");
+    if (img) img.src = color.photo || product.image;
+  });
   modal.querySelector("#modal-add").addEventListener("click", () => {
     const choice = picker.getChoice();
     if (!choice) return; // size not chosen yet

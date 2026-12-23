@@ -20,7 +20,7 @@ function createGallery(box, product) {
 
   // ---------- 2. HTML ----------
   box.innerHTML = `
-    <div class="gallery-stage" style="background:${product.color}">
+    <div class="gallery-stage fit-${product.fit}" style="background:${product.color}">
       <div class="gallery-track">
         ${views.map((view, i) => `
           <div class="gallery-slide">
@@ -173,26 +173,20 @@ function createGallery(box, product) {
   spinView.addEventListener("pointercancel", () => { dragging = false; });
 
   // ---------- 6. Colour photos ----------
-  // Called when the user picks a colour. If a photo for that colour exists
-  // (images/products/<id>-<colour>.jpg) it replaces the main photo.
-  function changeColor(colorName, isFirstColor) {
-    const colorPhoto = `images/products/${product.id}-${slugify(colorName)}.jpg`;
-    const newSrc = isFirstColor ? product.image : colorPhoto;
-
-    stage.classList.add("flash"); // small fade effect as feedback
+  // Called when the user picks a colour. If that colour has its own photo
+  // (see COLOR_PHOTOS in products.js) it replaces the main photo.
+  function changeColor(colorName) {
+    const color = product.colors.find((c) => c.name === colorName);
+    stage.classList.add("flash"); // short fade as feedback
     setTimeout(() => stage.classList.remove("flash"), 350);
-    if (isFirstColor) return setMainPhoto(product.image);
-
-    const test = new Image(); // try to load the photo first
-    test.onload = () => setMainPhoto(newSrc);
-    test.onerror = () => setMainPhoto(product.image); // no photo for this colour
-    test.src = newSrc;
+    setMainPhoto(color && color.photo ? color.photo : product.image);
   }
 
   function setMainPhoto(src) {
     views[0].src = src;
     slides[0].src = src;
     thumbs[0].querySelector("img").src = src;
+    box.querySelector(".spin-front").src = src;
     show(0);
   }
 

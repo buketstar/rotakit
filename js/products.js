@@ -389,9 +389,9 @@ const PRODUCTS = [
 
 // Every product has a photo with the same name in images/products/
 // ---------------- Colour and size options ----------------
-// Colours: [name, hex code]. The first colour is the one in the photo.
-// If a photo named images/products/<id>-<colour>.jpg exists
-// (e.g. cabin-suitcase-navy.jpg) the detail page shows it for that colour.
+// Colours: [name, hex code]. The first colour is the one in the main photo.
+// Colours listed in COLOR_PHOTOS also have their own photo:
+// images/products/<id>-<colour>.jpg  (e.g. travel-umbrella-red.jpg)
 
 const BLACK = ["Black", "#222222"];
 const NAVY = ["Navy", "#1f3a5f"];
@@ -441,6 +441,24 @@ const VARIANTS = {
   "sun-hat": { colors: [["Olive", "#4b4e3a"], ["Beige", "#d9c7a7"], BLACK], sizes: ["S/M", "L/XL"] },
 };
 
+// Colours that have their own photo (made from the main photo by changing its colour)
+const COLOR_PHOTOS = {
+  "travel-umbrella": ["Black", "Red"],
+  "rain-jacket": ["Navy", "Yellow", "Black"],
+  "beach-towel": ["Turquoise", "Sun Yellow"],
+  "kids-headphones": ["Blue", "Mint"],
+  "mini-fan": ["Pink"],
+  "duffel-bag": ["Black"],
+  "large-suitcase": ["Black", "Navy"],
+  "beanie-gloves": ["Black", "Cream"],
+  "flip-flops": ["Black", "Blue"],
+  "sleeping-bag": ["Green"],
+  "ski-goggles": ["Blue Mirror", "Gold Mirror"],
+  "travel-blanket": ["Grey"],
+  "ski-socks": ["Grey"],
+  "anti-theft-bag": ["Black", "Grey"],
+};
+
 // Extra photos shown in the gallery of the detail page
 const EXTRA_PHOTOS = {
   "phone-pouch": ["images/products/phone-pouch-2.jpg"],
@@ -448,14 +466,26 @@ const EXTRA_PHOTOS = {
   "tsa-lock": ["images/products/tsa-lock-2.jpg"],
 };
 
+// Tall, thin products on a white background: show the whole photo
+// instead of cutting it to fill the square ("contain" instead of "cover")
+const SHOW_WHOLE_PHOTO = ["trekking-poles", "water-bottle", "ski-socks"];
+
 // Fill in the fields every product needs
 PRODUCTS.forEach((product, index) => {
   if (!product.image) product.image = `images/products/${product.id}.jpg`;
   product.sku = `RK-${String(index + 1).padStart(4, "0")}`; // product code, e.g. RK-0001
   const variant = VARIANTS[product.id] || {};
-  product.colors = (variant.colors || []).map(([name, hex]) => ({ name, hex }));
+  const colorPhotos = COLOR_PHOTOS[product.id] || [];
+  product.colors = (variant.colors || []).map(([name, hex], i) => ({
+    name,
+    hex,
+    // photo for this colour: main photo for the first colour, its own photo if there is one
+    photo: i === 0 ? product.image
+      : colorPhotos.includes(name) ? `images/products/${product.id}-${slugify(name)}.jpg` : null,
+  }));
   product.sizes = variant.sizes || [];
   product.photos = [product.image, ...(EXTRA_PHOTOS[product.id] || [])];
+  product.fit = SHOW_WHOLE_PHOTO.includes(product.id) ? "contain" : "cover";
 });
 
 // Turn a colour name into a file-name part: "Forest Green" -> "forest-green"
