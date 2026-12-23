@@ -224,7 +224,7 @@ function saveProfile(profile) {
   saveData(KEYS.profiles, all);
 }
 
-// ---------- Statistics and badges ----------
+// ---------- Statistics ----------
 
 // Only completed trips count as "travelled"
 function travelStats(trips, orders) {
@@ -235,23 +235,8 @@ function travelStats(trips, orders) {
     countries: countries,
     km: done.reduce((sum, trip) => sum + trip.flightKm * 2, 0), // there and back
     items: orders.reduce((sum, order) => sum + order.items.reduce((s, item) => s + item.qty, 0), 0),
-    stories: done.filter((trip) => trip.story).length,
-    shared: done.filter((trip) => trip.story && trip.story.shared).length,
-    types: done.flatMap((trip) => trip.types),
   };
 }
-
-// Each badge has a test: true = the user has earned it
-const BADGES = [
-  { icon: "flag", title: "First trip", text: "Complete your first trip", earned: (s) => s.trips >= 1 },
-  { icon: "globe", title: "Globetrotter", text: "Visit 3 countries", earned: (s) => s.countries.length >= 3 },
-  { icon: "route", title: "Long haul", text: "Travel 5,000 km", earned: (s) => s.km >= 5000 },
-  { icon: "package", title: "Well packed", text: "Order 5 items", earned: (s) => s.items >= 5 },
-  { icon: "tree-palm", title: "Sun seeker", text: "Complete a beach trip", earned: (s) => s.types.includes("beach") },
-  { icon: "mountain-snow", title: "Snow chaser", text: "Complete a ski trip", earned: (s) => s.types.includes("ski") },
-  { icon: "pen-line", title: "Storyteller", text: "Write a trip story", earned: (s) => s.stories >= 1 },
-  { icon: "users", title: "Community voice", text: "Share a story", earned: (s) => s.shared >= 1 },
-];
 
 // ---------- Community data for the Trip Planner ----------
 // ratings.js reads the shared stories from Firestore and gives them here.

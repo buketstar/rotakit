@@ -3,8 +3,7 @@
 //  - travel globe: home (Istanbul), every trip as a dot, flight arcs
 //  - trip memories: best completed trips as a slide show
 //  - avatar colour, bio, traveller type (edit window)
-//  - numbers: trips, countries, km, items ordered
-//  - flags of visited countries and badges
+//  - numbers on the globe: km, trips, countries
 //  - "My trips": mark a trip as completed and write its story
 //  - wishlist
 //
@@ -40,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let firebaseUser = null; // needed to share stories
   let tripFilter = "upcoming"; // "upcoming" or "completed"
-  let showAllBadges = false;
 
   // ---------- Header: avatar, name ----------
   function renderHeader() {
@@ -259,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (missing.length > 0) renderStats();
   }
 
-  // ---------- Globe, numbers and badges ----------
+  // ---------- Globe, numbers and memories ----------
   function renderStats() {
     const trips = getMyTrips();
     const stats = travelStats(trips, getMyOrders());
@@ -270,25 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderMemories(trips);
 
-    // Badges: earned ones first; only 4 until "Show all" is clicked
-    const sorted = [...BADGES].sort((a, b) => b.earned(stats) - a.earned(stats));
-    const earnedCount = BADGES.filter((badge) => badge.earned(stats)).length;
-    document.getElementById("badge-count").textContent = `${earnedCount} of ${BADGES.length} earned`;
-    document.getElementById("badge-more").textContent = showAllBadges ? "Show less" : `Show all ${BADGES.length}`;
-    document.getElementById("badge-grid").innerHTML = sorted
-      .slice(0, showAllBadges ? BADGES.length : 4)
-      .map((badge) => `
-        <div class="badge-item ${badge.earned(stats) ? "earned" : ""}" title="${badge.text}">
-          <span class="badge-icon">${icon(badge.icon)}</span>
-          <div><strong>${badge.title}</strong><small>${badge.text}</small></div>
-        </div>`)
-      .join("");
   }
-
-  document.getElementById("badge-more").addEventListener("click", () => {
-    showAllBadges = !showAllBadges;
-    renderStats();
-  });
 
   // ---------- Trip memories ----------
   // Completed trips (best rated and newest first, up to 5) as big photos
