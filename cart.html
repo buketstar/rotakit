@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cart | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261223l">
-  <link rel="stylesheet" href="css/apple.css?v=20261223l">
+  <link rel="stylesheet" href="css/style.css?v=20261223n">
+  <link rel="stylesheet" href="css/apple.css?v=20261223n">
 </head>
 <body>
 
@@ -31,24 +31,30 @@
     <section class="page-head">
       <div class="container">
         <h1>Your Cart</h1>
-        <p class="muted">Check your items before checkout.</p>
+        <p class="muted" id="cart-subtitle">Check your items before checkout.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="container cart-layout">
+      <div class="container cart-layout" id="cart-layout">
         <!-- Cart items are drawn here by cart.js -->
-        <div id="cart-items"></div>
+        <div class="cart-list" id="cart-items"></div>
 
         <aside class="summary-box" id="summary">
-          <h3 style="margin-bottom:16px">Order summary</h3>
+          <h3 class="summary-title">Order summary</h3>
+
+          <!-- How far the cart is from free shipping (cart.js) -->
+          <div class="ship-progress" id="ship-progress">
+            <p id="shipping-note"></p>
+            <div class="ship-bar"><span id="ship-bar-fill"></span></div>
+          </div>
+
           <div class="summary-row"><span>Subtotal</span><span id="subtotal">0</span></div>
           <div class="summary-row"><span>Shipping</span><span id="shipping">0</span></div>
-          <p class="muted" id="shipping-note" style="font-size:0.85rem;margin-bottom:10px"></p>
           <div class="summary-row total"><span>Total</span><span id="total">0</span></div>
 
           <!-- API: Frankfurter exchange rates -->
-          <div class="form-group" style="margin-top:14px">
+          <div class="form-group summary-currency">
             <label for="currency">Show total in</label>
             <select class="form-control" id="currency">
               <option value="TRY">₺ Turkish Lira</option>
@@ -60,7 +66,8 @@
           <div class="converted hidden" id="converted"></div>
 
           <button class="btn btn-accent btn-block" id="checkout-btn">Complete Order</button>
-          <div id="order-message" style="margin-top:12px"></div>
+          <p class="summary-trust">Demo shop: no real payment · 14-day free returns</p>
+          <div id="order-message"></div>
         </aside>
       </div>
     </section>
@@ -97,8 +104,8 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261223l"></script>
-  <script src="js/common.js?v=20261223l"></script>
-  <script src="js/cart.js?v=20261223l"></script>
+  <script src="js/products.js?v=20261223n"></script>
+  <script src="js/common.js?v=20261223n"></script>
+  <script src="js/cart.js?v=20261223n"></script>
 </body>
 </html>
