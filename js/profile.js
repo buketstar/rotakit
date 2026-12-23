@@ -102,6 +102,9 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((type) => `<span class="badge">${icon(TRIP_TYPE_INFO[type].icon)} ${TRIP_TYPE_INFO[type].label}</span>`)
       .join("");
     const itemCount = trip.items.reduce((sum, item) => sum + item.qty, 0);
+    // The traveller's own photo if the story has one
+    const myPhotos = trip.story ? storyPhotos(trip.story) : [];
+    const cover = myPhotos.length > 0 ? myPhotos[0] : tripPhoto(trip.types, trip.city);
     const story = trip.story;
 
     // Buttons depend on the state of the trip
@@ -118,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return `
       <article class="trip-tile">
-        <div class="trip-tile-photo" style="background-image:url('${tripPhoto(trip.types, trip.city)}')">
+        <div class="trip-tile-photo" style="background-image:url('${cover}')">
           <img class="trip-tile-flag" src="${flagURL(trip.countryCode)}" alt="Flag of ${trip.country}">
           ${story && story.shared ? `<span class="trip-tile-status">${icon("users")} Shared</span>` : ""}
           <button class="trip-tile-delete" data-action="delete" data-id="${trip.id}" title="Delete trip" aria-label="Delete trip">${icon("trash-2")}</button>
@@ -192,33 +195,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---------- Pop-up window (used by the story and the profile forms) ----------
-  function openSheet(innerHTML) {
-    const overlay = document.createElement("div");
-    overlay.className = "modal-overlay";
-    overlay.innerHTML = `
-      <div class="modal sheet" role="dialog" aria-modal="true">
-        <button class="modal-close" aria-label="Close">×</button>
-        ${innerHTML}
-      </div>`;
-    document.body.appendChild(overlay);
-    document.body.classList.add("no-scroll");
-    requestAnimationFrame(() => overlay.classList.add("open"));
-
-    function close() {
-      overlay.remove();
-      document.body.classList.remove("no-scroll");
-    }
-    overlay.querySelector(".modal-close").addEventListener("click", close);
-    overlay.addEventListener("click", (event) => {
-      if (event.target === overlay) close();
-    });
-    return { overlay, close };
-  }
-
   // ---------- Story window ----------
   function openStory(trip) {
     const old = trip.story || { stars: 0, text: "", useful: [], unused: [], regret: "", shared: true };
     let stars = old.stars;
+    let photos = storyPhotos(old); // up to 3, as "data:image/..." text
 
     // For every ordered item: useful / did not use
     const itemRows = trip.items
@@ -263,6 +244,10 @@ document.addEventListener("DOMContentLoaded", () => {
           placeholder="Weather, places, tips for other travellers...">${escapeHTML(old.text)}</textarea>
         <div class="field-foot"><div class="error-text" id="story-text-error"></div><small id="story-count">0 / 500</small></div>
 
+        <label>Photos <span class="muted">(optional, up to 3)</span></label>
+        <div class="photo-picker" id="story-photos"></div>
+        <div class="error-text" id="story-photos-error"></div>
+
         <label>Your gear</label>
         ${itemRows || `<p class="empty-note">${icon("package")} Items you order from this trip's packing list appear here.</p>`}
 
@@ -301,6 +286,46 @@ document.addEventListener("DOMContentLoaded", () => {
     textInput.addEventListener("input", updateCounter);
     updateCounter();
 
+    // Photos: small previews with a remove button, and an "Add photo" tile
+    const photoBox = overlay.querySelector("#story-photos");
+    function drawPhotos() {
+      photoBox.innerHTML = photos
+        .map((src, index) => `
+          <div class="photo-thumb">
+            <img src="${src}" alt="Trip photo ${index + 1}">
+            <button type="button" data-remove="${index}" aria-label="Remove photo">${icon("x")}</button>
+          </div>`)
+        .join("");
+      if (photos.length < 3) {
+        photoBox.insertAdjacentHTML("beforeend", `
+          <label class="photo-add">
+            ${icon("camera")}<span>Add photo</span>
+            <input type="file" accept="image/*" multiple hidden>
+          </label>`);
+        photoBox.querySelector("input").addEventListener("change", addPhotos);
+      }
+    }
+    async function addPhotos(event) {
+      const files = [...event.target.files].slice(0, 3 - photos.length);
+      setFieldError("story-photos", "");
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) continue;
+        try {
+          photos.push(await resizePhoto(file));
+        } catch (error) {
+          setFieldError("story-photos", "This photo could not be read. Please try another one.");
+        }
+      }
+      drawPhotos();
+    }
+    photoBox.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-remove]");
+      if (!button) return;
+      photos.splice(Number(button.dataset.remove), 1);
+      drawPhotos();
+    });
+    drawPhotos();
+
     // Useful / Didn't use: only one of the two can be active
     overlay.querySelectorAll(".gear-row button").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -332,6 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
         useful: chosen("useful"),
         unused: chosen("unused"),
         regret: overlay.querySelector("#story-regret").value,
+        photos: photos,
         shared: overlay.querySelector("#story-shared").checked,
       };
 
@@ -348,7 +374,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      saveTrip(trip);
+      // Photos take space; localStorage has about 5 MB per site
+      try {
+        saveTrip(trip);
+      } catch (error) {
+        showFormMessage("story-message", "error", "The photos are too big to save in this browser. Please remove one.");
+        return;
+      }
       close();
       showToast(trip.story.shared ? "Story saved and shared" : "Story saved");
       renderAll();
@@ -375,6 +407,7 @@ document.addEventListener("DOMContentLoaded", () => {
         text: story.text,
         items: trip.items.map((item) => ({ id: item.id, useful: story.useful.includes(item.id) })),
         regret: story.regret,
+        photos: story.photos || [],
         createdAt: serverTimestamp(),
       });
       return true;

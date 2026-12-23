@@ -38,6 +38,8 @@ service cloud.firestore {
         && request.resource.data.name.size() <= 60
         && request.resource.data.items is list
         && request.resource.data.items.size() <= 40
+        && request.resource.data.get("photos", []) is list
+        && request.resource.data.get("photos", []).size() <= 3
         && request.resource.data.createdAt == request.time;
 
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;

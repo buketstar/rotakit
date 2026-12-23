@@ -65,6 +65,69 @@ function avatarHTML(name, color, photo) {
   return `<span style="background:${color}">${escapeHTML(name.charAt(0).toUpperCase())}</span>`;
 }
 
+// ---------- Story photos ----------
+
+// Photos a traveller added to a story. Only pictures made by resizePhoto
+// ("data:image/...") or our own images are shown, never links to other sites.
+function storyPhotos(story) {
+  const photos = story.photos || [];
+  return photos.filter((src) => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("images/")));
+}
+
+// Make a chosen photo smaller (max 900 px, JPEG) so it fits in
+// localStorage and in a Firestore document. Gives back the picture as text.
+function resizePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const image = new Image();
+      image.onload = () => {
+        const scale = Math.min(1, 900 / Math.max(image.width, image.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(image.width * scale);
+        canvas.height = Math.round(image.height * scale);
+        canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.7));
+      };
+      image.onerror = reject;
+      image.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ---------- Pop-up window (profile and community pages) ----------
+// Uses the .modal-overlay / .modal classes of the site. Closes with the
+// × button, a click outside the window or the Escape key.
+function openSheet(innerHTML, extraClass = "") {
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  overlay.innerHTML = `
+    <div class="modal sheet ${extraClass}" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Close">×</button>
+      ${innerHTML}
+    </div>`;
+  document.body.appendChild(overlay);
+  document.body.classList.add("no-scroll");
+  requestAnimationFrame(() => overlay.classList.add("open"));
+
+  function onKey(event) {
+    if (event.key === "Escape") close();
+  }
+  function close() {
+    overlay.remove();
+    document.body.classList.remove("no-scroll");
+    document.removeEventListener("keydown", onKey);
+  }
+  overlay.querySelector(".modal-close").addEventListener("click", close);
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) close();
+  });
+  document.addEventListener("keydown", onKey);
+  return { overlay, close };
+}
+
 // ---------- Trips ----------
 
 // Trips of the logged-in user, newest first

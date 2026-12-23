@@ -793,117 +793,184 @@
   margin: 0;
 }
 
-.stat-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+/* Numbers under the title: one glass card with three cells and the flags */
+.stat-panel {
   margin-top: 28px;
-}
-
-.stat-pill {
-  padding: 8px 16px;
-  border-radius: 980px;
-  background: var(--surface);
+  max-width: 480px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
   box-shadow: var(--shadow);
-  font-size: 0.92rem;
+  overflow: hidden;
+}
+
+body.dark .stat-panel {
+  background: rgba(44, 44, 46, 0.72);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.stat-cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 18px 20px;
+}
+
+.stat-cell + .stat-cell {
+  border-left: 1px solid rgba(128, 128, 128, 0.18);
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+}
+
+.stat-icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.stat-icon.blue {
+  background: rgba(0, 113, 227, 0.12);
+  color: #0071e3;
+}
+
+.stat-icon.purple {
+  background: rgba(175, 82, 222, 0.12);
+  color: #af52de;
+}
+
+.stat-icon.green {
+  background: rgba(52, 199, 89, 0.14);
+  color: #28a745;
+}
+
+.stat-cell strong {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-cell small {
   color: var(--muted);
+  font-size: 0.82rem;
 }
 
-.stat-pill strong {
-  color: var(--text);
-  font-size: 1.05rem;
-}
-
-/* Overlapping round flags */
-.flag-strip {
+.stat-flags {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 22px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(128, 128, 128, 0.18);
   font-size: 0.9rem;
   color: var(--muted);
 }
 
+.stat-flags strong {
+  color: var(--text);
+}
+
+/* Overlapping round flags */
 .flag-circles {
   display: flex;
 }
 
 .flag-circles img {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--bg);
-  margin-left: -10px;
+  border: 2px solid var(--surface);
+  margin-left: -8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s;
 }
 
 .flag-circles img:first-child {
   margin-left: 0;
 }
 
-/* Featured story with two turned photo cards behind it */
+.flag-circles img:hover {
+  transform: translateY(-3px);
+}
+
+/* Featured stories: cards that can be turned like a deck */
 .featured-stack {
   position: relative;
-  height: 420px;
+  height: 430px;
+  touch-action: pan-y; /* the page still scrolls up and down on phones */
+  user-select: none;
 }
 
-.featured-back {
-  position: absolute;
-  top: 40px;
-  width: 52%;
-  height: 300px;
-  border-radius: 24px;
-  background-size: cover;
-  background-position: center;
-  box-shadow: var(--shadow-hover);
-}
-
-.featured-back.back-1 {
-  left: 0;
-  transform: rotate(-7deg);
-}
-
-.featured-back.back-2 {
-  right: 0;
-  transform: rotate(7deg);
-}
-
-.featured-back span {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 980px;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.featured-back span img {
-  width: 18px;
-  height: 12px;
-  object-fit: cover;
-  border-radius: 2px;
-}
-
-.featured-main {
+.featured-card {
   position: absolute;
   left: 50%;
   top: 10px;
-  z-index: 2;
-  width: 62%;
-  transform: translateX(-50%);
+  width: 60%;
   background: var(--surface);
   border-radius: 26px;
   overflow: hidden;
+  cursor: pointer;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s, filter 0.4s, box-shadow 0.3s;
+}
+
+.featured-card.front {
+  z-index: 3;
+  transform: translateX(-50%);
+}
+
+.featured-card.left {
+  z-index: 2;
+  transform: translateX(-108%) rotate(-7deg) scale(0.86);
+  filter: brightness(0.92);
+}
+
+.featured-card.right {
+  z-index: 2;
+  transform: translateX(8%) rotate(7deg) scale(0.86);
+  filter: brightness(0.92);
+}
+
+.featured-card.away {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.7);
+}
+
+/* Side cards come out a little when the mouse is on them */
+.featured-card.left:hover {
+  transform: translateX(-114%) rotate(-9deg) scale(0.88);
+  filter: none;
+}
+
+.featured-card.right:hover {
+  transform: translateX(14%) rotate(9deg) scale(0.88);
+  filter: none;
+}
+
+.featured-card.front:hover {
+  box-shadow: 0 36px 70px rgba(0, 0, 0, 0.26);
+}
+
+.featured-card:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
 }
 
 .featured-photo {
@@ -933,6 +1000,99 @@
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.015em;
+  /* at most two lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.featured-open {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--primary);
+  transition: transform 0.2s;
+}
+
+.featured-card.front:hover .featured-open {
+  transform: translateX(3px);
+}
+
+/* Arrows and dots under the cards */
+.featured-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.round-btn:hover {
+  transform: scale(1.08);
+}
+
+.featured-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.featured-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 980px;
+  background: rgba(128, 128, 128, 0.35);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+
+.featured-dots button.active {
+  width: 24px;
+  background: var(--primary);
+}
+
+/* "3 photos" pill on a story photo */
+.photo-count {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 980px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.photo-count .icon {
+  width: 14px;
+  height: 14px;
 }
 
 /* Most useful gear: big card on the left, three small cards on the right */
@@ -1198,6 +1358,7 @@
 }
 
 .story-card {
+  cursor: pointer;
   display: inline-block; /* keeps a card in one column */
   width: 100%;
   margin-bottom: 20px;
@@ -1291,6 +1452,11 @@
 .story-text {
   margin: 0;
   line-height: 1.5;
+  /* at most four lines; the whole text is in the story window */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .story-gear small {
@@ -1377,6 +1543,255 @@
   transform: translateX(3px);
 }
 
+.story-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.story-read {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 980px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.story-read:hover {
+  background: rgba(0, 113, 227, 0.12);
+  color: var(--primary);
+}
+
+/* Story window: big photo, small photos, the whole story and the gear */
+.modal.sheet.story-sheet {
+  width: min(680px, 100%);
+}
+
+.detail-photo {
+  height: 340px;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.3s;
+}
+
+.detail-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 28px 0;
+}
+
+.detail-thumbs button {
+  width: 64px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.detail-thumbs button.active,
+.detail-thumbs button:hover {
+  opacity: 1;
+  border-color: var(--primary);
+}
+
+.detail-body {
+  gap: 14px;
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-head img {
+  width: 40px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.detail-head h2 {
+  margin: 0;
+}
+
+.detail-head .stars {
+  margin-left: auto;
+}
+
+.detail-text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.detail-title {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+}
+
+.detail-gear-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.detail-gear {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.detail-gear + .detail-gear {
+  border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.detail-gear:hover {
+  background: rgba(0, 113, 227, 0.06);
+}
+
+.detail-gear .product-image,
+.detail-gear img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  font-size: 1.4rem;
+}
+
+.detail-gear strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.detail-gear small {
+  color: var(--muted);
+}
+
+.detail-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 980px;
+  background: rgba(128, 128, 128, 0.14);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.detail-verdict.useful {
+  background: rgba(52, 199, 89, 0.15);
+  color: #28a745;
+}
+
+.detail-verdict .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.detail-regret {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 159, 10, 0.12);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.detail-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Photos in the story form (profile page) */
+.photo-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.photo-thumb,
+.photo-add {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-thumb button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+}
+
+.photo-thumb button .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px dashed rgba(128, 128, 128, 0.4);
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.photo-add:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
 /* ---------- 8. Tablets and phones ---------- */
 @media (max-width: 900px) {
   .stat-grid {
@@ -1456,19 +1871,47 @@
     grid-column: auto;
   }
 
-  /* Phone: only the main featured card, without the turned cards */
+  /* Phone: one card at a time, change it with a swipe or the dots */
   .featured-stack {
-    height: auto;
+    height: 410px;
   }
 
-  .featured-back {
-    display: none;
-  }
-
-  .featured-main {
-    position: static;
+  .featured-card {
     width: 100%;
-    transform: none;
+  }
+
+  .featured-card.left,
+  .featured-card.right,
+  .featured-card.left:hover,
+  .featured-card.right:hover {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  .stat-cell {
+    padding: 14px;
+  }
+
+  .stat-cell strong {
+    font-size: 1.5rem;
+  }
+
+  .detail-photo {
+    height: 240px;
+  }
+
+  .detail-thumbs {
+    padding: 10px 20px 0;
+  }
+
+  .detail-gear {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .detail-verdict {
+    grid-column: 2;
+    justify-self: start;
   }
 
   .share-band {
