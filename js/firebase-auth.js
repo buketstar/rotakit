@@ -15,7 +15,7 @@ import {
   updateProfile,
   signOut,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { firebaseConfig } from "./firebase-config.js?v=20261224r"; // ?v= : load the newest version, not a cached one
+import { firebaseConfig } from "./firebase-config.js?v=20261224s"; // ?v= : load the newest version, not a cached one
 
 const googleButton = document.getElementById("google-btn");
 
