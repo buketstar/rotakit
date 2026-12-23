@@ -15,11 +15,20 @@
 const FORECAST_DAYS = 16; // Open-Meteo gives today + 15 days
 
 const TRIP_TYPES = {
-  city: "🏙️ City break",
-  beach: "🏖️ Beach",
-  ski: "⛷️ Ski / Winter",
-  business: "💼 Business",
-  nature: "🥾 Nature & Hiking",
+  city: "City break",
+  beach: "Beach",
+  ski: "Ski / Winter",
+  business: "Business",
+  nature: "Nature & Hiking",
+};
+
+// Icon of each trip type (icons.js)
+const TRIP_ICONS = {
+  city: "building-2",
+  beach: "tree-palm",
+  ski: "mountain-snow",
+  business: "briefcase",
+  nature: "footprints",
 };
 
 // Products that every traveller needs one of (quantity = adults + children)
@@ -83,18 +92,18 @@ function prettyDate(isoDate) {
   });
 }
 
-// ---------- Weather code -> icon and text ----------
+// ---------- Weather code -> icon name (icons.js) and text ----------
 function describeWeather(code) {
-  if (code === 0) return { icon: "☀️", text: "Clear" };
-  if (code <= 3) return { icon: "⛅", text: "Cloudy" };
-  if (code === 45 || code === 48) return { icon: "🌫️", text: "Fog" };
-  if (code >= 51 && code <= 57) return { icon: "🌦️", text: "Drizzle" };
-  if (code >= 61 && code <= 67) return { icon: "🌧️", text: "Rain" };
-  if (code >= 71 && code <= 77) return { icon: "❄️", text: "Snow" };
-  if (code >= 80 && code <= 82) return { icon: "🌧️", text: "Showers" };
-  if (code === 85 || code === 86) return { icon: "🌨️", text: "Snow showers" };
-  if (code >= 95) return { icon: "⛈️", text: "Thunderstorm" };
-  return { icon: "🌡️", text: "Unknown" };
+  if (code === 0) return { icon: "sun", text: "Clear" };
+  if (code <= 3) return { icon: "cloud-sun", text: "Cloudy" };
+  if (code === 45 || code === 48) return { icon: "cloud-fog", text: "Fog" };
+  if (code >= 51 && code <= 57) return { icon: "cloud-drizzle", text: "Drizzle" };
+  if (code >= 61 && code <= 67) return { icon: "cloud-rain", text: "Rain" };
+  if (code >= 71 && code <= 77) return { icon: "snowflake", text: "Snow" };
+  if (code >= 80 && code <= 82) return { icon: "cloud-rain-wind", text: "Showers" };
+  if (code === 85 || code === 86) return { icon: "cloud-snow", text: "Snow showers" };
+  if (code >= 95) return { icon: "cloud-lightning", text: "Thunderstorm" };
+  return { icon: "thermometer", text: "Unknown" };
 }
 
 // =========================================================
@@ -427,10 +436,10 @@ function weatherHTML(weather) {
           return `
             <div class="weather-day">
               <div class="muted">${prettyDate(day.date)}</div>
-              <div class="w-icon">${w.icon}</div>
+              <div class="w-icon">${icon(w.icon)}</div>
               <div><strong>${day.max}°</strong> / ${day.min}°</div>
-              <small class="muted">${w.text} · 💧${day.rain}%</small>
-              <small class="muted">UV ${day.uv} · 💨${day.wind} km/h</small>
+              <small class="muted">${w.text} · ${icon("droplets")} ${day.rain}%</small>
+              <small class="muted">UV ${day.uv} · ${icon("wind")} ${day.wind} km/h</small>
             </div>`;
         })
         .join("")}
@@ -439,17 +448,17 @@ function weatherHTML(weather) {
 
 function currencyCardHTML(trip, countryInfo, exchange) {
   if (trip.countryCode === "TR") {
-    return `<div class="info-card"><h4>💱 Currency</h4><p>Domestic trip, you pay in Turkish Lira.</p></div>`;
+    return `<div class="info-card"><h4>${icon("banknote")} Currency</h4><p>Domestic trip, you pay in Turkish Lira.</p></div>`;
   }
   if (!countryInfo || !exchange) {
     const code = countryInfo ? countryInfo.currency : "local currency";
-    return `<div class="info-card"><h4>💱 Currency</h4><p>Live rate for ${code} is not available.</p></div>`;
+    return `<div class="info-card"><h4>${icon("banknote")} Currency</h4><p>Live rate for ${code} is not available.</p></div>`;
   }
   const currency = countryInfo.currency;
   const tlFor100 = (100 / exchange.rate).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
   return `
     <div class="info-card">
-      <h4>💱 Currency: ${currency}</h4>
+      <h4>${icon("banknote")} Currency: ${currency}</h4>
       <p><strong>100 ${currency} = ${tlFor100} ₺</strong></p>
       <p class="muted">1 ₺ = ${exchange.rate} ${currency}<br>Rate date: ${exchange.date}</p>
       ${exchange.source === "ExchangeRate-API"
@@ -460,31 +469,31 @@ function currencyCardHTML(trip, countryInfo, exchange) {
 
 function plugCardHTML(trip, countryInfo) {
   if (!countryInfo) {
-    return `<div class="info-card"><h4>🔌 Power plugs</h4><p>No plug information for ${trip.country}.</p></div>`;
+    return `<div class="info-card"><h4>${icon("plug")} Power plugs</h4><p>No plug information for ${trip.country}.</p></div>`;
   }
   const adapter = needsAdapter(countryInfo.plugs);
   const voltageNote =
     countryInfo.voltage < 200
-      ? `<p class="muted">⚠️ ${countryInfo.voltage} V: check that your devices support it.</p>`
+      ? `<p class="muted">${icon("triangle-alert")} ${countryInfo.voltage} V: check that your devices support it.</p>`
       : `<p class="muted">${countryInfo.voltage} V, same as Turkey.</p>`;
   return `
     <div class="info-card">
-      <h4>🔌 Power plugs: type ${countryInfo.plugs.join(", ")}</h4>
-      <p>${adapter ? "<strong>You need an adapter.</strong>" : "Your Turkish plugs will fit. ✅"}</p>
+      <h4>${icon("plug")} Power plugs: type ${countryInfo.plugs.join(", ")}</h4>
+      <p>${adapter ? "<strong>You need an adapter.</strong>" : `Your Turkish plugs will fit. ${icon("check")}`}</p>
       ${voltageNote}
     </div>`;
 }
 
 function holidayCardHTML(holidays) {
   if (holidays === null) {
-    return `<div class="info-card"><h4>🎉 Public holidays</h4><p class="muted">Holiday data is not available for this country.</p></div>`;
+    return `<div class="info-card"><h4>${icon("calendar-days")} Public holidays</h4><p class="muted">Holiday data is not available for this country.</p></div>`;
   }
   if (holidays.length === 0) {
-    return `<div class="info-card"><h4>🎉 Public holidays</h4><p>No public holidays during your trip.</p></div>`;
+    return `<div class="info-card"><h4>${icon("calendar-days")} Public holidays</h4><p>No public holidays during your trip.</p></div>`;
   }
   return `
     <div class="info-card">
-      <h4>🎉 Public holidays</h4>
+      <h4>${icon("calendar-days")} Public holidays</h4>
       <ul>${holidays.map((h) => `<li>${prettyDate(h.date)}: ${h.name}</li>`).join("")}</ul>
       <p class="muted">Some shops and museums may be closed.</p>
     </div>`;
@@ -494,7 +503,7 @@ function holidayCardHTML(holidays) {
 function packItemHTML(item) {
   const product = getProductById(item.id);
   const qtyText = item.qty > 1 ? `<span class="qty-tag">× ${item.qty}</span>` : "";
-  const cartTag = item.inCart ? `<span class="in-cart-tag">✓ Already in your cart</span>` : "";
+  const cartTag = item.inCart ? `<span class="in-cart-tag">${icon("check")} Already in your cart</span>` : "";
   return `
     <label class="pack-item">
       <input type="checkbox" ${item.selected ? "checked" : ""}
@@ -528,13 +537,13 @@ function packingListHTML(packingList, budget, notFitting) {
   // Text about the budget, e.g. "Budget: ₺3.000 · 2 recommended items did not fit"
   let budgetText = "";
   if (budget) {
-    budgetText = `<p class="muted" style="margin-bottom:12px">💰 Budget: <strong>${formatPrice(budget)}</strong>`;
+    budgetText = `<p class="muted" style="margin-bottom:12px">${icon("wallet")} Budget: <strong>${formatPrice(budget)}</strong>`;
     if (notFitting > 0) budgetText += ` · ${notFitting} recommended item(s) did not fit, you can still tick them.`;
     budgetText += `</p>`;
   }
 
   return `
-    <h3 style="margin-bottom:4px">🧳 Your packing list</h3>
+    <h3 style="margin-bottom:4px">${icon("luggage")} Your packing list</h3>
     <p class="muted" style="margin-bottom:12px">Each item is scored by your weather, destination and trip types.
       "Nice to have" items and items already in your cart are not selected.</p>
     ${budgetText}
@@ -619,7 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const endDate = addDays(startDate, days - 1);
 
     planButton.disabled = true;
-    result.innerHTML = `<p class="loading">⏳ Checking weather, currency and holidays...</p>`;
+    result.innerHTML = `<p class="loading"><span class="icon-spin">${icon("loader-circle")}</span> Checking weather, currency and holidays...</p>`;
 
     try {
       // Step 1: find the city (needed for all other requests)
@@ -667,11 +676,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <h2>${place.name}, ${place.country}</h2>
             <p class="muted">${prettyDate(startDate)} – ${prettyDate(endDate)} · ${days} days</p>
             <div class="trip-tags">
-              ${types.map((type) => `<span class="badge">${TRIP_TYPES[type]}</span>`).join("")}
-              <span class="badge">👥 ${adults} adult${adults > 1 ? "s" : ""}${
+              ${types.map((type) => `<span class="badge">${icon(TRIP_ICONS[type])} ${TRIP_TYPES[type]}</span>`).join("")}
+              <span class="badge">${icon("users")} ${adults} adult${adults > 1 ? "s" : ""}${
                 children ? `, ${children} child${children > 1 ? "ren" : ""}` : ""
               }</span>
-              ${trip.flightKm ? `<span class="badge">✈️ ≈ ${trip.flightKm.toLocaleString("en-US")} km from ${HOME_CITY.name}</span>` : ""}
+              ${trip.flightKm ? `<span class="badge">${icon("plane")} ≈ ${trip.flightKm.toLocaleString("en-US")} km from ${HOME_CITY.name}</span>` : ""}
             </div>
           </div>
         </div>
@@ -733,7 +742,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       saveCart(cart);
-      showToast(`${count} items added to cart 🧳`);
+      showToast(`${count} items added to cart`);
     });
   }
 

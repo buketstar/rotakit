@@ -30,7 +30,7 @@
   <main>
     <section class="page-head">
       <div class="container">
-        <h1>✈️ Trip Planner</h1>
+        <h1>Trip Planner</h1>
         <p class="muted">Enter your trip. We check live weather, exchange rate, plug type and
           public holidays, then prepare your packing list.</p>
       </div>
@@ -75,11 +75,11 @@
           <!-- Trip type: checkboxes styled as chips (one or more) -->
           <fieldset class="trip-types">
             <legend>Trip type (choose one or more)</legend>
-            <label><input type="checkbox" name="trip-type" value="city" checked><span>🏙️ City break</span></label>
-            <label><input type="checkbox" name="trip-type" value="beach"><span>🏖️ Beach</span></label>
-            <label><input type="checkbox" name="trip-type" value="ski"><span>⛷️ Ski / Winter</span></label>
-            <label><input type="checkbox" name="trip-type" value="business"><span>💼 Business</span></label>
-            <label><input type="checkbox" name="trip-type" value="nature"><span>🥾 Nature &amp; Hiking</span></label>
+            <label><input type="checkbox" name="trip-type" value="city" checked><span><i data-icon="building-2"></i> City break</span></label>
+            <label><input type="checkbox" name="trip-type" value="beach"><span><i data-icon="tree-palm"></i> Beach</span></label>
+            <label><input type="checkbox" name="trip-type" value="ski"><span><i data-icon="mountain-snow"></i> Ski / Winter</span></label>
+            <label><input type="checkbox" name="trip-type" value="business"><span><i data-icon="briefcase"></i> Business</span></label>
+            <label><input type="checkbox" name="trip-type" value="nature"><span><i data-icon="footprints"></i> Nature &amp; Hiking</span></label>
             <div class="error-text" id="types-error"></div>
           </fieldset>
 
@@ -105,6 +105,7 @@
   <script src="js/products.js?v=20261224a"></script>
   <script src="js/common.js?v=20261224a"></script>
   <script src="js/country-data.js?v=20261224a"></script>
+  <script src="js/icons.js?v=20261224a"></script>
   <script src="js/trip.js?v=20261224a"></script>
   <!-- Real product ratings from the reviews (Firestore) -->
   <script type="module" src="js/ratings.js?v=20261224a"></script>

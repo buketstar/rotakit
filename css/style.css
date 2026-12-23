@@ -1193,6 +1193,35 @@ img {
 
 .weather-day .w-icon {
   font-size: 2rem;
+  color: var(--primary);
+}
+
+/* Two small info lines under each day: one per line */
+.weather-day small {
+  display: block;
+}
+
+/* Line icons from icons.js: as big as the text, on the text line */
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  flex-shrink: 0;
+}
+
+.trip-types i {
+  font-style: normal;
+}
+
+/* Turning loading icon */
+.icon-spin .icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .pack-list {
