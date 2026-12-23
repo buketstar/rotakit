@@ -657,6 +657,12 @@ body.dark .gallery-stage {
   gap: 8px;
 }
 
+/* The open list stays black; only the closed box is orange */
+.sort-select option {
+  color: var(--text);
+  font-weight: 400;
+}
+
 .filter-tag {
   border: none;
   background: var(--orange);
