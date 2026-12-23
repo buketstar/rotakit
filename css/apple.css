@@ -2279,3 +2279,156 @@ body.dark .gallery-stage {
   font-size: 1.6rem;
   margin-bottom: 6px;
 }
+
+/* =========================================================
+   About Us (final): one showcase box. The slideshow photo fills the
+   background blurred, our story sits on top of it, and the same photo
+   is shown sharp on the right. The contact form is a compact card below.
+   ========================================================= */
+.about-showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 40px;
+  align-items: center;
+  padding: 48px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #1d1d1f;
+  box-shadow: var(--shadow);
+  isolation: isolate;
+}
+
+/* Blurred copy of the photo behind everything, darkened so white text reads well */
+.about-blur {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.about-blur img {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  filter: blur(28px) saturate(1.2);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.about-blur img.is-visible {
+  opacity: 1;
+}
+
+.about-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+/* Story text in white on the blurred photo */
+.about-glass {
+  color: #fff;
+}
+
+.about-glass .about-story h2 {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.about-glass .about-story p {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 560px;
+}
+
+/* The three points: a frosted glass panel */
+.about-glass .about-points {
+  margin-top: 28px;
+  padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.about-glass .about-points h3 {
+  color: #fff;
+}
+
+.about-glass .about-points ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-glass .about-points li {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-glass .about-points li span:not(.point-icon) {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Sharp photo: big, tall frame on the right */
+.about-showcase .about-photo {
+  min-height: 0;
+  height: 560px;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Contact form: compact card, centred under the showcase */
+.about-contact {
+  max-width: 720px;
+  margin: 40px auto 0;
+  padding: 36px;
+}
+
+.about-contact .section-title {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.about-contact .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .about-showcase {
+    grid-template-columns: 1fr;
+    padding: 28px;
+    gap: 28px;
+  }
+  .about-showcase .about-photo {
+    height: 420px;
+  }
+  .about-glass .about-points ul {
+    grid-template-columns: 1fr;
+  }
+  .about-glass .about-points li {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-contact {
+    padding: 24px;
+  }
+  .about-contact .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-blur img {
+    transition: none;
+  }
+}

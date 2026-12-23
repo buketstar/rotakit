@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224t">
-  <link rel="stylesheet" href="css/apple.css?v=20261224t">
+  <link rel="stylesheet" href="css/style.css?v=20261224u">
+  <link rel="stylesheet" href="css/apple.css?v=20261224u">
 </head>
 <body>
 
@@ -37,10 +37,11 @@
 
     <section class="section">
       <div class="container">
-        <!-- One row: intro card, photo slideshow, contact form -->
-        <div class="about-contact-row">
-        <!-- Intro card: our story, then what makes us different -->
-        <div class="about-intro">
+        <!-- Showcase: blurred photo in the background, our story on top of it,
+             the same photo sharp on the right (filled by about-slides.js) -->
+        <div class="about-showcase">
+          <div class="about-blur" id="about-blur" aria-hidden="true"></div>
+          <div class="about-glass">
           <div class="about-story">
             <h2>Packing should not be stressful</h2>
             <p>Every traveller asks the same questions before a trip: Will it rain? Do I need an
@@ -68,19 +69,19 @@
               </li>
             </ul>
           </div>
+          </div>
+          <div class="about-photo" id="about-photo" aria-hidden="true"></div>
         </div>
 
-        <!-- Fast photo slideshow next to the contact form (filled by about-slides.js) -->
-        <div class="about-photo" id="about-photo" aria-hidden="true"></div>
-
         <!-- ===== Contact form (with validation) ===== -->
-        <div class="contact-box" id="contact">
+        <div class="contact-box about-contact" id="contact">
           <h2 class="section-title">Contact Us</h2>
           <p class="muted" style="margin-bottom:18px">Questions about an order or a product? Write to us.</p>
 
           <div id="contact-message"></div>
 
           <form id="contact-form" novalidate>
+            <div class="form-row">
             <div class="form-group">
               <label for="contact-name">Name</label>
               <input class="form-control" type="text" id="contact-name">
@@ -90,6 +91,7 @@
               <label for="contact-email">Email</label>
               <input class="form-control" type="email" id="contact-email">
               <div class="error-text" id="contact-email-error"></div>
+            </div>
             </div>
             <div class="form-group">
               <label for="contact-subject">Subject</label>
@@ -104,12 +106,11 @@
             </div>
             <div class="form-group">
               <label for="contact-text">Message</label>
-              <textarea class="form-control" id="contact-text" rows="5"></textarea>
+              <textarea class="form-control" id="contact-text" rows="4"></textarea>
               <div class="error-text" id="contact-text-error"></div>
             </div>
             <button class="btn btn-primary btn-block" type="submit">Send message</button>
           </form>
-        </div>
         </div>
       </div>
     </section>
@@ -146,11 +147,11 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224t"></script>
-  <script src="js/common.js?v=20261224t"></script>
-  <script src="js/icons.js?v=20261224t"></script>
-  <script src="js/validation.js?v=20261224t"></script>
-  <script src="js/about-slides.js?v=20261224t"></script>
-  <script src="js/contact.js?v=20261224t"></script>
+  <script src="js/products.js?v=20261224u"></script>
+  <script src="js/common.js?v=20261224u"></script>
+  <script src="js/icons.js?v=20261224u"></script>
+  <script src="js/validation.js?v=20261224u"></script>
+  <script src="js/about-slides.js?v=20261224u"></script>
+  <script src="js/contact.js?v=20261224u"></script>
 </body>
 </html>
