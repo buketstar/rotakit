@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261223f">
-  <link rel="stylesheet" href="css/apple.css?v=20261223f">
+  <link rel="stylesheet" href="css/style.css?v=20261223g">
+  <link rel="stylesheet" href="css/apple.css?v=20261223g">
 </head>
 <body>
 
@@ -46,6 +46,10 @@
               <input type="search" id="search" placeholder="Search products..." aria-label="Search products">
             </div>
 
+            <select class="sort-select" id="category" aria-label="Category">
+              <option value="all">All categories</option>
+            </select>
+
             <select class="sort-select" id="price" aria-label="Price">
               <option value="0-">Any price</option>
               <option value="0-500">Under ₺500</option>
@@ -60,15 +64,13 @@
               <option value="rating">Best rated</option>
             </select>
           </div>
-
-          <!-- Category buttons are added by js/shop.js -->
-          <div class="category-chips" id="category-chips" role="group" aria-label="Category"></div>
         </div>
 
         <!-- ===== Products ===== -->
         <div class="shop-toolbar">
           <p class="muted" id="result-count"></p>
-          <button class="link-btn" id="clear-filters" hidden>Clear filters ✕</button>
+          <!-- The chosen filters are shown here as tags (js/shop.js) -->
+          <div class="active-filters" id="active-filters"></div>
         </div>
         <div class="product-grid" id="product-grid"></div>
 
@@ -83,8 +85,8 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261223f"></script>
-  <script src="js/common.js?v=20261223f"></script>
-  <script src="js/shop.js?v=20261223f"></script>
+  <script src="js/products.js?v=20261223g"></script>
+  <script src="js/common.js?v=20261223g"></script>
+  <script src="js/shop.js?v=20261223g"></script>
 </body>
 </html>
