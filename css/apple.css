@@ -1,0 +1,568 @@
+/* =========================================================
+   RotaKit - "Apple style" design layer
+   Loaded AFTER style.css, so these rules win.
+   Ideas taken from Apple's design language:
+     - system font, big bold headlines with tight letter spacing
+     - light grey page, white cards, lots of empty space
+     - one accent colour (blue), pill-shaped buttons
+     - frosted glass navigation bar (backdrop-filter)
+     - segmented controls instead of underlined tabs
+   Remove the <link> to this file to get the old look back.
+   ========================================================= */
+
+/* ---------- 1. Colours and font ---------- */
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #e8e8ed;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #d2d2d7;
+  --primary: #0071e3;
+  --primary-dark: #0077ed;
+  --accent: #0071e3;
+  --success: #248a3d;
+  --danger: #e30000;
+  --radius: 18px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display",
+    "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body.dark {
+  --bg: #000000;
+  --surface: #1d1d1f;
+  --surface-2: #2c2c2e;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --border: #38383a;
+  --primary: #2997ff;
+  --primary-dark: #0a84ff;
+  --accent: #2997ff;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Buttons and form fields do not take the page font by themselves */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+body {
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3,
+.section-title,
+.product-name {
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* ---------- 2. Frosted glass navigation ---------- */
+.site-header {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.dark .site-header {
+  background: rgba(22, 22, 23, 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav {
+  height: 52px;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.logo span {
+  color: #ff9f0a; /* the only orange left: brand colour */
+}
+
+.nav-links a {
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: var(--text);
+  opacity: 0.8;
+  padding: 6px 10px;
+  border-radius: 980px;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: none;
+  opacity: 1;
+  color: var(--text);
+}
+
+.nav-links a.active {
+  font-weight: 600;
+}
+
+.cart-badge {
+  background: var(--primary);
+  font-size: 0.7rem;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+}
+
+/* ---------- 3. Buttons and forms ---------- */
+.btn {
+  border-radius: 980px; /* pill shape */
+  padding: 11px 24px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-primary,
+.btn-accent {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover,
+.btn-accent:hover {
+  background: var(--primary-dark);
+  filter: none;
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 113, 227, 0.08);
+  color: var(--primary);
+}
+
+.btn-light {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1d1d1f;
+}
+
+.btn-danger {
+  border: none;
+  border-radius: 980px;
+  color: var(--primary);
+  background: none;
+}
+
+.btn-danger:hover {
+  text-decoration: underline;
+}
+
+.form-control,
+.mini-select {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mini-select {
+  padding: 5px 10px;
+  border-radius: 980px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.2);
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+/* ---------- 4. Sections and headlines ---------- */
+.section {
+  padding: 72px 0;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.1;
+}
+
+.section-subtitle {
+  font-size: 1.15rem;
+  margin-bottom: 36px;
+}
+
+.page-head {
+  background: transparent;
+  border-bottom: none;
+  text-align: center;
+  padding-top: 56px;
+}
+
+.page-head {
+  padding-bottom: 0;
+}
+
+.page-head p {
+  margin-top: 10px;
+  font-size: 1.15rem;
+}
+
+/* less empty space between the page title and the content below it */
+.page-head + .section {
+  padding-top: 40px;
+}
+
+.page-head h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+/* ---------- 5. Home: slider and cards ---------- */
+.slide-content h1,
+.slide-content h2 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.slide-tag {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  color: #ffb340;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.slider-arrow {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.hero-form-wrap .hero-card {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(30, 30, 32, 0.45);
+  backdrop-filter: saturate(180%) blur(24px);
+}
+
+.hero-card .form-control {
+  border: none;
+}
+
+.greeting {
+  border-radius: 980px;
+  font-weight: 500;
+}
+
+.trip-card,
+.step,
+.info-card,
+.filters,
+.summary-box,
+.cart-item,
+.auth-box,
+.contact-box,
+.last-trip,
+.rate-box,
+.trip-form,
+.pack-item {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+.trip-card {
+  border-radius: 24px;
+}
+
+.trip-card-text h3 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.step {
+  padding: 32px;
+}
+
+/* ---------- 6. Product cards ---------- */
+.product-grid {
+  gap: 24px;
+}
+
+.product-card {
+  border: none;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-body {
+  padding: 18px 20px 20px;
+}
+
+.product-category {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #bf4800; /* Apple's small orange "New" label colour */
+  font-weight: 600;
+}
+
+body.dark .product-category {
+  color: #ff9f0a;
+}
+
+.product-name {
+  font-size: 1.05rem;
+}
+
+.product-price {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stars {
+  color: #ff9f0a;
+}
+
+.sale-badge {
+  border-radius: 980px;
+  background: #e30000;
+  font-weight: 600;
+}
+
+.wish-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.quick-view-btn {
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  font-weight: 500;
+}
+
+/* ---------- 7. Product detail ---------- */
+.detail-info h1 {
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.detail-price .product-price {
+  font-size: 1.6rem;
+}
+
+.gallery-stage {
+  border-radius: 28px;
+  box-shadow: none;
+  background: #fff !important;
+}
+
+body.dark .gallery-stage {
+  background: #1d1d1f !important;
+}
+
+.gallery-arrow {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.gallery-counter,
+.zoom-hint {
+  background: rgba(29, 29, 31, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.thumb {
+  border-radius: 14px;
+  border: 2px solid transparent;
+  opacity: 0.6;
+}
+
+.thumb:hover,
+.thumb.active {
+  border-color: var(--primary);
+  opacity: 1;
+}
+
+/* Colour and size: Apple Store style (selected = blue ring) */
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.color-swatch.selected {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.size-btn {
+  border-radius: 12px;
+  font-weight: 500;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+}
+
+.size-btn.selected {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--primary);
+  padding: 9px 13px;
+}
+
+.perks {
+  border: none;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+
+.qty-control {
+  border-radius: 980px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.qty-control button {
+  background: transparent;
+}
+
+/* Tabs become a segmented control */
+.tabs {
+  border-bottom: none;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.tab {
+  border-bottom: none;
+  margin-bottom: 0;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 12px 4px;
+}
+
+/* ---------- 8. Pop-ups ---------- */
+.modal {
+  border-radius: 28px;
+}
+
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.modal-close {
+  background: rgba(118, 118, 128, 0.24);
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  font-size: 1.3rem;
+}
+
+.toast {
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.85);
+  backdrop-filter: blur(20px);
+  padding: 12px 22px;
+  font-weight: 500;
+}
+
+/* ---------- 9. Footer (light, small text like Apple) ---------- */
+.site-footer {
+  background: var(--bg);
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  padding: 22px 0;
+}
+
+.site-footer a {
+  color: var(--text);
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 10. Phones ---------- */
+@media (max-width: 900px) {
+  .nav-links {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    top: 52px;
+  }
+
+  body.dark .nav-links {
+    background: rgba(22, 22, 23, 0.95);
+  }
+
+  .nav-links a {
+    font-size: 1.1rem;
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 48px 0;
+  }
+}
