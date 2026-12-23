@@ -10,7 +10,7 @@ import {
   signInWithPopup,
   signOut,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { firebaseConfig } from "./firebase-config.js";
+import { firebaseConfig } from "./firebase-config.js?v=20261223b"; // ?v= : load the newest version, not a cached one
 
 const googleButton = document.getElementById("google-btn");
 

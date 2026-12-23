@@ -7,13 +7,16 @@
 // =========================================================
 
 function createGallery(box, product) {
+  // Safe defaults, in case an older products.js is still in the browser cache
+  const focus = product.focus || "50% 50%";
+  const photos = product.photos || [product.image];
   // ---------- 1. Build the list of views ----------
   // A view = photo + zoom level + which part of the photo to show.
-  const views = product.photos.map((src, i) => ({
-    src, zoom: 1, pos: i === 0 ? product.focus : "50% 50%", label: i === 0 ? "Main photo" : `Photo ${i + 1}`,
+  const views = photos.map((src, i) => ({
+    src, zoom: 1, pos: i === 0 ? focus : "50% 50%", label: i === 0 ? "Main photo" : `Photo ${i + 1}`,
   }));
   // Close-ups look around the focus point of the photo (centre for most products)
-  const focusY = parseFloat(product.focus.split(" ")[1]);
+  const focusY = parseFloat(focus.split(" ")[1]);
   views.push({ src: product.image, zoom: 1.9, pos: `50% ${focusY === 50 ? 38 : focusY - 25}%`, label: "Close-up: top" });
   views.push({ src: product.image, zoom: 1.9, pos: `50% ${focusY === 50 ? 68 : focusY - 5}%`, label: "Close-up: detail" });
 
@@ -22,7 +25,7 @@ function createGallery(box, product) {
 
   // ---------- 2. HTML ----------
   box.innerHTML = `
-    <div class="gallery-stage fit-${product.fit}" style="background:${product.color}">
+    <div class="gallery-stage fit-${product.fit || "cover"}" style="background:${product.color}">
       <div class="gallery-track">
         ${views.map((view, i) => `
           <div class="gallery-slide">
@@ -34,8 +37,8 @@ function createGallery(box, product) {
       <!-- 360° view (hidden until the button is pressed) -->
       <div class="spin-view hidden">
         <div class="spin-card">
-          <img class="spin-front" src="${product.image}" alt="${product.name} - 360° view" style="object-position:${product.focus}">
-          <img class="spin-back ${product.photos[1] ? "" : "mirror"}" src="${product.photos[1] || product.image}" alt="">
+          <img class="spin-front" src="${product.image}" alt="${product.name} - 360° view" style="object-position:${focus}">
+          <img class="spin-back ${photos[1] ? "" : "mirror"}" src="${photos[1] || product.image}" alt="">
         </div>
         <div class="spin-shadow"></div>
         <span class="spin-hint">⟵ Drag to rotate ⟶</span>
