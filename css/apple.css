@@ -2230,3 +2230,46 @@ body.dark .gallery-stage {
     transition: none;
   }
 }
+
+/* About Us: intro card, photo and contact form side by side in one row */
+.about-contact-row {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.about-intro {
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 0;
+  padding: 32px;
+}
+
+.about-story h2 {
+  font-size: 1.6rem;
+}
+
+.about-points {
+  padding: 22px;
+}
+
+.about-contact-row .contact-box {
+  padding: 32px;
+}
+
+/* Tablet: intro card on its own row, photo and form below */
+@media (max-width: 1100px) {
+  .about-contact-row {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+  .about-intro {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .about-contact-row,
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+}
