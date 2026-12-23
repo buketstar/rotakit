@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224u">
-  <link rel="stylesheet" href="css/apple.css?v=20261224u">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/profile.css?v=20261224u">
+  <link rel="stylesheet" href="css/style.css?v=20261224v">
+  <link rel="stylesheet" href="css/apple.css?v=20261224v">
+  <link rel="stylesheet" href="css/profile.css?v=20261224v">
 </head>
 <body>
 
@@ -35,10 +34,13 @@
     <!-- ===== Cover photo, avatar, name ===== -->
     <section class="profile-hero">
       <div class="container">
-        <!-- Travel map instead of a cover photo (Leaflet + Esri map tiles) -->
+        <!-- Travel globe instead of a cover photo (globe.gl) -->
         <div class="profile-cover">
-          <div class="profile-map" id="profile-map"></div>
-          <div class="map-stat" id="map-stat"></div>
+          <div class="profile-globe" id="profile-globe"></div>
+          <div class="globe-side">
+            <div class="map-stat" id="map-stat"></div>
+            <div class="globe-card" id="globe-card"></div>
+          </div>
         </div>
         <div class="profile-head">
           <div class="profile-avatar" id="profile-avatar"></div>
@@ -132,14 +134,14 @@
     </div>
   </footer>
 
-  <!-- Leaflet: map library for the travel map (https://leafletjs.com) -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="js/products.js?v=20261224u"></script>
-  <script src="js/common.js?v=20261224u"></script>
-  <script src="js/validation.js?v=20261224u"></script>
-  <script src="js/icons.js?v=20261224u"></script>
-  <script src="js/trips-data.js?v=20261224u"></script>
+  <!-- globe.gl: 3D globe for the travel globe (https://globe.gl) -->
+  <script src="https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+  <script src="js/products.js?v=20261224v"></script>
+  <script src="js/common.js?v=20261224v"></script>
+  <script src="js/validation.js?v=20261224v"></script>
+  <script src="js/icons.js?v=20261224v"></script>
+  <script src="js/trips-data.js?v=20261224v"></script>
   <!-- type="module": profile.js imports Firebase to share stories -->
-  <script type="module" src="js/profile.js?v=20261224u"></script>
+  <script type="module" src="js/profile.js?v=20261224v"></script>
 </body>
 </html>

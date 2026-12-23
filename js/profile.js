@@ -1,6 +1,6 @@
 // =========================================================
 // Profile page (profile.html)
-//  - travel map: home (Istanbul), every trip as a dot, flight lines
+//  - travel globe: home (Istanbul), every trip as a dot, flight arcs
 //  - avatar colour, bio, traveller type (edit window)
 //  - numbers: trips, countries, km, items ordered
 //  - flags of visited countries and badges
@@ -52,126 +52,163 @@ document.addEventListener("DOMContentLoaded", () => {
       `${user.email} · ${user.provider === "google" ? "Signed in with Google" : "RotaKit account"}`;
   }
 
-  // ---------- Travel map ----------
-  // Leaflet draws the map; the map pictures (tiles) are Esri's free grey maps.
+  // ---------- Travel globe ----------
+  // globe.gl (https://globe.gl) draws a 3D globe that turns by itself
+  // and can be turned with the mouse or a finger.
+  //  - countries are made of small dots; visited countries are blue
+  //  - flight arcs from home (Istanbul) to every trip
+  //  - a click on a city turns the globe to it and shows a small card
   const HOME = { name: "Istanbul", latitude: 41.01, longitude: 28.98 };
-  const TILES = {
-    light: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-    dark: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-  };
+  const coverBox = document.querySelector(".profile-cover");
+  const globeBox = document.getElementById("profile-globe");
+  const tripCard = document.getElementById("globe-card");
 
-  const map = L.map("profile-map", {
-    zoomControl: false,
-    scrollWheelZoom: false, // the page scrolls, not the map
-    dragging: !L.Browser.mobile, // on phones one finger scrolls the page
-    worldCopyJump: true,
-    zoomSnap: 0.25, // in-between zoom levels, so the trips fill the map better
-  });
-  L.control.zoom({ position: "topright" }).addTo(map);
+  let countries = []; // shapes from data/countries.geojson
+  let globeTrips = [];
 
-  let tiles = null;
-  function setTiles() {
-    if (tiles) tiles.remove();
-    tiles = L.tileLayer(document.body.classList.contains("dark") ? TILES.dark : TILES.light, {
-      attribution: "Tiles &copy; Esri",
-      maxZoom: 10,
-    }).addTo(map);
-  }
-  setTiles();
-
-  // Dark mode button changes the class of <body>: change the map too
-  new MutationObserver(setTiles).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-
-  const mapLayer = L.layerGroup().addTo(map);
-
-  // Curved flight line: points of a curve from A to B that bends to the north
-  function flightLine(from, to) {
-    const control = [
-      (from[0] + to[0]) / 2 + Math.abs(to[1] - from[1]) * 0.15,
-      (from[1] + to[1]) / 2,
-    ];
-    const points = [];
-    for (let step = 0; step <= 30; step++) {
-      const t = step / 30;
-      points.push([
-        (1 - t) * (1 - t) * from[0] + 2 * (1 - t) * t * control[0] + t * t * to[0],
-        (1 - t) * (1 - t) * from[1] + 2 * (1 - t) * t * control[1] + t * t * to[1],
-      ]);
-    }
-    return points;
+  function isDark() {
+    return document.body.classList.contains("dark");
   }
 
-  function renderMap(trips, stats) {
-    mapLayer.clearLayers();
-    const home = [HOME.latitude, HOME.longitude];
-    const placed = trips.filter((trip) => typeof trip.latitude === "number");
-
-    placed.forEach((trip) => {
-      const point = [trip.latitude, trip.longitude];
-      L.polyline(flightLine(home, point), {
-        className: "map-line" + (trip.completed ? "" : " upcoming"),
-        interactive: false,
-      }).addTo(mapLayer);
-
-      const story = trip.story;
-      L.circleMarker(point, {
-        className: "map-dot" + (trip.completed ? "" : " upcoming"),
-        radius: 7,
-      })
-        .bindPopup(`
-          <div class="map-pop">
-            <img src="${flagURL(trip.countryCode)}" alt="">
-            <div>
-              <strong>${escapeHTML(trip.city)}</strong>
-              <small>${tripDates(trip.startDate, trip.days)}</small>
-              ${story ? `<span class="stars">${renderStars(story.stars)}</span>` : `<small>${trip.completed ? "Completed" : "Upcoming"}</small>`}
-            </div>
-          </div>
-          <button class="map-pop-btn" type="button" data-show-trip="${trip.id}">Show trip</button>`,
-          { minWidth: 190, autoPanPaddingTopLeft: [300, 130] }) // not under the km label
-        .addTo(mapLayer);
+  const globe = Globe()(globeBox)
+    .backgroundColor("rgba(0, 0, 0, 0)")
+    .showAtmosphere(true)
+    .atmosphereAltitude(0.18)
+    // Countries as dots
+    .hexPolygonResolution(3)
+    .hexPolygonMargin(0.35)
+    .hexPolygonUseDots(true)
+    // Flight arcs with moving light
+    .arcStartLat(() => HOME.latitude)
+    .arcStartLng(() => HOME.longitude)
+    .arcEndLat((trip) => trip.latitude)
+    .arcEndLng((trip) => trip.longitude)
+    .arcColor((trip) => (trip.completed ? ["#5e5ce6", "#0071e3"] : ["rgba(0,113,227,0.25)", "rgba(0,113,227,0.6)"]))
+    .arcStroke(0.6)
+    .arcDashLength(0.5)
+    .arcDashGap(0.15)
+    .arcDashAnimateTime(2500)
+    .arcAltitudeAutoScale(0.3)
+    // City dots (click = card) and soft rings around them
+    .pointLat((trip) => trip.latitude)
+    .pointLng((trip) => trip.longitude)
+    .pointColor((trip) => (trip.completed ? "#0071e3" : "#ff9f0a"))
+    .pointAltitude(0.015)
+    .pointRadius(0.9)
+    .pointLabel((trip) => escapeHTML(trip.city))
+    .onPointClick(showTripCard)
+    .ringLat((trip) => trip.latitude)
+    .ringLng((trip) => trip.longitude)
+    .ringColor(() => (t) => `rgba(0, 113, 227, ${1 - t})`)
+    .ringMaxRadius(3)
+    .ringPropagationSpeed(1.5)
+    .ringRepeatPeriod(1600)
+    // "Home" pill on Istanbul
+    .htmlElementsData([HOME])
+    .htmlLat((place) => place.latitude)
+    .htmlLng((place) => place.longitude)
+    .htmlElement(() => {
+      const label = document.createElement("span");
+      label.className = "globe-home";
+      label.textContent = "Home";
+      return label;
     });
 
-    // Home: a small dark dot with its name
-    L.circleMarker(home, { className: "map-home", radius: 5, interactive: false })
-      .bindTooltip("Home", { permanent: true, direction: "right", className: "map-home-label" })
-      .addTo(mapLayer);
+  // Turns slowly by itself; no zoom with the mouse wheel (the page scrolls)
+  globe.controls().autoRotate = true;
+  globe.controls().autoRotateSpeed = 0.5;
+  globe.controls().enableZoom = false;
 
-    // Show all the places (or only Istanbul when there is no trip)
-    if (placed.length > 0) {
-      map.fitBounds(L.latLngBounds([home, ...placed.map((trip) => [trip.latitude, trip.longitude])]), {
-        paddingTopLeft: [70, 135], // room for the km label
-        paddingBottomRight: [70, 70],
-        maxZoom: 5,
-      });
-    } else {
-      map.setView(home, 4);
-    }
+  // Colours for light and dark mode
+  function paintGlobe() {
+    const dark = isDark();
+    const visited = new Set(globeTrips.filter((trip) => trip.completed).map((trip) => trip.countryCode));
+    const planned = new Set(globeTrips.map((trip) => trip.countryCode));
+    globe.globeMaterial().color.set(dark ? "#1c2a44" : "#eef3fb");
+    globe.atmosphereColor(dark ? "#3a6df0" : "#9ec5ff");
+    globe.hexPolygonColor((country) => {
+      if (visited.has(country.properties.code)) return "#0071e3";
+      if (planned.has(country.properties.code)) return "#7fb6f5";
+      return dark ? "rgba(255, 255, 255, 0.28)" : "#b8c2d1";
+    });
+  }
+  new MutationObserver(paintGlobe).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
-    // Glass label on the map
+  // The globe is a square canvas on the right of the cover; its bottom is cut off
+  function sizeGlobe() {
+    const width = coverBox.clientWidth;
+    const size = width < 600 ? width * 0.85 : Math.min(width, 620); // smaller on phones
+    globe.width(size).height(size);
+  }
+  new ResizeObserver(sizeGlobe).observe(coverBox);
+
+  fetch("data/countries.geojson")
+    .then((response) => response.json())
+    .then((data) => {
+      countries = data.features;
+      globe.hexPolygonsData(countries);
+      paintGlobe();
+    });
+
+  function renderMap(trips, stats) {
+    globeTrips = trips.filter((trip) => typeof trip.latitude === "number");
+    globe.arcsData(globeTrips).pointsData(globeTrips).ringsData(globeTrips);
+    paintGlobe();
+
+    // Start above the last trip (or home)
+    const first = globeTrips[0] || HOME;
+    globe.pointOfView({ lat: first.latitude - 10, lng: first.longitude, altitude: 2.1 }, 0);
+
     document.getElementById("map-stat").innerHTML = trips.length === 0
-      ? `<strong>Your travel map</strong>
+      ? `<strong>Your travel globe</strong>
          <span>Every trip you plan appears here.</span>
          <a href="trip.html">Plan your first trip ${icon("arrow-right")}</a>`
       : `<strong>${stats.km.toLocaleString("en-US")} km</strong>
          <span>${stats.trips} ${stats.trips === 1 ? "trip" : "trips"} · ${stats.countries.length}
-           ${stats.countries.length === 1 ? "country" : "countries"}${trips.length > stats.trips ? ` · ${trips.length - stats.trips} upcoming` : ""}</span>`;
+           ${stats.countries.length === 1 ? "country" : "countries"}${trips.length > stats.trips ? ` · ${trips.length - stats.trips} upcoming` : ""}</span>
+         <small class="globe-hint">${icon("globe")} Drag to spin · click a city</small>`;
   }
 
-  // "Show trip" in a map pop-up: open the right tab and show the trip
-  map.on("popupopen", (event) => {
-    const button = event.popup.getElement().querySelector("[data-show-trip]");
-    button.addEventListener("click", () => {
-      const trip = getTrip(button.dataset.showTrip);
-      map.closePopup();
-      tripFilter = trip.completed ? "completed" : "upcoming";
-      updateFilterButtons();
-      renderTrips();
-      const tile = document.querySelector(`.trip-tile[data-trip="${trip.id}"]`);
-      tile.scrollIntoView({ behavior: "smooth", block: "center" });
-      tile.classList.add("flash");
-      setTimeout(() => tile.classList.remove("flash"), 1600);
-    });
+  // Click on a city: turn to it, stop turning, show a small card
+  function showTripCard(trip) {
+    globe.controls().autoRotate = false;
+    globe.pointOfView({ lat: trip.latitude - 10, lng: trip.longitude, altitude: 1.8 }, 900);
+    const story = trip.story;
+    tripCard.innerHTML = `
+      <button class="globe-card-close" type="button" aria-label="Close">${icon("x")}</button>
+      <div class="map-pop">
+        <img src="${flagURL(trip.countryCode)}" alt="">
+        <div>
+          <strong>${escapeHTML(trip.city)}</strong>
+          <small>${tripDates(trip.startDate, trip.days)}</small>
+          ${story ? `<span class="stars">${renderStars(story.stars)}</span>` : `<small>${trip.completed ? "Completed" : "Upcoming"}</small>`}
+        </div>
+      </div>
+      <button class="map-pop-btn" type="button" data-show-trip="${trip.id}">Show trip</button>`;
+    tripCard.classList.add("open");
+    tripCard.parentElement.classList.add("card-open"); // the card takes the place of the km label
+  }
+
+  function hideTripCard() {
+    tripCard.classList.remove("open");
+    tripCard.parentElement.classList.remove("card-open");
+    globe.controls().autoRotate = true;
+  }
+
+  tripCard.addEventListener("click", (event) => {
+    if (event.target.closest(".globe-card-close")) hideTripCard();
+    const button = event.target.closest("[data-show-trip]");
+    if (!button) return;
+    // "Show trip": open the right tab and show the trip
+    const trip = getTrip(button.dataset.showTrip);
+    hideTripCard();
+    tripFilter = trip.completed ? "completed" : "upcoming";
+    updateFilterButtons();
+    renderTrips();
+    const tile = document.querySelector(`.trip-tile[data-trip="${trip.id}"]`);
+    tile.scrollIntoView({ behavior: "smooth", block: "center" });
+    tile.classList.add("flash");
+    setTimeout(() => tile.classList.remove("flash"), 1600);
   });
 
   // Trips saved before the map existed have no coordinates:
@@ -195,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (missing.length > 0) renderStats();
   }
 
-  // ---------- Map, numbers and badges ----------
+  // ---------- Globe, numbers and badges ----------
   function renderStats() {
     const trips = getMyTrips();
     const stats = travelStats(trips, getMyOrders());

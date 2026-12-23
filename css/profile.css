@@ -142,30 +142,57 @@
   padding-top: 24px;
 }
 
-/* Travel map in the place of a cover photo */
+/* Travel globe in the place of a cover photo */
 .profile-cover {
   position: relative;
   height: 320px;
   border-radius: 28px;
   overflow: hidden;
-  background-color: var(--surface-2);
+  background:
+    radial-gradient(circle at 75% 85%, rgba(0, 113, 227, 0.18), transparent 55%),
+    radial-gradient(circle at 10% 10%, rgba(175, 82, 222, 0.12), transparent 50%),
+    linear-gradient(160deg, #f9fbff, #e8eef8);
   box-shadow: var(--shadow);
-  isolation: isolate; /* Leaflet's layers stay under the site menu */
 }
 
-.profile-map {
+body.dark .profile-cover {
+  background:
+    radial-gradient(circle at 75% 85%, rgba(58, 109, 240, 0.35), transparent 55%),
+    radial-gradient(circle at 10% 10%, rgba(175, 82, 222, 0.18), transparent 50%),
+    linear-gradient(160deg, #0b1020, #141a2e);
+}
+
+/* Square globe canvas on the right; its lower part is cut off like a rising planet */
+.profile-globe {
   position: absolute;
-  inset: 0;
-  background: var(--surface-2);
-  font-family: inherit;
+  top: -30px;
+  right: 4%;
+  cursor: grab;
 }
 
-/* Glass label with the kilometres (top left; the avatar is at the bottom) */
-.map-stat {
+.profile-globe:active {
+  cursor: grabbing;
+}
+
+/* Left side: km label and the card of a clicked city */
+.globe-side {
   position: absolute;
   top: 20px;
   left: 20px;
-  z-index: 500;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none; /* the globe under it can still be turned */
+}
+
+.globe-side > * {
+  pointer-events: auto;
+}
+
+.map-stat,
+.globe-card {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -175,10 +202,10 @@
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  pointer-events: auto;
 }
 
-body.dark .map-stat {
+body.dark .map-stat,
+body.dark .globe-card {
   background: rgba(30, 30, 32, 0.72);
 }
 
@@ -204,79 +231,61 @@ body.dark .map-stat {
   text-decoration: none;
 }
 
-/* Flight lines and dots (Leaflet draws them as SVG) */
-.map-line {
-  fill: none;
-  stroke: #0071e3;
-  stroke-width: 2;
-  stroke-opacity: 0.55;
-  stroke-linecap: round;
+.globe-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
 }
 
-.map-line.upcoming {
-  stroke-dasharray: 4 7;
+.globe-hint .icon {
+  width: 14px;
+  height: 14px;
 }
 
-.map-dot {
-  fill: #0071e3;
-  fill-opacity: 1;
-  stroke: #fff;
-  stroke-width: 3;
-  cursor: pointer;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
-}
-
-.map-dot.upcoming {
-  fill: #fff;
-  stroke: #0071e3;
-}
-
-.map-dot:hover {
-  stroke-width: 5;
-}
-
-.map-home {
-  fill: #1d1d1f;
-  fill-opacity: 1;
-  stroke: #fff;
-  stroke-width: 2;
-}
-
-body.dark .map-home {
-  fill: #f5f5f7;
-  stroke: #1d1d1f;
-}
-
-.leaflet-tooltip.map-home-label {
-  padding: 2px 8px;
-  border: none;
-  border-radius: 980px;
-  background: rgba(29, 29, 31, 0.8);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 600;
-  box-shadow: none;
-}
-
-.leaflet-tooltip.map-home-label::before {
+/* Card of a clicked city: hidden until a city is clicked,
+   then it is shown in the place of the km label */
+.globe-side.card-open .map-stat,
+.globe-side:not(.card-open) .globe-card {
   display: none;
 }
 
-/* Pop-up of a dot, in the style of the site */
-.leaflet-popup-content-wrapper {
-  border-radius: 16px;
-  background: var(--surface);
+.globe-card {
+  position: relative;
+  width: 240px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none !important;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.globe-card.open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto !important;
+}
+
+.globe-card-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.18);
   color: var(--text);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
 }
 
-.leaflet-popup-tip {
-  background: var(--surface);
-}
-
-.leaflet-popup-content {
-  margin: 14px 16px;
-  font: inherit;
+.globe-card-close .icon {
+  width: 14px;
+  height: 14px;
 }
 
 .map-pop {
@@ -304,11 +313,6 @@ body.dark .map-home {
   font-size: 0.82rem;
 }
 
-.leaflet-container {
-  font-family: inherit;
-  font-size: 0.9rem;
-}
-
 .map-pop-btn {
   width: 100%;
   margin-top: 12px;
@@ -323,24 +327,31 @@ body.dark .map-home {
   cursor: pointer;
 }
 
-.leaflet-container a.leaflet-popup-close-button {
-  color: var(--muted);
+/* "Home" pill on Istanbul (an HTML element that follows the globe) */
+.globe-home {
+  padding: 2px 8px;
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.8);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translate(10px, -50%);
 }
 
-.leaflet-control-zoom.leaflet-bar {
-  border: none;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+/* globe.gl's help text is not needed */
+.scene-nav-info {
+  display: none;
 }
 
-.leaflet-control-zoom a {
-  background: var(--surface);
-  color: var(--text);
-}
-
-.leaflet-control-attribution {
-  font-size: 0.65rem;
+/* City name when the mouse is on a dot */
+.float-tooltip-kap {
+  padding: 3px 10px;
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.85);
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
 }
 
 /* A trip tile shines for a moment after "Show trip" on the map */
@@ -1957,14 +1968,22 @@ body.dark .map-home {
 
 @media (max-width: 600px) {
   .profile-cover {
-    height: 240px;
+    height: 260px;
     border-radius: 22px;
   }
 
-  .map-stat {
+  .globe-side {
     top: 12px;
     left: 12px;
+  }
+
+  .map-stat {
     padding: 10px 14px;
+  }
+
+  .profile-globe {
+    right: -18%;
+    top: 50px;
   }
 
   .map-stat strong {
