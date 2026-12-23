@@ -5,7 +5,7 @@
 // (written by profile.js). Everybody can read them.
 //  - filter by trip type, search by city or country, sort
 //  - top of the page: numbers, flags and the best stories
-//  - "Most useful gear": products marked useful most often
+//  - "Community kit": per trip type, the products marked useful most often
 //  - featured stories can be turned like cards (arrows, dots, swipe)
 //  - a click on a story opens the whole story with its photos
 // =========================================================
@@ -245,72 +245,135 @@ document.addEventListener("DOMContentLoaded", () => {
     if (stack.dataset.swiped) event.stopImmediatePropagation();
   }, true);
 
-  // ---------- Most useful gear (top 4) ----------
-  // Bar under each product: how many of the travellers who packed it found it useful
-  function usefulBarHTML(useful, total) {
-    return `
-      <div class="use-bar"><span style="width:${Math.round((useful / total) * 100)}%"></span></div>
-      <small class="use-text">${icon("thumbs-up")} ${useful} of ${total} traveller${total > 1 ? "s" : ""} found it useful</small>`;
+  // ---------- Community kit ----------
+  // For one trip type: the products that travellers on such trips marked
+  // useful most often (up to 5). The whole kit can be added to the cart at once.
+  let kitType = null;
+
+  function kitFor(type) {
+    const typeStories = stories.filter((story) => story.types.includes(type));
+    const votes = {}; // { productId: { useful, total, fans: [stories] } }
+    typeStories.forEach((story) => {
+      story.items.forEach((item) => {
+        if (!getProductById(item.id)) return;
+        if (!votes[item.id]) votes[item.id] = { useful: 0, total: 0, fans: [] };
+        votes[item.id].total++;
+        if (item.useful) {
+          votes[item.id].useful++;
+          votes[item.id].fans.push(story);
+        }
+      });
+    });
+    const ids = Object.keys(votes)
+      .filter((id) => votes[id].useful > 0)
+      .sort((a, b) => votes[b].useful - votes[a].useful || votes[b].useful / votes[b].total - votes[a].useful / votes[a].total)
+      .slice(0, 5);
+    return { stories: typeStories, ids: ids, votes: votes };
+  }
+
+  // "Elif found it useful", "Elif and Can ...", "Elif, Can +2 ..."
+  function fansText(fans) {
+    const names = [...new Set(fans.map((story) => story.name))];
+    if (names.length === 1) return `${escapeHTML(names[0])} found it useful`;
+    if (names.length === 2) return `${escapeHTML(names[0])} and ${escapeHTML(names[1])} found it useful`;
+    return `${escapeHTML(names[0])}, ${escapeHTML(names[1])} +${names.length - 2} found it useful`;
+  }
+
+  function fanAvatars(fans) {
+    const unique = fans.filter((story, index) => fans.findIndex((other) => other.uid === story.uid) === index);
+    return unique
+      .slice(0, 3)
+      .map((story) => `<span class="story-avatar" style="background:${escapeHTML(story.color)}">${escapeHTML(story.name.charAt(0).toUpperCase())}</span>`)
+      .join("");
   }
 
   function renderTopGear() {
-    const votes = {}; // { productId: { useful, total } }
-    stories.forEach((story) => {
-      story.items.forEach((item) => {
-        if (!votes[item.id]) votes[item.id] = { useful: 0, total: 0 };
-        votes[item.id].total++;
-        if (item.useful) votes[item.id].useful++;
-      });
-    });
-    const top = Object.keys(votes)
-      .filter((id) => getProductById(id) && votes[id].useful > 0)
-      .sort((a, b) => votes[b].useful - votes[a].useful || votes[b].useful / votes[b].total - votes[a].useful / votes[a].total)
-      .slice(0, 4);
-    if (top.length === 0) return;
+    // Tabs only for trip types that have a kit; the first tab is the type with most stories
+    const types = Object.keys(TRIP_TYPE_INFO)
+      .filter((type) => kitFor(type).ids.length > 0)
+      .sort((a, b) => kitFor(b).stories.length - kitFor(a).stories.length);
+    if (types.length === 0) return;
+    if (!types.includes(kitType)) kitType = types[0];
 
     document.getElementById("top-gear-section").classList.remove("hidden");
-    document.getElementById("top-gear").innerHTML = top
+    document.getElementById("kit-tabs").innerHTML = types
+      .map((type) => `<button data-type="${type}" class="${type === kitType ? "active" : ""}">
+        ${icon(TRIP_TYPE_INFO[type].icon)} ${TRIP_TYPE_INFO[type].label}</button>`)
+      .join("");
+    renderKit();
+  }
+
+  function renderKit() {
+    const kit = kitFor(kitType);
+    const info = TRIP_TYPE_INFO[kitType];
+    const total = kit.ids.reduce((sum, id) => sum + getProductById(id).price, 0);
+
+    // Quote about the first product, from a story that found it useful
+    const first = getProductById(kit.ids[0]);
+    const quote = quoteFor(first, kit.votes[kit.ids[0]].fans);
+
+    const rows = kit.ids
       .map((id, index) => {
         const product = getProductById(id);
-        const { useful, total } = votes[id];
-
-        // Small cards: photo, name, bar
-        if (index > 0) {
-          return `
-            <a class="gear-card small rise" href="product-detail.html?id=${id}">
-              ${productImageHTML(product)}
-              <div>
-                <span class="gear-rank">#${index + 1}</span>
-                <strong>${product.name}</strong>
-                ${usefulBarHTML(useful, total)}
-              </div>
-            </a>`;
-        }
-
-        // Big card for number 1, with a quote from a story that marked it useful
-        const fans = stories.filter((story) => story.items.some((item) => item.id === id && item.useful));
-        const quote = quoteFor(product, fans);
+        const fans = kit.votes[id].fans;
         return `
-          <div class="gear-card big rise">
-            <a class="gear-big-photo" href="product-detail.html?id=${id}">
-              ${productImageHTML(product)}
-              <span class="gear-rank">#1 most useful</span>
-            </a>
-            <div class="gear-big-info">
+          <li class="kit-row">
+            <span class="kit-rank">${index + 1}</span>
+            <a class="kit-photo" href="product-detail.html?id=${id}">${productImageHTML(product)}</a>
+            <div class="kit-info">
               <a href="product-detail.html?id=${id}"><strong>${product.name}</strong></a>
-              <span class="gear-price">${formatPrice(product.price)}</span>
+              <span class="kit-fans">
+                <span class="avatar-stack">${fanAvatars(fans)}</span>
+                <small>${fansText(fans)}</small>
+              </span>
             </div>
-            ${usefulBarHTML(useful, total)}
-            <blockquote class="gear-quote">“${escapeHTML(quote.text)}”
-              <cite>${escapeHTML(quote.story.name)}, ${escapeHTML(quote.story.city)}</cite></blockquote>
-            <button class="btn btn-primary" id="top-gear-add">Add to Cart</button>
-          </div>`;
+            <span class="kit-price">${formatPrice(product.price)}</span>
+            <button class="kit-add" type="button" data-add="${id}" aria-label="Add ${product.name} to cart">${icon("plus")}</button>
+          </li>`;
       })
       .join("");
 
-    document.getElementById("top-gear-add").addEventListener("click", () => addToCart(top[0]));
-    revealOnScroll();
+    document.getElementById("top-gear").innerHTML = `
+      <div class="kit-cover" style="background-image:url('images/trip/${kitType}-1.jpg')">
+        <div class="kit-cover-top">
+          <span class="kit-type">${icon(info.icon)} ${info.label}</span>
+          <h3>The ${info.label.toLowerCase()} kit</h3>
+          <p>Picked from ${kit.stories.length} ${kit.stories.length === 1 ? "story" : "stories"} of travellers like you.</p>
+        </div>
+        <blockquote>“${escapeHTML(quote.text)}”
+          <cite>${escapeHTML(quote.story.name)}, ${escapeHTML(quote.story.city)} · about ${first.name}</cite></blockquote>
+        <div class="kit-total">
+          <span><small>${kit.ids.length} items</small><strong>${formatPrice(total)}</strong></span>
+          <button class="btn kit-add-all" type="button" id="kit-add-all">${icon("shopping-bag")} Add the whole kit</button>
+        </div>
+      </div>
+      <ol class="kit-list">${rows}</ol>`;
+
+    document.getElementById("kit-add-all").addEventListener("click", () => {
+      kit.ids.forEach((id) => addToCart(id));
+      showToast(`${kit.ids.length} items of the ${info.label.toLowerCase()} kit added to cart`);
+    });
   }
+
+  // Tabs and the (+) buttons
+  document.getElementById("kit-tabs").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    kitType = button.dataset.type;
+    document.querySelectorAll("#kit-tabs button").forEach((b) => b.classList.toggle("active", b === button));
+    renderKit();
+  });
+  document.getElementById("top-gear").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-add]");
+    if (!button) return;
+    addToCart(button.dataset.add);
+    button.classList.add("added"); // the + turns into a tick for a moment
+    button.innerHTML = icon("check");
+    setTimeout(() => {
+      button.classList.remove("added");
+      button.innerHTML = icon("plus");
+    }, 1400);
+  });
 
   // ---------- Story cards ----------
   function storyCardHTML(story) {
