@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trip Planner | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224b">
-  <link rel="stylesheet" href="css/apple.css?v=20261224b">
+  <link rel="stylesheet" href="css/style.css?v=20261224c">
+  <link rel="stylesheet" href="css/apple.css?v=20261224c">
 </head>
 <body>
 
@@ -33,12 +33,8 @@
         <h1>Trip Planner</h1>
         <p class="muted">Enter your trip. We check live weather, exchange rate, plug type and
           public holidays, then prepare your packing list.</p>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-
+        <!-- The form sits on the photo, so the photo stays visible around it -->
         <form class="trip-form" id="trip-form" novalidate>
           <div class="form-group">
             <label for="city">Destination city</label>
@@ -85,9 +81,14 @@
 
           <button class="btn btn-primary plan-btn" type="submit" id="plan-btn">Pack my suitcase</button>
         </form>
-        <p class="muted" style="margin-top:10px;font-size:0.9rem">
+        <p class="muted trip-note">
           The weather forecast covers the next 16 days, so the trip must end within this period.
         </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
 
         <!-- Results are drawn here by trip.js -->
         <div id="trip-result"></div>
@@ -102,12 +103,12 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224b"></script>
-  <script src="js/common.js?v=20261224b"></script>
-  <script src="js/country-data.js?v=20261224b"></script>
-  <script src="js/icons.js?v=20261224b"></script>
-  <script src="js/trip.js?v=20261224b"></script>
+  <script src="js/products.js?v=20261224c"></script>
+  <script src="js/common.js?v=20261224c"></script>
+  <script src="js/country-data.js?v=20261224c"></script>
+  <script src="js/icons.js?v=20261224c"></script>
+  <script src="js/trip.js?v=20261224c"></script>
   <!-- Real product ratings from the reviews (Firestore) -->
-  <script type="module" src="js/ratings.js?v=20261224b"></script>
+  <script type="module" src="js/ratings.js?v=20261224c"></script>
 </body>
 </html>

@@ -1201,7 +1201,8 @@ img {
   display: block;
 }
 
-/* Trip Planner header: photo that changes with the trip type (set in trip.js) */
+/* Trip Planner header: photo that changes with the trip type (set in trip.js).
+   The form is inside this header, so the photo is behind the whole form. */
 .page-head.trip-hero {
   position: relative;
   background-color: #1d1d1f;
@@ -1209,7 +1210,7 @@ img {
   background-size: cover;
   background-position: center;
   transition: background-image 0.6s ease;
-  padding: 70px 0 130px;
+  padding: 60px 0 40px;
   color: #fff;
 }
 
@@ -1230,14 +1231,54 @@ img {
   color: #fff;
 }
 
-/* The form card moves up onto the bottom of the photo */
 .page-head.trip-hero + .section {
-  padding-top: 0;
+  padding-top: 32px;
 }
 
-.page-head.trip-hero + .section .trip-form {
-  position: relative;
-  margin-top: -90px;
+/* Frosted glass form: the photo is seen through it, blurred */
+.trip-hero .trip-form {
+  margin-top: 28px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.trip-hero .trip-form label,
+.trip-hero .trip-form legend {
+  color: #fff;
+}
+
+/* Inputs stay almost solid, so what you type is easy to read */
+.trip-hero .trip-form .form-control {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d1d1f;
+  border-color: transparent;
+}
+
+body.dark .trip-hero .trip-form .form-control {
+  background: rgba(28, 28, 30, 0.85);
+  color: #f5f5f7;
+}
+
+/* Trip type chips that are not chosen: light glass */
+.trip-hero .trip-types input:not(:checked) + span {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.trip-hero .error-text {
+  color: #ffb4ab;
+}
+
+.trip-hero .trip-note {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  text-align: left;
+  opacity: 0.85;
 }
 
 /* Line icons from icons.js: as big as the text, on the text line */
