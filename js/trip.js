@@ -828,9 +828,24 @@ document.addEventListener("DOMContentLoaded", () => {
     timer = setInterval(() => showSlide(current + 1), SLIDE_TIME);
   };
 
+  // City break has a video. The other types use the photo slideshow.
+  const tripHeroBox = document.getElementById("trip-hero");
+  const cityVideo = document.getElementById("trip-video");
+  const useVideo = (on) => {
+    tripHeroBox.classList.toggle("show-video", on);
+    if (on) {
+      cityVideo.play().catch(() => {}); // the browser may block autoplay: the poster stays
+      clearInterval(timer);
+    } else {
+      cityVideo.pause();
+    }
+  };
+
   // Start the slideshow again with the photos of the newest type
   const updateBackground = () => {
     const lastType = chosenOrder[chosenOrder.length - 1];
+    useVideo(lastType === "city");
+    if (lastType === "city") return;
     slides = lastType ? photosOf(lastType) : mixedPhotos();
     // One dot for each photo; clicking a dot shows that photo
     dotsBox.innerHTML = slides

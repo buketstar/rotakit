@@ -2035,3 +2035,47 @@ body.dark .gallery-stage {
     transform: none;
   }
 }
+
+/* City break video. The file is a sideways (portrait) video of a wide city view,
+   so the video is turned 90 degrees: its width is the header height and the other way round. */
+.trip-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  container-type: size;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.trip-video video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  object-fit: cover;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.page-head.trip-hero.show-video .trip-video {
+  opacity: 1;
+}
+
+/* With the video: no photo frame and no dots */
+.trip-photo,
+.trip-dots {
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.page-head.trip-hero.show-video .trip-photo,
+.page-head.trip-hero.show-video .trip-dots {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Darker on the right, behind the form */
+.page-head.trip-hero.show-video::before {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.5));
+}
