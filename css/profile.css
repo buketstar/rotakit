@@ -339,6 +339,47 @@ body.dark .globe-card {
   transform: translate(10px, -50%);
 }
 
+/* Clickable city name on the globe */
+.globe-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border: none;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: opacity 0.3s, box-shadow 0.2s;
+}
+
+.globe-city span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+}
+
+.globe-city.upcoming span {
+  background: #ff9f0a;
+  box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.25);
+}
+
+.globe-city:hover {
+  box-shadow: 0 0 0 2px #0071e3, 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+body.dark .globe-city {
+  background: rgba(44, 44, 46, 0.92);
+  color: #f5f5f7;
+}
+
 /* globe.gl's help text is not needed */
 .scene-nav-info {
   display: none;

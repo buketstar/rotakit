@@ -91,35 +91,56 @@ document.addEventListener("DOMContentLoaded", () => {
     .arcDashGap(0.15)
     .arcDashAnimateTime(2500)
     .arcAltitudeAutoScale(0.3)
-    // City dots (click = card) and soft rings around them
-    .pointLat((trip) => trip.latitude)
-    .pointLng((trip) => trip.longitude)
-    .pointColor((trip) => (trip.completed ? "#0071e3" : "#ff9f0a"))
-    .pointAltitude(0.015)
-    .pointRadius(0.9)
-    .pointLabel((trip) => escapeHTML(trip.city))
-    .onPointClick(showTripCard)
+    // A click on a visited country also opens its trip (bigger target than a city)
+    .onHexPolygonClick((country) => {
+      const trip = globeTrips.find((item) => item.countryCode === country.properties.code);
+      if (trip) showTripCard(trip);
+    })
+    .onHexPolygonHover((country) => {
+      const hasTrip = country && globeTrips.some((item) => item.countryCode === country.properties.code);
+      globeBox.style.cursor = hasTrip ? "pointer" : "";
+    })
+    // Soft rings around the cities
     .ringLat((trip) => trip.latitude)
     .ringLng((trip) => trip.longitude)
     .ringColor(() => (t) => `rgba(0, 113, 227, ${1 - t})`)
     .ringMaxRadius(3)
     .ringPropagationSpeed(1.5)
     .ringRepeatPeriod(1600)
-    // "Home" pill on Istanbul
-    .htmlElementsData([HOME])
+    // HTML labels that follow the globe: "Home" on Istanbul and a
+    // clickable name pill for every city (easy to click)
     .htmlLat((place) => place.latitude)
     .htmlLng((place) => place.longitude)
-    .htmlElement(() => {
-      const label = document.createElement("span");
-      label.className = "globe-home";
-      label.textContent = "Home";
-      return label;
+    .htmlElement((place) => {
+      if (place === HOME) {
+        const label = document.createElement("span");
+        label.className = "globe-home";
+        label.textContent = "Home";
+        return label;
+      }
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "globe-city" + (place.completed ? "" : " upcoming");
+      pill.innerHTML = `<span></span>${escapeHTML(place.city)}`;
+      pill.addEventListener("click", () => showTripCard(place));
+      return pill;
+    })
+    // Labels on the back of the globe are hidden and cannot be clicked
+    .htmlElementVisibilityModifier((element, isVisible) => {
+      element.style.opacity = isVisible ? 1 : 0;
+      element.style.pointerEvents = isVisible ? "auto" : "none";
     });
 
-  // Turns slowly by itself; no zoom with the mouse wheel (the page scrolls)
+  // Turns slowly by itself until the user touches it; no zoom with the
+  // mouse wheel (the page scrolls)
+  let touched = false;
   globe.controls().autoRotate = true;
   globe.controls().autoRotateSpeed = 0.5;
   globe.controls().enableZoom = false;
+  globeBox.addEventListener("pointerdown", () => {
+    touched = true;
+    globe.controls().autoRotate = false;
+  });
 
   // Colours for light and dark mode
   function paintGlobe() {
@@ -154,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderMap(trips, stats) {
     globeTrips = trips.filter((trip) => typeof trip.latitude === "number");
-    globe.arcsData(globeTrips).pointsData(globeTrips).ringsData(globeTrips);
+    globe.arcsData(globeTrips).ringsData(globeTrips).htmlElementsData([HOME, ...globeTrips]);
     paintGlobe();
 
     // Start above the last trip (or home)
@@ -168,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : `<strong>${stats.km.toLocaleString("en-US")} km</strong>
          <span>${stats.trips} ${stats.trips === 1 ? "trip" : "trips"} · ${stats.countries.length}
            ${stats.countries.length === 1 ? "country" : "countries"}${trips.length > stats.trips ? ` · ${trips.length - stats.trips} upcoming` : ""}</span>
-         <small class="globe-hint">${icon("globe")} Drag to spin · click a city</small>`;
+         <small class="globe-hint">${icon("globe")} Drag to spin · tap a city or country</small>`;
   }
 
   // Click on a city: turn to it, stop turning, show a small card
@@ -194,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function hideTripCard() {
     tripCard.classList.remove("open");
     tripCard.parentElement.classList.remove("card-open");
-    globe.controls().autoRotate = true;
+    globe.controls().autoRotate = !touched; // stays still after the user touched it
   }
 
   tripCard.addEventListener("click", (event) => {
