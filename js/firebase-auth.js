@@ -1,6 +1,8 @@
 // =========================================================
 // Login with Google (Firebase Authentication)
 // Loaded as a module on login.html
+// Normal login is also sent to Firebase (email + password),
+// so the database knows who writes a review (see reviews.js).
 // =========================================================
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -8,6 +10,9 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
   signOut,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { firebaseConfig } from "./firebase-config.js";
@@ -54,4 +59,35 @@ if (firebaseConfig.apiKey.startsWith("YOUR_")) {
       googleButton.disabled = false;
     }
   });
+
+  // ---------- Normal login: also log in to Firebase ----------
+  // auth.js calls this after the localStorage check is OK.
+  //   isNewUser = true  -> register: create a Firebase account
+  //   isNewUser = false -> login: log in to the Firebase account
+  async function createAccount(name, email, password) {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(result.user, { displayName: name });
+  }
+
+  window.firebaseEmailLogin = async (name, email, password, isNewUser) => {
+    try {
+      if (isNewUser) {
+        await createAccount(name, email, password);
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+      }
+    } catch (error) {
+      // Account registered before reviews existed has no Firebase account yet
+      try {
+        if (isNewUser) {
+          await signInWithEmailAndPassword(auth, email, password);
+        } else {
+          await createAccount(name, email, password);
+        }
+      } catch (error2) {
+        // Login still works with localStorage, only reviews are disabled
+        console.warn("Firebase login failed: " + error2.code);
+      }
+    }
+  };
 }

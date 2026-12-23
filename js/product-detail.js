@@ -18,7 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("crumb").textContent = product.name;
 
   let quantity = 1;
-  const userRating = loadData(KEYS.ratings, {})[product.id] || 0;
 
   // ---------- Draw product information ----------
   detail.innerHTML = `
@@ -26,8 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="detail-info">
       <span class="product-category">${product.category}</span>
       <h1>${product.name}</h1>
-      <span class="stars">${renderStars(product.rating)}</span>
-      <span class="muted">${product.rating} / 5</span>
+      <!-- Average of the customer reviews (updated by reviews.js) -->
+      <a href="#reviews" class="rating-link" data-rating="${product.id}">${ratingHTML(product.id)}</a>
       <div class="detail-price">${priceHTML(product)}
         ${getDiscount(product) ? `<span class="sale-badge" style="position:static">-${getDiscount(product)}%</span>` : ""}
       </div>
@@ -45,15 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <button class="btn btn-primary" id="add-btn">Add to Cart</button>
         <button class="btn btn-outline" id="wish-btn"></button>
-      </div>
-
-      <!-- Bonus: user rating saved in localStorage -->
-      <div class="rate-box">
-        <strong>Rate this product</strong>
-        <div class="rate-stars" id="rate-stars">
-          ${[1, 2, 3, 4, 5].map((n) => `<button data-star="${n}">★</button>`).join("")}
-        </div>
-        <small class="muted" id="rate-text"></small>
       </div>
     </div>`;
 
@@ -83,28 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     drawWish();
   });
 
-  // ---------- Star rating ----------
-  const starButtons = document.querySelectorAll("#rate-stars button");
-  const rateText = document.getElementById("rate-text");
-
-  function drawRating(value) {
-    starButtons.forEach((btn) => {
-      btn.classList.toggle("on", Number(btn.dataset.star) <= value);
-    });
-    rateText.textContent = value ? `Your rating: ${value} / 5` : "You have not rated yet.";
-  }
-
-  starButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const value = Number(btn.dataset.star);
-      const ratings = loadData(KEYS.ratings, {});
-      ratings[product.id] = value;
-      saveData(KEYS.ratings, ratings);
-      drawRating(value);
-      showToast("Thanks for your rating!");
-    });
-  });
-  drawRating(userRating);
+  // Star rating and reviews are in reviews.js (Firestore database)
 
   // ---------- Related products (same category, max 4) ----------
   const related = PRODUCTS.filter(

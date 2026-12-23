@@ -1,6 +1,7 @@
 // =========================================================
 // Normal login & registration (data kept in localStorage)
 // Google login is in firebase-auth.js
+// Normal login also logs in to Firebase, so the user can write reviews
 //
 // Users list in localStorage:
 //   rk_users       -> [{ name, email, password }]
@@ -8,6 +9,13 @@
 // NOTE: a real shop would keep passwords on a server, hashed.
 // This is a front-end only project, so localStorage is used.
 // =========================================================
+
+// Also log in to Firebase (needed for writing reviews), see firebase-auth.js
+async function loginToFirebase(name, email, password, isNewUser) {
+  if (window.firebaseEmailLogin) {
+    await window.firebaseEmailLogin(name, email, password, isNewUser);
+  }
+}
 
 // Save the logged-in user and go to the home page
 function loginUser(user) {
@@ -73,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---------- Register ----------
-  document.getElementById("register-form").addEventListener("submit", (event) => {
+  document.getElementById("register-form").addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = document.getElementById("reg-name").value.trim();
@@ -100,11 +108,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     users.push({ name, email, password });
     saveData(KEYS.users, users);
+    await loginToFirebase(name, email, password, true);
     loginUser({ name, email, provider: "local" });
   });
 
   // ---------- Login ----------
-  document.getElementById("login-form").addEventListener("submit", (event) => {
+  document.getElementById("login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const email = document.getElementById("login-email").value.trim().toLowerCase();
@@ -123,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showFormMessage("auth-message", "error", "Wrong email or password.");
       return;
     }
+    await loginToFirebase(found.name, found.email, password, false);
     loginUser({ name: found.name, email: found.email, provider: "local" });
   });
 });

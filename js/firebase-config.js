@@ -9,10 +9,10 @@
 // =========================================================
 
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyBPQ9MxdDa27-V1J3Z__6oXmre4wjuQjp0",
+  authDomain: "project-3be83.firebaseapp.com",
+  projectId: "project-3be83",
+  storageBucket: "project-3be83.firebasestorage.app",
+  messagingSenderId: "821654833669",
+  appId: "1:821654833669:web:3b94d59b42becec838ea6c",
 };

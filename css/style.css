@@ -540,6 +540,10 @@ img {
   letter-spacing: 1px;
 }
 
+.stars small {
+  letter-spacing: normal;
+}
+
 .shop-layout {
   display: grid;
   grid-template-columns: 250px 1fr;
@@ -641,11 +645,57 @@ img {
   font-weight: 600;
 }
 
-.rate-box {
-  background: var(--surface-2);
-  border-radius: 10px;
-  padding: 14px;
-  margin-top: 16px;
+.rating-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Customer reviews (reviews.js) */
+.review-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.review-form-box,
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.review-form-box textarea {
+  resize: vertical;
+  margin-top: 8px;
+}
+
+.review-form-box .btn {
+  margin-top: 10px;
+}
+
+.review-list {
+  display: grid;
+  gap: 14px;
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.review-card p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.btn-small {
+  margin-top: 10px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
 }
 
 .rate-stars button {
@@ -1106,6 +1156,7 @@ img {
 @media (max-width: 900px) {
   .hero-grid,
   .detail-grid,
+  .review-layout,
   .cart-layout,
   .about-grid {
     grid-template-columns: 1fr;

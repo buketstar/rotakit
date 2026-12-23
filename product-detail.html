@@ -36,6 +36,18 @@
       </div>
     </section>
 
+    <!-- Customer reviews: filled by reviews.js (Firestore database) -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <h2 class="section-title">Customer reviews</h2>
+        <p class="section-subtitle" id="review-summary">Loading reviews...</p>
+        <div class="review-layout">
+          <div class="review-form-box" id="review-form-box"></div>
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <h2 class="section-title">You may also like</h2>
@@ -54,6 +66,9 @@
 
   <script src="js/products.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/validation.js"></script>
   <script src="js/product-detail.js"></script>
+  <!-- type="module" lets us import Firebase from its CDN -->
+  <script type="module" src="js/reviews.js"></script>
 </body>
 </html>
