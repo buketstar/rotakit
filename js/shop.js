@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("product-grid");
   const searchInput = document.getElementById("search");
   const categoryBox = document.getElementById("category-chips");
-  const priceBox = document.getElementById("price-chips");
+  const priceSelect = document.getElementById("price");
   const sortSelect = document.getElementById("sort");
   const resultCount = document.getElementById("result-count");
   const clearButton = document.getElementById("clear-filters");
@@ -21,26 +21,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
   if (CATEGORIES.includes(params.get("category"))) category = params.get("category");
 
-  // One button per category, with the number of products in it
-  function categoryButton(value, label, count) {
+  // One button per category
+  function categoryButton(value, label) {
     const active = value === category ? " active" : "";
-    return `<button class="chip${active}" data-category="${value}">${label} <span>${count}</span></button>`;
+    return `<button class="chip${active}" data-category="${value}">${label}</button>`;
   }
 
   categoryBox.innerHTML =
-    categoryButton("all", "All", PRODUCTS.length) +
-    CATEGORIES.map((name) => {
-      const count = PRODUCTS.filter((product) => product.category === name).length;
-      return categoryButton(name, name, count);
-    }).join("");
+    categoryButton("all", "All") + CATEGORIES.map((name) => categoryButton(name, name)).join("");
 
   // On phones the buttons scroll sideways: bring the chosen one into view
   const activeChip = categoryBox.querySelector(".chip.active");
   categoryBox.scrollLeft = activeChip.offsetLeft - categoryBox.offsetLeft - 8;
 
   // Make only the clicked button look selected
-  function selectChip(box, chip) {
-    box.querySelectorAll(".chip").forEach((button) => button.classList.remove("active"));
+  function selectChip(chip) {
+    categoryBox.querySelectorAll(".chip").forEach((button) => button.classList.remove("active"));
     chip.classList.add("active");
   }
 
@@ -71,17 +67,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const chip = event.target.closest(".chip");
     if (!chip) return;
     category = chip.dataset.category;
-    selectChip(categoryBox, chip);
+    selectChip(chip);
     updateList();
   });
 
-  // Price button clicked
-  priceBox.addEventListener("click", (event) => {
-    const chip = event.target.closest(".chip");
-    if (!chip) return;
-    min = Number(chip.dataset.min);
-    max = chip.dataset.max === "" ? Infinity : Number(chip.dataset.max);
-    selectChip(priceBox, chip);
+  // Price range chosen, e.g. "500-1500" (an empty end means no limit)
+  priceSelect.addEventListener("change", () => {
+    const [low, high] = priceSelect.value.split("-");
+    min = Number(low);
+    max = high === "" ? Infinity : Number(high);
     updateList();
   });
 
@@ -93,8 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
     category = "all";
     min = 0;
     max = Infinity;
-    selectChip(categoryBox, categoryBox.querySelector(".chip"));
-    selectChip(priceBox, priceBox.querySelector(".chip"));
+    priceSelect.value = "0-";
+    selectChip(categoryBox.querySelector(".chip"));
     updateList();
   });
 

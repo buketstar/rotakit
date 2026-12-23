@@ -615,50 +615,33 @@ body.dark .gallery-stage {
   min-width: 0;
 }
 
-.price-chips,
 .category-chips {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
-}
-
-.category-chips {
   margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--surface-2);
 }
 
 .chip {
-  border: 1px solid var(--border);
+  border: none;
   background: transparent;
-  color: var(--text);
+  color: var(--muted);
   border-radius: 980px;
-  padding: 8px 14px;
-  font-size: 0.85rem;
+  padding: 7px 14px;
+  font-size: 0.88rem;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.chip span {
-  color: var(--muted);
-  margin-left: 2px;
-  font-size: 0.78rem;
+  transition: background 0.2s, color 0.2s;
 }
 
 .chip:hover {
-  border-color: var(--text);
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .chip.active {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
-}
-
-.chip.active span {
-  color: inherit;
-  opacity: 0.7;
+  background: var(--primary);
+  color: #fff;
 }
 
 .sort-select {
@@ -691,18 +674,13 @@ body.dark .gallery-stage {
 
 /* Phones: categories scroll sideways instead of taking many rows */
 @media (max-width: 600px) {
-  .category-chips,
-  .price-chips {
+  .category-chips {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
   }
 
-  .price-chips {
-    width: 100%;
-  }
-
   .sort-select {
-    width: 100%;
+    flex: 1;
   }
 }
