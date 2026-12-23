@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Community | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224o">
-  <link rel="stylesheet" href="css/apple.css?v=20261224o">
-  <link rel="stylesheet" href="css/profile.css?v=20261224o">
+  <link rel="stylesheet" href="css/style.css?v=20261224q">
+  <link rel="stylesheet" href="css/apple.css?v=20261224q">
+  <link rel="stylesheet" href="css/profile.css?v=20261224q">
 </head>
 <body>
 
@@ -31,16 +31,21 @@
 
   <main class="community-page">
 
-    <section class="page-head community-head">
-      <div class="container">
-        <span class="eyebrow">Community</span>
-        <h1>Real trips. Real packing lists.</h1>
-        <p class="muted">See what other travellers packed, what they used and what they wished they had.</p>
-        <div class="community-stats" id="community-stats"></div>
+    <!-- ===== Title on the left, featured story on the right ===== -->
+    <section class="community-hero">
+      <div class="container community-hero-grid">
+        <div class="community-hero-text">
+          <span class="eyebrow">Community</span>
+          <h1>Real trips.<br>Real packing lists.</h1>
+          <p class="muted">See what other travellers packed, what they used and what they wished they had.</p>
+          <div class="stat-pills" id="community-stats"></div>
+          <div class="flag-strip" id="community-flags"></div>
+        </div>
+        <div class="featured-stack" id="featured-stories"></div>
       </div>
     </section>
 
-    <!-- ===== Most useful gear ===== -->
+    <!-- ===== Most useful gear: one big card + three small ones ===== -->
     <section class="profile-section hidden" id="top-gear-section">
       <div class="container">
         <div class="profile-section-head">
@@ -49,7 +54,23 @@
             <p class="muted">Products travellers marked as useful most often.</p>
           </div>
         </div>
-        <div class="top-gear" id="top-gear"></div>
+        <div class="gear-bento" id="top-gear"></div>
+      </div>
+    </section>
+
+    <!-- ===== Invitation to share ===== -->
+    <section class="profile-section">
+      <div class="container">
+        <div class="share-band rise">
+          <div>
+            <h2>Back from a trip?</h2>
+            <p>Tell other travellers what you packed, what you used and what you missed.</p>
+          </div>
+          <a class="btn share-band-btn" href="profile.html">Share your story <span data-icon="arrow-right"></span></a>
+          <span class="share-band-art" aria-hidden="true">
+            <span data-icon="plane"></span><span data-icon="map-pin"></span><span data-icon="luggage"></span>
+          </span>
+        </div>
       </div>
     </section>
 
@@ -113,11 +134,11 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224o"></script>
-  <script src="js/common.js?v=20261224o"></script>
-  <script src="js/icons.js?v=20261224o"></script>
-  <script src="js/trips-data.js?v=20261224o"></script>
+  <script src="js/products.js?v=20261224q"></script>
+  <script src="js/common.js?v=20261224q"></script>
+  <script src="js/icons.js?v=20261224q"></script>
+  <script src="js/trips-data.js?v=20261224q"></script>
   <!-- type="module": community.js reads the stories from Firestore -->
-  <script type="module" src="js/community.js?v=20261224o"></script>
+  <script type="module" src="js/community.js?v=20261224q"></script>
 </body>
 </html>
