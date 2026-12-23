@@ -65,14 +65,21 @@
             <div class="error-text" id="children-error"></div>
           </div>
 
-          <!-- Trip type: radio buttons styled as chips -->
+          <div class="form-group">
+            <label for="budget">Budget (₺, optional)</label>
+            <input class="form-control" type="number" id="budget" min="100" step="50" placeholder="e.g. 3000">
+            <div class="error-text" id="budget-error"></div>
+          </div>
+
+          <!-- Trip type: checkboxes styled as chips (one or more) -->
           <fieldset class="trip-types">
-            <legend>Trip type</legend>
-            <label><input type="radio" name="trip-type" value="city" checked><span>🏙️ City break</span></label>
-            <label><input type="radio" name="trip-type" value="beach"><span>🏖️ Beach</span></label>
-            <label><input type="radio" name="trip-type" value="ski"><span>⛷️ Ski / Winter</span></label>
-            <label><input type="radio" name="trip-type" value="business"><span>💼 Business</span></label>
-            <label><input type="radio" name="trip-type" value="nature"><span>🥾 Nature &amp; Hiking</span></label>
+            <legend>Trip type (choose one or more)</legend>
+            <label><input type="checkbox" name="trip-type" value="city" checked><span>🏙️ City break</span></label>
+            <label><input type="checkbox" name="trip-type" value="beach"><span>🏖️ Beach</span></label>
+            <label><input type="checkbox" name="trip-type" value="ski"><span>⛷️ Ski / Winter</span></label>
+            <label><input type="checkbox" name="trip-type" value="business"><span>💼 Business</span></label>
+            <label><input type="checkbox" name="trip-type" value="nature"><span>🥾 Nature &amp; Hiking</span></label>
+            <div class="error-text" id="types-error"></div>
           </fieldset>
 
           <button class="btn btn-primary plan-btn" type="submit" id="plan-btn">Pack my suitcase</button>
@@ -90,7 +97,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <p>© <span id="year"></span> RotaKit - MIS326 Web Programming Final Project</p>
-      <p>Data: Open-Meteo, Frankfurter, Nager.Date, flagcdn · Banner photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a></p>
+      <p>Data: Open-Meteo, ExchangeRate-API, Frankfurter, Nager.Date, flagcdn · Banner photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a></p>
     </div>
   </footer>
 
@@ -98,5 +105,7 @@
   <script src="js/common.js"></script>
   <script src="js/country-data.js"></script>
   <script src="js/trip.js"></script>
+  <!-- Real product ratings from the reviews (Firestore) -->
+  <script type="module" src="js/ratings.js"></script>
 </body>
 </html>

@@ -15,13 +15,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const lastTrip = loadData(KEYS.lastTrip, null);
   if (lastTrip) {
     const box = document.getElementById("last-trip");
+    // Older saved trips have one "type", new ones a list of "types"
+    const tripTypes = lastTrip.types ? lastTrip.types.join(",") : lastTrip.type || "city";
     box.innerHTML = `
       <div>
         <strong>Your last plan: ${lastTrip.city}, ${lastTrip.country}</strong>
         <p class="muted">${lastTrip.days} days from ${lastTrip.startDate}</p>
       </div>
       <a class="btn btn-outline"
-         href="trip.html?city=${encodeURIComponent(lastTrip.city)}&type=${lastTrip.type || "city"}">Open plan</a>`;
+         href="trip.html?city=${encodeURIComponent(lastTrip.city)}&type=${tripTypes}">Open plan</a>`;
     box.classList.remove("hidden");
   }
 

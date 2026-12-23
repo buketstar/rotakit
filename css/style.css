@@ -1026,9 +1026,9 @@ img {
   min-width: 0;
 }
 
-/* Trip type chips (hidden radio + styled span) */
+/* Trip type chips (hidden checkbox + styled span) */
 .trip-types {
-  grid-column: 1 / 5;
+  grid-column: 2 / 5;
   border: none;
   display: flex;
   flex-wrap: wrap;
@@ -1065,9 +1065,32 @@ img {
   outline: 2px solid var(--accent);
 }
 
+.trip-types .error-text {
+  width: 100%;
+}
+
 .plan-btn {
   height: 46px;
   white-space: nowrap;
+}
+
+/* Packing list: rating, "already in cart" tag, budget */
+.pack-rating {
+  font-size: 0.85rem;
+}
+
+.in-cart-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--success);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.over-budget {
+  color: var(--danger);
 }
 
 /* Packing list groups */
