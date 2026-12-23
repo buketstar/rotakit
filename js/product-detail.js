@@ -21,20 +21,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- Draw product information ----------
   detail.innerHTML = `
-    ${productImageHTML(product, "large")}
+    <div class="gallery" id="gallery"></div>
     <div class="detail-info">
       <span class="product-category">${product.category}</span>
       <h1>${product.name}</h1>
-      <!-- Average of the customer reviews (updated by reviews.js) -->
-      <a href="#reviews" class="rating-link" data-rating="${product.id}">${ratingHTML(product.id)}</a>
+      <div class="detail-meta">
+        <!-- Average of the customer reviews (updated by reviews.js) -->
+        <a href="#reviews" class="rating-link" data-rating="${product.id}">${ratingHTML(product.id)}</a>
+        <span class="muted">· Brand: <strong>RotaKit</strong> · SKU: ${product.sku}</span>
+      </div>
       <div class="detail-price">${priceHTML(product)}
         ${getDiscount(product) ? `<span class="sale-badge" style="position:static">-${getDiscount(product)}%</span>` : ""}
       </div>
       ${stockHTML(product)}
-      <p>${product.description}</p>
-      <ul class="feature-list">
-        ${product.features.map((feature) => `<li>${feature}</li>`).join("")}
-      </ul>
+
+      <!-- Colour and size buttons (from common.js) -->
+      <div id="variant-picker">${variantPickerHTML(product)}</div>
 
       <div class="detail-actions">
         <div class="qty-control">
@@ -42,10 +44,54 @@ document.addEventListener("DOMContentLoaded", () => {
           <span id="qty">1</span>
           <button id="qty-plus">+</button>
         </div>
-        <button class="btn btn-primary" id="add-btn">Add to Cart</button>
+        <button class="btn btn-primary" id="add-btn" ${product.stock === 0 ? "disabled" : ""}>Add to Cart</button>
         <button class="btn btn-outline" id="wish-btn"></button>
       </div>
+
+      <ul class="perks">
+        <li>🚚 Order today, delivered by <strong>${deliveryDate()}</strong></li>
+        <li>${product.price >= 1500 ? "✅ Free shipping for this product" : "📦 Free shipping over ₺1.500"}</li>
+        <li>↩️ 14-day free returns · 🛡️ 2-year warranty</li>
+      </ul>
+
+      <!-- Tabs: description / specifications / shipping -->
+      <div class="tabs detail-tabs">
+        <button class="tab active" data-panel="panel-desc">Description</button>
+        <button class="tab" data-panel="panel-specs">Specifications</button>
+        <button class="tab" data-panel="panel-ship">Shipping &amp; Returns</button>
+      </div>
+      <div class="tab-panel" id="panel-desc">
+        <p>${product.description}</p>
+        <ul class="feature-list">
+          ${product.features.map((feature) => `<li>${feature}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="tab-panel hidden" id="panel-specs">${specsTableHTML(product)}</div>
+      <div class="tab-panel hidden" id="panel-ship">
+        <p>📦 Orders placed before 16:00 leave our warehouse the same day.</p>
+        <p>🚚 Delivery in 1-3 business days anywhere in Türkiye. Shipping is ₺79,90, free over ₺1.500.</p>
+        <p>↩️ Not happy? Send it back within 14 days in its original box, the return is free.</p>
+      </div>
+
     </div>`;
+
+  // ---------- Photo gallery + 360° view (gallery.js) ----------
+  const gallery = createGallery(document.getElementById("gallery"), product);
+
+  // ---------- Colour / size choice ----------
+  const picker = setupVariantPicker(document.getElementById("variant-picker"), product, (color) => {
+    gallery.changeColor(color, color === product.colors[0].name);
+  });
+
+  // ---------- Tabs ----------
+  document.querySelectorAll(".detail-tabs .tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".detail-tabs .tab").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.add("hidden"));
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.panel).classList.remove("hidden");
+    });
+  });
 
   // ---------- Quantity buttons ----------
   const qtyText = document.getElementById("qty");
@@ -59,7 +105,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("add-btn").addEventListener("click", () => {
-    addToCart(product.id, quantity);
+    const choice = picker.getChoice();
+    if (!choice) return; // a size must be chosen first
+    addToCart(product.id, quantity, choice);
   });
 
   // ---------- Wishlist button ----------
@@ -91,3 +139,36 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProductGrid(relatedGrid, related);
   enableGridButtons(relatedGrid);
 });
+
+// Delivery date = today + 2 business days (Saturday and Sunday are skipped)
+function deliveryDate() {
+  const date = new Date();
+  let added = 0;
+  while (added < 2) {
+    date.setDate(date.getDate() + 1);
+    if (date.getDay() !== 0 && date.getDay() !== 6) added++;
+  }
+  return date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+}
+
+// Specifications table. Features like "Weight: 2.4 kg" become a row "Weight | 2.4 kg".
+function specsTableHTML(product) {
+  const rows = [
+    ["Product code", product.sku],
+    ["Brand", "RotaKit"],
+    ["Category", product.category],
+  ];
+  if (product.colors.length) rows.push(["Colours", product.colors.map((c) => c.name).join(", ")]);
+  if (product.sizes.length) rows.push(["Sizes", product.sizes.join(", ")]);
+
+  product.features.forEach((feature) => {
+    const parts = feature.split(":");
+    if (parts.length === 2) rows.push([parts[0].trim(), parts[1].trim()]);
+    else rows.push(["Feature", feature]);
+  });
+  rows.push(["Warranty", "2 years"]);
+
+  return `<table class="spec-table">
+    ${rows.map(([key, value]) => `<tr><th>${key}</th><td>${value}</td></tr>`).join("")}
+  </table>`;
+}

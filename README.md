@@ -26,4 +26,4 @@ python -m http.server 8000
 ```
 Then open http://localhost:8000
 
-Product photos: [Pixabay](https://pixabay.com) (Pixabay Content License).
+Banner photos: [Pixabay](https://pixabay.com) (Pixabay Content License). Product photos were chosen by the team.
