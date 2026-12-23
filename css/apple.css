@@ -2273,3 +2273,9 @@ body.dark .gallery-stage {
     grid-template-columns: 1fr;
   }
 }
+
+/* Same heading size in the intro card and the contact form */
+.about-contact-row .contact-box .section-title {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
