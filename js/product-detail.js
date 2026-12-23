@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- Colour / size choice ----------
   const picker = setupVariantPicker(document.getElementById("variant-picker"), product, (color) => {
-    gallery.changeColor(color, color === product.colors[0].name);
+    gallery.changeColor(color);
   });
 
   // ---------- Tabs ----------
