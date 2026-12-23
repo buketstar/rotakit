@@ -470,6 +470,12 @@ const EXTRA_PHOTOS = {
 // instead of cutting it to fill the square ("contain" instead of "cover")
 const SHOW_WHOLE_PHOTO = ["trekking-poles", "water-bottle", "ski-socks"];
 
+// Which part of the photo to keep when it is cut to a square
+// (CSS object-position). Default is the centre: "50% 50%".
+const PHOTO_FOCUS = {
+  "large-suitcase": "50% 100%", // the suitcase stands at the bottom of a tall photo
+};
+
 // Fill in the fields every product needs
 PRODUCTS.forEach((product, index) => {
   if (!product.image) product.image = `images/products/${product.id}.jpg`;
@@ -486,6 +492,7 @@ PRODUCTS.forEach((product, index) => {
   product.sizes = variant.sizes || [];
   product.photos = [product.image, ...(EXTRA_PHOTOS[product.id] || [])];
   product.fit = SHOW_WHOLE_PHOTO.includes(product.id) ? "contain" : "cover";
+  product.focus = PHOTO_FOCUS[product.id] || "50% 50%";
 });
 
 // Turn a colour name into a file-name part: "Forest Green" -> "forest-green"
