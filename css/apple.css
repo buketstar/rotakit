@@ -221,7 +221,7 @@ body.dark .site-header {
   background: transparent;
   border-bottom: none;
   text-align: center;
-  padding-top: 56px;
+  padding-top: 36px;
 }
 
 .page-head {
@@ -229,17 +229,17 @@ body.dark .site-header {
 }
 
 .page-head p {
-  margin-top: 10px;
-  font-size: 1.15rem;
+  margin-top: 6px;
+  font-size: 1.05rem;
 }
 
 /* less empty space between the page title and the content below it */
 .page-head + .section {
-  padding-top: 40px;
+  padding-top: 32px;
 }
 
 .page-head h1 {
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
   letter-spacing: -0.025em;
   line-height: 1.08;
 }
