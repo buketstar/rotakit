@@ -176,9 +176,10 @@ function productImageHTML(product, extraClass = "") {
   // The emoji is always there; the photo covers it.
   // If the photo file is missing, onerror removes the <img> and the emoji shows.
   const photo = product.image
-    ? `<img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.remove()">`
+    ? `<img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.remove()"
+        style="object-position:${product.focus || "50% 50%"}">`
     : "";
-  return `<div class="product-image ${extraClass} fit-${product.fit}" style="background:${product.color}">
+  return `<div class="product-image ${extraClass} fit-${product.fit || "cover"}" style="background:${product.color}">
       <span>${product.icon}</span>${photo}</div>`;
 }
 

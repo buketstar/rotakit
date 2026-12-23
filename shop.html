@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/apple.css">
+  <link rel="stylesheet" href="css/style.css?v=20261224a">
+  <link rel="stylesheet" href="css/apple.css?v=20261224a">
 </head>
 <body>
 
@@ -36,48 +36,41 @@
     </section>
 
     <section class="section">
-      <div class="container shop-layout">
+      <div class="container">
 
-        <!-- ===== Filters ===== -->
-        <aside class="filters">
-          <h3>Filters</h3>
-
-          <div class="form-group">
-            <label for="search">Search</label>
-            <input class="form-control" type="search" id="search" placeholder="Product name...">
-          </div>
-
-          <div class="form-group">
-            <label for="category">Category</label>
-            <select class="form-control" id="category">
-              <option value="all">All categories</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Price (₺)</label>
-            <div class="price-row">
-              <input class="form-control" type="number" id="min-price" placeholder="Min" min="0">
-              <input class="form-control" type="number" id="max-price" placeholder="Max" min="0">
+        <!-- ===== Filters (top bar) ===== -->
+        <div class="shop-filters">
+          <div class="filter-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+              <input type="search" id="search" placeholder="Search products..." aria-label="Search products">
             </div>
-          </div>
 
-          <button class="btn btn-outline btn-block" id="clear-filters">Clear filters</button>
-        </aside>
+            <select class="sort-select" id="price" aria-label="Price">
+              <option value="0-">Any price</option>
+              <option value="0-500">Under ₺500</option>
+              <option value="500-1500">₺500 – 1.500</option>
+              <option value="1500-">₺1.500 and up</option>
+            </select>
 
-        <!-- ===== Products ===== -->
-        <div>
-          <div class="shop-toolbar">
-            <p class="muted" id="result-count"></p>
-            <select class="form-control" id="sort">
-              <option value="default">Sort: Recommended</option>
+            <select class="sort-select" id="sort" aria-label="Sort">
+              <option value="default">Recommended</option>
               <option value="price-asc">Price: Low to high</option>
               <option value="price-desc">Price: High to low</option>
               <option value="rating">Best rated</option>
             </select>
           </div>
-          <div class="product-grid" id="product-grid"></div>
+
+          <!-- Category buttons are added by js/shop.js -->
+          <div class="category-chips" id="category-chips" role="group" aria-label="Category"></div>
         </div>
+
+        <!-- ===== Products ===== -->
+        <div class="shop-toolbar">
+          <p class="muted" id="result-count"></p>
+          <button class="link-btn" id="clear-filters" hidden>Clear filters ✕</button>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
 
       </div>
     </section>
@@ -90,10 +83,10 @@
     </div>
   </footer>
 
-  <script src="js/products.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/shop.js"></script>
+  <script src="js/products.js?v=20261224a"></script>
+  <script src="js/common.js?v=20261224a"></script>
+  <script src="js/shop.js?v=20261224a"></script>
   <!-- type="module" lets us import Firebase from its CDN -->
-  <script type="module" src="js/ratings.js"></script>
+  <script type="module" src="js/ratings.js?v=20261224a"></script>
 </body>
 </html>

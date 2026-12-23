@@ -404,7 +404,6 @@ const VARIANTS = {
   "travel-backpack": { colors: [["Olive Brown", "#5b5236"], BLACK, GREY] },
   "duffel-bag": { colors: [["Olive", "#4b5a3a"], BLACK, NAVY] },
   "anti-theft-bag": { colors: [NAVY, BLACK, GREY] },
-  "packing-cubes": { colors: [["Beige", "#d9c7a7"], NAVY, GREY] },
   "laptop-backpack": { colors: [BLACK, GREY] },
   "toiletry-bag": { colors: [BLACK, NAVY] },
   "passport-wallet": { colors: [GREY, BLACK, NAVY] },
@@ -415,7 +414,6 @@ const VARIANTS = {
   "mini-fan": { colors: [["Mint", "#a8d8c0"], ["White", "#f2f2f2"], ["Pink", "#f2b8c6"]] },
   "water-bottle": { colors: [["Silver", "#c0c4c8"], BLACK, ["Forest Green", "#3f6b4f"]] },
   "travel-umbrella": { colors: [["Steel Blue", "#4a6fa5"], BLACK, ["Red", "#c0392b"]] },
-  "neck-pillow": { colors: [["Light Grey", "#c9c9c4"], NAVY] },
   "travel-blanket": { colors: [["Sky Blue", "#a9c6d3"], GREY] },
   "sleeping-bag": { colors: [["Blue", "#1e4b8f"], ["Green", "#3f6b4f"]] },
   "kids-headphones": { colors: [["Pink", "#f2b8c6"], ["Blue", "#8ecae6"], ["Mint", "#a8d8c0"]] },
@@ -437,25 +435,44 @@ const VARIANTS = {
   "ski-helmet": { colors: [["White", "#f2f2f2"], BLACK], sizes: ["S (52-55 cm)", "M (55-58 cm)", "L (58-61 cm)"] },
   "hiking-boots": { colors: [["Slate Grey", "#4a5568"], ["Brown", "#7a5230"]], sizes: SHOE_SIZES },
   "flip-flops": { colors: [["Lilac", "#e6b8d0"], BLACK, ["Blue", "#3b82f6"]], sizes: SHOE_SIZES },
-  "sun-hat": { colors: [["Olive", "#4b4e3a"], ["Beige", "#d9c7a7"], BLACK], sizes: ["S/M", "L/XL"] },
+  "sun-hat": { colors: [["Olive", "#4b4e3a"]], sizes: ["S/M", "L/XL"] },
 };
 
 // Colours that have their own photo (made from the main photo by changing its colour)
 const COLOR_PHOTOS = {
-  "travel-umbrella": ["Black", "Red"],
-  "rain-jacket": ["Navy", "Yellow", "Black"],
-  "beach-towel": ["Turquoise", "Sun Yellow"],
-  "kids-headphones": ["Blue", "Mint"],
-  "mini-fan": ["Pink"],
-  "duffel-bag": ["Black"],
+  "cabin-suitcase": ["Navy", "Sage", "Silver"],
   "large-suitcase": ["Black", "Navy"],
-  "beanie-gloves": ["Black", "Cream"],
-  "flip-flops": ["Black", "Blue"],
-  "sleeping-bag": ["Green"],
-  "ski-goggles": ["Blue Mirror", "Gold Mirror"],
-  "travel-blanket": ["Grey"],
-  "ski-socks": ["Grey"],
+  "travel-backpack": ["Black", "Grey"],
+  "duffel-bag": ["Black", "Navy"],
   "anti-theft-bag": ["Black", "Grey"],
+  "laptop-backpack": ["Grey"],
+  "toiletry-bag": ["Navy"],
+  "passport-wallet": ["Black", "Navy"],
+  "tsa-lock": ["Black", "White", "Pink"],
+  "luggage-tracker": ["Pink", "Teal"],
+  "phone-pouch": ["Blue"],
+  "cable-organiser": ["Grey"],
+  "mini-fan": ["White", "Pink"],
+  "water-bottle": ["Black", "Forest Green"],
+  "travel-umbrella": ["Black", "Red"],
+  "travel-blanket": ["Grey"],
+  "sleeping-bag": ["Green"],
+  "kids-headphones": ["Blue", "Mint"],
+  "travel-stroller": ["Black"],
+  "beach-towel": ["Turquoise", "Sun Yellow"],
+  "beach-bag": ["Navy"],
+  "sunglasses": ["Tortoise"],
+  "ski-goggles": ["Blue Mirror", "Gold Mirror"],
+  "rain-jacket": ["Navy", "Yellow", "Black"],
+  "down-jacket": ["Olive", "Beige"],
+  "thermal-set": ["Black"],
+  "beanie-gloves": ["Black", "Cream"],
+  "neck-gaiter": ["Grey"],
+  "ski-socks": ["Grey"],
+  "compression-socks": ["Grey"],
+  "ski-helmet": ["Black"],
+  "hiking-boots": ["Brown"],
+  "flip-flops": ["Black", "Blue"],
 };
 
 // Extra photos shown in the gallery of the detail page
@@ -468,6 +485,12 @@ const EXTRA_PHOTOS = {
 // Tall, thin products on a white background: show the whole photo
 // instead of cutting it to fill the square ("contain" instead of "cover")
 const SHOW_WHOLE_PHOTO = ["trekking-poles", "water-bottle", "ski-socks"];
+
+// Which part of the photo to keep when it is cut to a square
+// (CSS object-position). Default is the centre: "50% 50%".
+const PHOTO_FOCUS = {
+  "large-suitcase": "50% 100%", // the suitcase stands at the bottom of a tall photo
+};
 
 // Fill in the fields every product needs
 PRODUCTS.forEach((product, index) => {
@@ -485,6 +508,7 @@ PRODUCTS.forEach((product, index) => {
   product.sizes = variant.sizes || [];
   product.photos = [product.image, ...(EXTRA_PHOTOS[product.id] || [])];
   product.fit = SHOW_WHOLE_PHOTO.includes(product.id) ? "contain" : "cover";
+  product.focus = PHOTO_FOCUS[product.id] || "50% 50%";
 });
 
 // Turn a colour name into a file-name part: "Forest Green" -> "forest-green"

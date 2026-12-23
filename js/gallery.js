@@ -7,33 +7,38 @@
 // =========================================================
 
 function createGallery(box, product) {
+  // Safe defaults, in case an older products.js is still in the browser cache
+  const focus = product.focus || "50% 50%";
+  const photos = product.photos || [product.image];
   // ---------- 1. Build the list of views ----------
   // A view = photo + zoom level + which part of the photo to show.
-  const views = product.photos.map((src, i) => ({
-    src, zoom: 1, pos: "50% 50%", label: i === 0 ? "Main photo" : `Photo ${i + 1}`,
+  const views = photos.map((src, i) => ({
+    src, zoom: 1, pos: i === 0 ? focus : "50% 50%", label: i === 0 ? "Main photo" : `Photo ${i + 1}`,
   }));
-  views.push({ src: product.image, zoom: 1.9, pos: "50% 38%", label: "Close-up: top" });
-  views.push({ src: product.image, zoom: 1.9, pos: "50% 68%", label: "Close-up: detail" });
+  // Close-ups look around the focus point of the photo (centre for most products)
+  const focusY = parseFloat(focus.split(" ")[1]);
+  views.push({ src: product.image, zoom: 1.9, pos: `50% ${focusY === 50 ? 38 : focusY - 25}%`, label: "Close-up: top" });
+  views.push({ src: product.image, zoom: 1.9, pos: `50% ${focusY === 50 ? 68 : focusY - 5}%`, label: "Close-up: detail" });
 
   let current = 0;
   let spinning = false; // true while the 360° view is open
 
   // ---------- 2. HTML ----------
   box.innerHTML = `
-    <div class="gallery-stage fit-${product.fit}" style="background:${product.color}">
+    <div class="gallery-stage fit-${product.fit || "cover"}" style="background:${product.color}">
       <div class="gallery-track">
         ${views.map((view, i) => `
           <div class="gallery-slide">
             <img src="${view.src}" alt="${product.name} - ${view.label}" ${i > 0 ? 'loading="lazy"' : ""}
-              style="transform-origin:${view.pos}; transform:scale(${view.zoom})" data-zoom="${view.zoom}" data-pos="${view.pos}">
+              style="object-position:${view.pos}; transform-origin:${view.pos}; transform:scale(${view.zoom})" data-zoom="${view.zoom}" data-pos="${view.pos}">
           </div>`).join("")}
       </div>
 
       <!-- 360° view (hidden until the button is pressed) -->
       <div class="spin-view hidden">
         <div class="spin-card">
-          <img class="spin-front" src="${product.image}" alt="${product.name} - 360° view">
-          <img class="spin-back ${product.photos[1] ? "" : "mirror"}" src="${product.photos[1] || product.image}" alt="">
+          <img class="spin-front" src="${product.image}" alt="${product.name} - 360° view" style="object-position:${focus}">
+          <img class="spin-back ${photos[1] ? "" : "mirror"}" src="${photos[1] || product.image}" alt="">
         </div>
         <div class="spin-shadow"></div>
         <span class="spin-hint">⟵ Drag to rotate ⟶</span>
@@ -48,7 +53,7 @@ function createGallery(box, product) {
     <div class="gallery-thumbs">
       ${views.map((view, i) => `
         <button class="thumb" data-index="${i}" title="${view.label}">
-          <img src="${view.src}" alt="" style="transform-origin:${view.pos}; transform:scale(${view.zoom})">
+          <img src="${view.src}" alt="" style="object-position:${view.pos}; transform-origin:${view.pos}; transform:scale(${view.zoom})">
         </button>`).join("")}
       <button class="thumb thumb-360" title="360° view">🔄<span>360°</span></button>
     </div>`;
@@ -182,10 +187,13 @@ function createGallery(box, product) {
     setMainPhoto(color && color.photo ? color.photo : product.image);
   }
 
+  // The main photo and the two close-ups (the last two views) show the chosen colour
   function setMainPhoto(src) {
-    views[0].src = src;
-    slides[0].src = src;
-    thumbs[0].querySelector("img").src = src;
+    [0, views.length - 2, views.length - 1].forEach((i) => {
+      views[i].src = src;
+      slides[i].src = src;
+      thumbs[i].querySelector("img").src = src;
+    });
     box.querySelector(".spin-front").src = src;
     show(0);
   }

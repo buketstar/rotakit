@@ -221,7 +221,7 @@ body.dark .site-header {
   background: transparent;
   border-bottom: none;
   text-align: center;
-  padding-top: 56px;
+  padding-top: 36px;
 }
 
 .page-head {
@@ -229,17 +229,17 @@ body.dark .site-header {
 }
 
 .page-head p {
-  margin-top: 10px;
-  font-size: 1.15rem;
+  margin-top: 6px;
+  font-size: 1.05rem;
 }
 
 /* less empty space between the page title and the content below it */
 .page-head + .section {
-  padding-top: 40px;
+  padding-top: 32px;
 }
 
 .page-head h1 {
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
   letter-spacing: -0.025em;
   line-height: 1.08;
 }
@@ -564,5 +564,123 @@ body.dark .gallery-stage {
 @media (max-width: 600px) {
   .section {
     padding: 48px 0;
+  }
+}
+
+/* ===== Shop filters: top bar with chips ===== */
+.shop-filters {
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border-radius: 980px;
+  padding: 0 16px;
+  height: 42px;
+}
+
+.search-box svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--text);
+  height: 100%;
+  min-width: 0;
+}
+
+.category-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.chip {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 980px;
+  padding: 7px 14px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.chip:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.chip.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.sort-select {
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 980px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.shop-toolbar {
+  margin-bottom: 18px;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Phones: categories scroll sideways instead of taking many rows */
+@media (max-width: 600px) {
+  .category-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sort-select {
+    flex: 1;
   }
 }

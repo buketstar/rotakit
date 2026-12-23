@@ -6,30 +6,43 @@
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("product-grid");
   const searchInput = document.getElementById("search");
-  const categorySelect = document.getElementById("category");
-  const minInput = document.getElementById("min-price");
-  const maxInput = document.getElementById("max-price");
+  const categoryBox = document.getElementById("category-chips");
+  const priceSelect = document.getElementById("price");
   const sortSelect = document.getElementById("sort");
   const resultCount = document.getElementById("result-count");
+  const clearButton = document.getElementById("clear-filters");
 
-  // Fill the category dropdown from the CATEGORIES list
-  CATEGORIES.forEach((category) => {
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-    categorySelect.appendChild(option);
-  });
+  // The current filter choices
+  let category = "all";
+  let min = 0;
+  let max = Infinity;
 
   // A category can come from the URL, e.g. shop.html?category=Electronics
   const params = new URLSearchParams(window.location.search);
-  if (params.get("category")) categorySelect.value = params.get("category");
+  if (CATEGORIES.includes(params.get("category"))) category = params.get("category");
+
+  // One button per category
+  function categoryButton(value, label) {
+    const active = value === category ? " active" : "";
+    return `<button class="chip${active}" data-category="${value}">${label}</button>`;
+  }
+
+  categoryBox.innerHTML =
+    categoryButton("all", "All") + CATEGORIES.map((name) => categoryButton(name, name)).join("");
+
+  // On phones the buttons scroll sideways: bring the chosen one into view
+  const activeChip = categoryBox.querySelector(".chip.active");
+  categoryBox.scrollLeft = activeChip.offsetLeft - categoryBox.offsetLeft - 8;
+
+  // Make only the clicked button look selected
+  function selectChip(chip) {
+    categoryBox.querySelectorAll(".chip").forEach((button) => button.classList.remove("active"));
+    chip.classList.add("active");
+  }
 
   // Apply all filters and draw the result
   function updateList() {
     const text = searchInput.value.trim().toLowerCase();
-    const category = categorySelect.value;
-    const min = Number(minInput.value) || 0;
-    const max = Number(maxInput.value) || Infinity;
 
     let list = PRODUCTS.filter((product) => {
       const matchText = product.name.toLowerCase().includes(text);
@@ -46,14 +59,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     resultCount.textContent = `${list.length} products`;
+    // Show "Clear filters" only when a filter is in use
+    clearButton.hidden = text === "" && category === "all" && min === 0 && max === Infinity;
     renderProductGrid(grid, list);
   }
 
-  // Redraw on every change
+  // Category button clicked
+  categoryBox.addEventListener("click", (event) => {
+    const chip = event.target.closest(".chip");
+    if (!chip) return;
+    category = chip.dataset.category;
+    selectChip(chip);
+    updateList();
+  });
+
+  // Price range chosen, e.g. "500-1500" (an empty end means no limit)
+  priceSelect.addEventListener("change", () => {
+    const [low, high] = priceSelect.value.split("-");
+    min = Number(low);
+    max = high === "" ? Infinity : Number(high);
+    updateList();
+  });
+
   searchInput.addEventListener("input", updateList);
-  categorySelect.addEventListener("change", updateList);
-  minInput.addEventListener("input", updateList);
-  maxInput.addEventListener("input", updateList);
   sortSelect.addEventListener("change", updateList);
 
   // Ratings come from the database a moment later (ratings.js):
@@ -62,12 +90,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sortSelect.value === "rating") updateList();
   });
 
-  document.getElementById("clear-filters").addEventListener("click", () => {
+  clearButton.addEventListener("click", () => {
     searchInput.value = "";
-    categorySelect.value = "all";
-    minInput.value = "";
-    maxInput.value = "";
-    sortSelect.value = "default";
+    category = "all";
+    min = 0;
+    max = Infinity;
+    priceSelect.value = "0-";
+    selectChip(categoryBox.querySelector(".chip"));
     updateList();
   });
 
