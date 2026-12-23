@@ -764,4 +764,39 @@ document.addEventListener("DOMContentLoaded", () => {
     cityInput.value = params.get("city");
     planTrip();
   }
+
+  // ---------- Background photo by trip type ----------
+  // The photo shows the trip type chosen LAST. chosenOrder keeps the order of clicks.
+  // position = which part of the photo stays visible in the wide, short header
+  const BACKGROUNDS = {
+    city: { image: "images/banners/city.jpg", position: "center 15%" },
+    beach: { image: "images/banners/beach.jpg", position: "center 85%" },
+    ski: { image: "images/banners/ski.jpg", position: "center 40%" },
+    business: { image: "images/banners/business.jpg", position: "center 30%" },
+    nature: { image: "images/banners/hiking.jpg", position: "center 40%" }
+  };
+  const tripHero = document.getElementById("trip-hero");
+  let chosenOrder = getTripTypes(); // types already ticked when the page opens
+
+  const updateBackground = () => {
+    const lastType = chosenOrder[chosenOrder.length - 1];
+    // No type chosen: empty values, so the CSS default photo (airport) is used
+    tripHero.style.backgroundImage = lastType ? `url("${BACKGROUNDS[lastType].image}")` : "";
+    tripHero.style.backgroundPosition = lastType ? BACKGROUNDS[lastType].position : "";
+  };
+
+  document.querySelectorAll('input[name="trip-type"]').forEach((box) => {
+    box.addEventListener("change", () => {
+      chosenOrder = chosenOrder.filter((type) => type !== box.value);
+      if (box.checked) chosenOrder.push(box.value); // newest goes to the end
+      updateBackground();
+    });
+  });
+
+  // Load the photos once in the background, so changing them has no delay
+  Object.values(BACKGROUNDS).forEach((background) => {
+    new Image().src = background.image;
+  });
+
+  updateBackground();
 });

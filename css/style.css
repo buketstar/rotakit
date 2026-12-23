@@ -1201,6 +1201,45 @@ img {
   display: block;
 }
 
+/* Trip Planner header: photo that changes with the trip type (set in trip.js) */
+.page-head.trip-hero {
+  position: relative;
+  background-color: #1d1d1f;
+  background-image: url("../images/banners/airport.jpg");
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.6s ease;
+  padding: 70px 0 130px;
+  color: #fff;
+}
+
+/* Dark layer over the photo, so the white text is easy to read */
+.page-head.trip-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55));
+}
+
+.page-head.trip-hero .container {
+  position: relative; /* text stays above the dark layer */
+}
+
+.page-head.trip-hero h1,
+.page-head.trip-hero .muted {
+  color: #fff;
+}
+
+/* The form card moves up onto the bottom of the photo */
+.page-head.trip-hero + .section {
+  padding-top: 0;
+}
+
+.page-head.trip-hero + .section .trip-form {
+  position: relative;
+  margin-top: -90px;
+}
+
 /* Line icons from icons.js: as big as the text, on the text line */
 .icon {
   width: 1.15em;
