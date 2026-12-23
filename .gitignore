@@ -3,3 +3,6 @@
 .DS_Store
 Thumbs.db
 images2/
+
+# Original photos (resized copies are in images/trip)
+trip planner/

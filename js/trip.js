@@ -770,24 +770,45 @@ document.addEventListener("DOMContentLoaded", () => {
     planTrip();
   }
 
-  // ---------- Background photo by trip type ----------
-  // The photo shows the trip type chosen LAST. chosenOrder keeps the order of clicks.
-  // position = which part of the photo stays visible in the wide, short header
-  const BACKGROUNDS = {
-    city: { image: "images/banners/city.jpg", position: "center 15%" },
-    beach: { image: "images/banners/beach.jpg", position: "center 85%" },
-    ski: { image: "images/banners/ski.jpg", position: "center 40%" },
-    business: { image: "images/banners/business.jpg", position: "center 30%" },
-    nature: { image: "images/banners/hiking.jpg", position: "center 40%" }
-  };
-  const tripHero = document.getElementById("trip-hero");
+  // ---------- Photo wall by trip type ----------
+  // Every trip type has its own photos in images/trip (city-1.jpg, city-2.jpg ...).
+  // The wall shows 5 photos of the type chosen LAST. chosenOrder keeps the order of clicks.
+  const PHOTO_COUNT = { city: 6, beach: 6, ski: 6, business: 5, nature: 5 };
+  const WALL_SIZE = 5;
+  const tripBg = document.getElementById("trip-bg");
   let chosenOrder = getTripTypes(); // types already ticked when the page opens
+
+  // One <img> per column, created once
+  const wallImages = [];
+  for (let i = 0; i < WALL_SIZE; i++) {
+    const img = document.createElement("img");
+    img.alt = "";
+    tripBg.appendChild(img);
+    wallImages.push(img);
+  }
+
+  // The list of photo paths for one type, e.g. ["images/trip/ski-1.jpg", ...]
+  const photosOf = (type) =>
+    Array.from({ length: PHOTO_COUNT[type] }, (_, i) => `images/trip/${type}-${i + 1}.jpg`);
+
+  // No type chosen: one photo from each type
+  const mixedPhotos = () => Object.keys(PHOTO_COUNT).map((type) => photosOf(type)[0]);
 
   const updateBackground = () => {
     const lastType = chosenOrder[chosenOrder.length - 1];
-    // No type chosen: empty values, so the CSS default photo (airport) is used
-    tripHero.style.backgroundImage = lastType ? `url("${BACKGROUNDS[lastType].image}")` : "";
-    tripHero.style.backgroundPosition = lastType ? BACKGROUNDS[lastType].position : "";
+    const photos = lastType ? photosOf(lastType) : mixedPhotos();
+    wallImages.forEach((img, i) => {
+      const next = photos[i % photos.length];
+      if (img.getAttribute("src") === next) return;
+      // Fade out, change the photo, fade in. Each column starts a bit later.
+      img.style.transitionDelay = `${i * 70}ms`;
+      img.classList.add("is-changing");
+      setTimeout(() => {
+        img.onload = () => img.classList.remove("is-changing");
+        img.onerror = img.onload;
+        img.src = next;
+      }, 300 + i * 70);
+    });
   };
 
   document.querySelectorAll('input[name="trip-type"]').forEach((box) => {
@@ -798,10 +819,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Load the photos once in the background, so changing them has no delay
-  Object.values(BACKGROUNDS).forEach((background) => {
-    new Image().src = background.image;
-  });
+  // First photos without the fade
+  const firstType = chosenOrder[chosenOrder.length - 1];
+  const firstPhotos = firstType ? photosOf(firstType) : mixedPhotos();
+  wallImages.forEach((img, i) => { img.src = firstPhotos[i % firstPhotos.length]; });
 
-  updateBackground();
+  // After the page has loaded, load the other photos so changing them has no delay
+  window.addEventListener("load", () => {
+    Object.keys(PHOTO_COUNT).forEach((type) => {
+      photosOf(type).slice(0, WALL_SIZE).forEach((path) => { new Image().src = path; });
+    });
+  });
 });

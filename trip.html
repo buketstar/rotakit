@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trip Planner | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224h">
-  <link rel="stylesheet" href="css/apple.css?v=20261224h">
+  <link rel="stylesheet" href="css/style.css?v=20261224i">
+  <link rel="stylesheet" href="css/apple.css?v=20261224i">
 </head>
 <body>
 
@@ -29,6 +29,8 @@
 
   <main>
     <section class="page-head trip-hero" id="trip-hero">
+      <!-- Photo wall: 5 photos of the chosen trip type, filled by trip.js -->
+      <div class="trip-bg" id="trip-bg" aria-hidden="true"></div>
       <div class="container trip-hero-grid">
         <!-- Title and form on the right side, the photo is the background -->
         <div class="trip-hero-panel">
@@ -72,7 +74,7 @@
 
           <!-- Trip type: checkboxes styled as chips (one or more) -->
           <fieldset class="trip-types">
-            <legend>Trip type (choose one or more)</legend>
+            <legend>Trip type</legend>
             <label><input type="checkbox" name="trip-type" value="city" checked><span><i data-icon="building-2"></i> City break</span></label>
             <label><input type="checkbox" name="trip-type" value="beach"><span><i data-icon="tree-palm"></i> Beach</span></label>
             <label><input type="checkbox" name="trip-type" value="ski"><span><i data-icon="mountain-snow"></i> Ski / Winter</span></label>
@@ -141,12 +143,12 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224h"></script>
-  <script src="js/common.js?v=20261224h"></script>
-  <script src="js/country-data.js?v=20261224h"></script>
-  <script src="js/icons.js?v=20261224h"></script>
-  <script src="js/trip.js?v=20261224h"></script>
+  <script src="js/products.js?v=20261224i"></script>
+  <script src="js/common.js?v=20261224i"></script>
+  <script src="js/country-data.js?v=20261224i"></script>
+  <script src="js/icons.js?v=20261224i"></script>
+  <script src="js/trip.js?v=20261224i"></script>
   <!-- Real product ratings from the reviews (Firestore) -->
-  <script type="module" src="js/ratings.js?v=20261224h"></script>
+  <script type="module" src="js/ratings.js?v=20261224i"></script>
 </body>
 </html>
