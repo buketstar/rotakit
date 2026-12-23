@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community | RotaKit</title>
+  <link rel="stylesheet" href="css/style.css?v=20261224n">
+  <link rel="stylesheet" href="css/apple.css?v=20261224n">
+  <link rel="stylesheet" href="css/profile.css?v=20261224n">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">Rota<span>Kit</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="trip.html">Trip Planner</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="login.html" id="account-link">Login</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Dark / light mode">🌙</button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="community-page">
+
+    <section class="page-head community-head">
+      <div class="container">
+        <span class="eyebrow">Community</span>
+        <h1>Real trips. Real packing lists.</h1>
+        <p class="muted">See what other travellers packed, what they used and what they wished they had.</p>
+        <div class="community-stats" id="community-stats"></div>
+      </div>
+    </section>
+
+    <!-- ===== Most useful gear ===== -->
+    <section class="profile-section hidden" id="top-gear-section">
+      <div class="container">
+        <div class="profile-section-head">
+          <div>
+            <h2>Most useful gear</h2>
+            <p class="muted">Products travellers marked as useful most often.</p>
+          </div>
+        </div>
+        <div class="top-gear" id="top-gear"></div>
+      </div>
+    </section>
+
+    <!-- ===== Stories ===== -->
+    <section class="profile-section">
+      <div class="container">
+        <div class="community-toolbar">
+          <div class="segmented" id="type-filter">
+            <button class="active" data-type="all">All</button>
+            <button data-type="city">City</button>
+            <button data-type="beach">Beach</button>
+            <button data-type="ski">Ski</button>
+            <button data-type="business">Business</button>
+            <button data-type="nature">Nature</button>
+          </div>
+          <div class="community-search">
+            <input class="form-control" type="search" id="story-search" placeholder="Search a city or country">
+            <select class="form-control" id="story-sort" aria-label="Sort stories">
+              <option value="new">Newest</option>
+              <option value="stars">Top rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="story-grid" id="story-grid">
+          <p class="loading muted">Loading stories...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Rota<span>Kit</span></a>
+        <p>Travel gear picked for your trip: tell us where you go, we pack your suitcase.</p>
+      </div>
+      <nav class="footer-col" aria-label="Shop">
+        <h4>Shop</h4>
+        <a href="shop.html">All products</a>
+        <a href="shop.html?category=Luggage%20%26%20Bags">Luggage &amp; Bags</a>
+        <a href="shop.html?category=Electronics">Electronics</a>
+        <a href="shop.html?category=Sun%20%26%20Beach">Sun &amp; Beach</a>
+      </nav>
+      <nav class="footer-col" aria-label="Plan">
+        <h4>Plan</h4>
+        <a href="trip.html">Trip Planner</a>
+        <a href="community.html">Community</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <nav class="footer-col" aria-label="Company">
+        <h4>Company</h4>
+        <a href="about.html">About us</a>
+        <a href="about.html#contact">Contact us</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> RotaKit - MIS326 Web Programming Final Project</p>
+      <p>Banner photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a></p>
+    </div>
+  </footer>
+
+  <script src="js/products.js?v=20261224n"></script>
+  <script src="js/common.js?v=20261224n"></script>
+  <script src="js/icons.js?v=20261224n"></script>
+  <script src="js/trips-data.js?v=20261224n"></script>
+  <!-- type="module": community.js reads the stories from Firestore -->
+  <script type="module" src="js/community.js?v=20261224n"></script>
+</body>
+</html>

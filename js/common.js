@@ -14,6 +14,10 @@ const KEYS = {
   wishlist: "rk_wishlist",
   theme: "rk_theme",
   lastTrip: "rk_lastTrip",
+  trips: "rk_trips", // profile: my trips and stories (trips-data.js)
+  orders: "rk_orders",
+  profiles: "rk_profiles",
+  activeTrip: "rk_activeTrip",
 };
 
 // ---------- localStorage helpers ----------
@@ -498,6 +502,8 @@ function setupNavbar() {
   const user = getCurrentUser();
   if (accountLink && user) {
     accountLink.textContent = "👤 " + user.name.split(" ")[0];
+    accountLink.href = "profile.html"; // logged in: the link opens the profile
+    if (page === "profile.html") accountLink.classList.add("active");
   }
 
   // 3. Mobile menu (hamburger button)

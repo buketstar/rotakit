@@ -29,3 +29,16 @@ async function loadRatings() {
 }
 
 loadRatings();
+
+// ---------- Community stories (only on pages that use them) ----------
+// trip.html: the recommendation engine also looks at what travellers found useful
+async function loadStories() {
+  try {
+    const result = await getDocs(collection(db, "stories"));
+    setCommunityStories(result.docs.map((storyDoc) => storyDoc.data()));
+  } catch (error) {
+    console.warn("Community stories could not be loaded: " + error.code);
+  }
+}
+
+if (typeof setCommunityStories === "function") loadStories();

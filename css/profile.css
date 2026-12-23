@@ -1,0 +1,1150 @@
+/* =========================================================
+   RotaKit - Profile and Community pages
+   Loaded after style.css and apple.css on profile.html and
+   community.html. Uses the same colours, radius and shadows
+   (CSS variables from apple.css), so dark mode works too.
+   ========================================================= */
+
+/* ---------- 1. Shared pieces ---------- */
+
+/* Small coloured text above a headline */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: -0.01em;
+}
+
+.profile-section {
+  padding: 28px 0;
+}
+
+.profile-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.profile-section-head h2,
+.profile-card h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.profile-section-head p,
+.profile-card > p {
+  margin: 4px 0 0;
+}
+
+/* Segmented control (Apple style switch between options) */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border-radius: 980px;
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 7px 16px;
+  border-radius: 980px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.segmented button.active {
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.segmented.small button {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+/* "Useful" is green, "Didn't use" is red when chosen */
+.segmented.small button.active[data-choice="useful"] {
+  color: var(--success);
+}
+
+.segmented.small button.active[data-choice="unused"] {
+  color: var(--danger);
+}
+
+/* Empty state card: icon, title, text, button */
+.empty-card {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.empty-card > .icon {
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+}
+
+.empty-card h3 {
+  margin: 12px 0 6px;
+  font-size: 1.2rem;
+}
+
+.empty-card p {
+  margin: 0 0 18px;
+}
+
+.empty-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 8px 0;
+}
+
+/* Status pill on photos ("Shared", "Your story") */
+.trip-tile-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 980px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* ---------- 2. Profile header ---------- */
+.profile-hero {
+  padding-top: 24px;
+}
+
+.profile-cover {
+  height: 280px;
+  border-radius: 28px;
+  background-color: var(--surface-2);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow);
+}
+
+.profile-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: -64px; /* the avatar sits on the bottom of the cover */
+  padding: 0 32px;
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  border: 5px solid var(--bg);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  background: var(--surface);
+}
+
+.profile-avatar span,
+.profile-avatar img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  color: #fff;
+  font-size: 3.4rem;
+  font-weight: 600;
+}
+
+.profile-id {
+  flex: 1;
+  min-width: 0;
+  padding-top: 78px; /* starts under the cover photo */
+}
+
+.profile-id h1 {
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 2px 0 6px;
+}
+
+.profile-bio {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.profile-meta {
+  font-size: 0.88rem;
+  margin: 4px 0 0;
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 84px;
+}
+
+.profile-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-actions .icon-btn {
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+/* ---------- 3. Numbers ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 22px 24px;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--primary);
+}
+
+.stat-tile strong {
+  font-size: 2.3rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.stat-tile span:last-child {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- 4. Countries and badges ---------- */
+.profile-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 20px;
+}
+
+.profile-card {
+  padding: 28px;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.flag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.flag-item {
+  margin: 0;
+  text-align: center;
+}
+
+.flag-item img {
+  display: block;
+  width: 64px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.flag-item figcaption {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 14px 6px;
+  border-radius: 16px;
+  background: var(--bg);
+  opacity: 0.45; /* not earned yet */
+  filter: grayscale(1);
+}
+
+.badge-item.earned {
+  opacity: 1;
+  filter: none;
+}
+
+.badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.badge-item.earned .badge-icon {
+  background: linear-gradient(135deg, #0071e3, #5e5ce6);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0, 113, 227, 0.3);
+}
+
+.badge-icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.badge-item strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.badge-item small {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* ---------- 5. Trip tiles ---------- */
+.trip-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.trip-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.trip-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.trip-tile-photo {
+  position: relative;
+  height: 170px;
+  background-size: cover;
+  background-position: center;
+}
+
+.trip-tile-flag {
+  position: absolute;
+  left: 18px;
+  bottom: -16px;
+  z-index: 2;
+  width: 46px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 3px solid var(--surface);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Delete button: shown when the mouse is on the tile */
+.trip-tile-delete {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.trip-tile:hover .trip-tile-delete,
+.trip-tile-delete:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .trip-tile-delete {
+    opacity: 1;
+  }
+}
+
+.trip-tile-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 20px 20px;
+}
+
+.trip-tile-body h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.trip-tile-body h3 span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.trip-tile-body > p {
+  margin: 0;
+}
+
+.trip-tile-items {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.trip-tile-story {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.trip-tile-story p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* max 3 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.trip-tile-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.trip-tile-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- 6. Pop-up windows (story, edit profile) ---------- */
+.modal.sheet {
+  display: block;
+  width: min(560px, 100%);
+  padding: 0;
+}
+
+.sheet-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 160px;
+  padding: 22px 26px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.sheet-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+
+.sheet-cover > * {
+  position: relative; /* above the dark layer */
+}
+
+.sheet-cover img {
+  width: 42px;
+  height: 29px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.sheet-cover h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.6rem;
+  letter-spacing: -0.025em;
+}
+
+.sheet-cover p {
+  margin: 2px 0 0;
+  opacity: 0.85;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 28px 28px;
+}
+
+.sheet-body h2 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  letter-spacing: -0.025em;
+}
+
+.sheet-body > label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-top: 10px;
+}
+
+.sheet-body .btn-block {
+  margin-top: 16px;
+}
+
+/* Big star buttons */
+.star-picker {
+  display: flex;
+  gap: 4px;
+  border-radius: 12px;
+}
+
+.star-picker button {
+  border: none;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--border);
+  transition: transform 0.15s, color 0.15s;
+}
+
+.star-picker button:hover {
+  transform: scale(1.12);
+}
+
+.star-picker .icon {
+  width: 34px;
+  height: 34px;
+}
+
+.star-picker button.on {
+  color: #ff9f0a;
+}
+
+.star-picker button.on .icon {
+  fill: currentColor;
+}
+
+.field-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.field-foot small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* One row per ordered product: photo, name, useful / didn't use */
+.gear-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.gear-row .product-image {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 1.4rem;
+}
+
+.gear-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* iOS style on/off switch (the real checkbox is hidden) */
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.switch-row > span:first-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.switch-row small {
+  font-size: 0.8rem;
+}
+
+.switch-row input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 51px;
+  height: 31px;
+  border-radius: 31px;
+  background: var(--surface-2);
+  transition: background 0.2s;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.switch-row input:checked + .switch {
+  background: #34c759;
+}
+
+.switch-row input:checked + .switch::after {
+  transform: translateX(20px);
+}
+
+.switch-row input:focus-visible + .switch {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Cover photo choice */
+.cover-picker {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.cover-option,
+.color-option {
+  cursor: pointer;
+  text-align: center;
+}
+
+.cover-option input,
+.color-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.cover-option span {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  border: 3px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.cover-option input:checked + span {
+  border-color: var(--primary);
+}
+
+.cover-option small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Avatar colour choice */
+.color-picker {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.color-option span {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: box-shadow 0.2s;
+}
+
+.color-option input:checked + span {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--text);
+}
+
+/* ---------- 7. Community page ---------- */
+.community-head h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  letter-spacing: -0.035em;
+  margin: 6px 0 10px;
+}
+
+.community-stats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 56px);
+  margin-top: 28px;
+}
+
+.community-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.community-stats strong {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.community-stats span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Most useful gear */
+.top-gear {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.top-gear-item {
+  display: grid;
+  grid-template-columns: 26px 56px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.top-gear-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.top-gear-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.top-gear-item .product-image {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  font-size: 1.6rem;
+}
+
+.top-gear-item strong {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.top-gear-item small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--success);
+}
+
+/* Filters */
+.community-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.community-search {
+  display: flex;
+  gap: 8px;
+}
+
+.community-search input {
+  width: 240px;
+}
+
+.community-search select {
+  width: auto;
+}
+
+/* Stories in columns of different heights (masonry) */
+.story-grid {
+  columns: 3 320px;
+  column-gap: 20px;
+}
+
+.story-grid .empty-card,
+.story-grid .loading {
+  column-span: all;
+}
+
+.story-card {
+  display: inline-block; /* keeps a card in one column */
+  width: 100%;
+  margin-bottom: 20px;
+  break-inside: avoid;
+  background: var(--surface);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.story-photo {
+  position: relative;
+  height: 190px;
+  background-size: cover;
+  background-position: center;
+}
+
+.story-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.6));
+}
+
+.story-place {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.story-place img {
+  width: 36px;
+  height: 25px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.story-place h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.4rem;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.story-place span {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.story-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 20px;
+}
+
+.story-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.story-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 600;
+}
+
+.story-author div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-author small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.story-text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.story-gear small {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.story-gear div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gear-thumb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  opacity: 0.55; /* not marked useful */
+}
+
+.gear-thumb.useful {
+  opacity: 1;
+}
+
+.gear-thumb .product-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  font-size: 1.4rem;
+}
+
+/* Green tick: the traveller found it useful */
+.gear-thumb > span {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: #34c759;
+  color: #fff;
+}
+
+.gear-thumb > span .icon {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+}
+
+.story-regret {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.story-link .icon {
+  transition: transform 0.2s;
+}
+
+.story-link:hover .icon {
+  transform: translateX(3px);
+}
+
+/* ---------- 8. Tablets and phones ---------- */
+@media (max-width: 900px) {
+  .stat-grid,
+  .top-gear {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-head {
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+
+  .profile-actions {
+    width: 100%;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-cover {
+    height: 180px;
+    border-radius: 22px;
+  }
+
+  .profile-avatar {
+    width: 104px;
+    height: 104px;
+  }
+
+  .profile-avatar span {
+    font-size: 2.6rem;
+  }
+
+  /* Phone: name and bio go under the avatar */
+  .profile-id {
+    flex-basis: 100%;
+    padding-top: 0;
+  }
+
+  .stat-tile {
+    padding: 18px;
+  }
+
+  .stat-tile strong {
+    font-size: 1.8rem;
+  }
+
+  .badge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .top-gear {
+    grid-template-columns: 1fr;
+  }
+
+  .cover-picker {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .community-toolbar .segmented {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .community-search,
+  .community-search input {
+    width: 100%;
+  }
+
+  .gear-row {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .gear-row .segmented {
+    grid-column: 1 / -1;
+  }
+}

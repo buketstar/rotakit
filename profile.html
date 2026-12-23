@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | RotaKit</title>
+  <link rel="stylesheet" href="css/style.css?v=20261224n">
+  <link rel="stylesheet" href="css/apple.css?v=20261224n">
+  <link rel="stylesheet" href="css/profile.css?v=20261224n">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">Rota<span>Kit</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="trip.html">Trip Planner</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="login.html" id="account-link">Login</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Dark / light mode">🌙</button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="profile-page">
+
+    <!-- ===== Cover photo, avatar, name ===== -->
+    <section class="profile-hero">
+      <div class="container">
+        <div class="profile-cover" id="profile-cover"></div>
+        <div class="profile-head">
+          <div class="profile-avatar" id="profile-avatar"></div>
+          <div class="profile-id">
+            <span class="eyebrow" id="profile-type"></span>
+            <h1 id="profile-name"></h1>
+            <p class="profile-bio" id="profile-bio"></p>
+            <p class="muted profile-meta" id="profile-meta"></p>
+          </div>
+          <div class="profile-actions">
+            <button class="btn btn-outline" id="edit-profile-btn"><span data-icon="pencil"></span> Edit profile</button>
+            <button class="icon-btn" id="logout-btn" title="Logout" aria-label="Logout"><span data-icon="log-out"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Numbers ===== -->
+    <section class="profile-section">
+      <div class="container">
+        <div class="stat-grid" id="stat-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Countries + badges ===== -->
+    <section class="profile-section">
+      <div class="container profile-two-col">
+        <div class="profile-card">
+          <h2>Countries</h2>
+          <p class="muted">Every completed trip adds a flag.</p>
+          <div class="flag-row" id="flag-row"></div>
+        </div>
+        <div class="profile-card">
+          <h2>Badges</h2>
+          <p class="muted" id="badge-count"></p>
+          <div class="badge-grid" id="badge-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== My trips ===== -->
+    <section class="profile-section">
+      <div class="container">
+        <div class="profile-section-head">
+          <div>
+            <h2>My trips</h2>
+            <p class="muted">Plans from the Trip Planner. Mark a trip as completed to write its story.</p>
+          </div>
+          <div class="segmented" id="trip-filter">
+            <button class="active" data-filter="upcoming">Upcoming</button>
+            <button data-filter="completed">Completed</button>
+          </div>
+        </div>
+        <div class="trip-tiles" id="trip-tiles"></div>
+      </div>
+    </section>
+
+    <!-- ===== Wishlist ===== -->
+    <section class="profile-section">
+      <div class="container">
+        <div class="profile-section-head">
+          <div>
+            <h2>Wishlist</h2>
+            <p class="muted">Products you saved for later.</p>
+          </div>
+        </div>
+        <div class="product-grid" id="wishlist-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Rota<span>Kit</span></a>
+        <p>Travel gear picked for your trip: tell us where you go, we pack your suitcase.</p>
+      </div>
+      <nav class="footer-col" aria-label="Shop">
+        <h4>Shop</h4>
+        <a href="shop.html">All products</a>
+        <a href="shop.html?category=Luggage%20%26%20Bags">Luggage &amp; Bags</a>
+        <a href="shop.html?category=Electronics">Electronics</a>
+        <a href="shop.html?category=Sun%20%26%20Beach">Sun &amp; Beach</a>
+      </nav>
+      <nav class="footer-col" aria-label="Plan">
+        <h4>Plan</h4>
+        <a href="trip.html">Trip Planner</a>
+        <a href="community.html">Community</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <nav class="footer-col" aria-label="Company">
+        <h4>Company</h4>
+        <a href="about.html">About us</a>
+        <a href="about.html#contact">Contact us</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> RotaKit - MIS326 Web Programming Final Project</p>
+      <p>Banner photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a></p>
+    </div>
+  </footer>
+
+  <script src="js/products.js?v=20261224n"></script>
+  <script src="js/common.js?v=20261224n"></script>
+  <script src="js/validation.js?v=20261224n"></script>
+  <script src="js/icons.js?v=20261224n"></script>
+  <script src="js/trips-data.js?v=20261224n"></script>
+  <!-- type="module": profile.js imports Firebase to share stories -->
+  <script type="module" src="js/profile.js?v=20261224n"></script>
+</body>
+</html>
