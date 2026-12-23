@@ -1219,7 +1219,8 @@ img {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.65));
+  /* light on the left (photo stays bright), a bit darker on the right (behind the form) */
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4));
 }
 
 .page-head.trip-hero .container {
@@ -1235,32 +1236,27 @@ img {
   padding-top: 32px;
 }
 
-/* Two columns: title and form on the left, photo on the right */
+/* Title and form on the right side of the screen, the photo fills the rest */
 .trip-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 36px;
+  max-width: none;
+  padding: 0 5vw;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.trip-hero-panel {
+  width: 100%;
+  max-width: 580px;
   text-align: left;
 }
 
-.trip-hero-left h1,
-.trip-hero-left > .muted {
+.trip-hero-panel h1,
+.trip-hero-panel > .muted {
   text-align: left;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); /* readable on bright photos */
 }
 
-/* The clear photo: the same picture as the background, in a rounded frame */
-.trip-photo {
-  border-radius: 24px;
-  background-color: #1d1d1f;
-  background-image: url("../images/banners/airport.jpg");
-  background-size: cover;
-  background-position: center;
-  transition: background-image 0.6s ease;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-  min-height: 420px;
-}
-
-/* The left column is narrow, so the form uses 3 smaller columns:
+/* The panel is narrow, so the form uses 3 smaller columns:
    city / start date + days / adults + children + budget / trip type / button */
 .trip-hero .trip-form {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1278,15 +1274,14 @@ img {
   grid-column: span 2;
 }
 
-/* Tablet and phone: one column, the photo frame is hidden
-   (the photo is still seen behind the form) */
+/* Tablet and phone: the panel uses the full width */
 @media (max-width: 900px) {
-  .trip-hero-grid {
-    grid-template-columns: 1fr;
+  .trip-hero-panel {
+    max-width: none;
   }
 
-  .trip-photo {
-    display: none;
+  .page-head.trip-hero::before {
+    background: rgba(0, 0, 0, 0.4);
   }
 
   /* Phone: 2 columns, budget on its own row */

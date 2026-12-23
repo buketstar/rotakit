@@ -775,18 +775,14 @@ document.addEventListener("DOMContentLoaded", () => {
     business: { image: "images/banners/business.jpg", position: "center 30%" },
     nature: { image: "images/banners/hiking.jpg", position: "center 40%" }
   };
-  const tripHero = document.getElementById("trip-hero"); // darkened photo behind everything
-  const tripPhoto = document.getElementById("trip-photo"); // clear photo on the right
+  const tripHero = document.getElementById("trip-hero");
   let chosenOrder = getTripTypes(); // types already ticked when the page opens
 
   const updateBackground = () => {
     const lastType = chosenOrder[chosenOrder.length - 1];
-    // Both places show the same photo.
     // No type chosen: empty values, so the CSS default photo (airport) is used
-    [tripHero, tripPhoto].forEach((element) => {
-      element.style.backgroundImage = lastType ? `url("${BACKGROUNDS[lastType].image}")` : "";
-      element.style.backgroundPosition = lastType ? BACKGROUNDS[lastType].position : "";
-    });
+    tripHero.style.backgroundImage = lastType ? `url("${BACKGROUNDS[lastType].image}")` : "";
+    tripHero.style.backgroundPosition = lastType ? BACKGROUNDS[lastType].position : "";
   };
 
   document.querySelectorAll('input[name="trip-type"]').forEach((box) => {
