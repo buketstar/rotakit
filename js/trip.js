@@ -783,9 +783,16 @@ document.addEventListener("DOMContentLoaded", () => {
   let current = 0;
   let timer = null;
 
-  // Two photo layers: the new photo fades in on top of the old one
-  const layers = [document.createElement("img"), document.createElement("img")];
-  layers.forEach((img) => { img.alt = ""; tripBg.appendChild(img); });
+  // The photo is shown twice: blurred as the background (#trip-bg) and sharp in a frame
+  // (#trip-photo). Each place has two layers, so the new photo fades in on top of the old one.
+  const makeLayers = (box) => [0, 1].map(() => {
+    const img = document.createElement("img");
+    img.alt = "";
+    box.appendChild(img);
+    return img;
+  });
+  const bgLayers = makeLayers(tripBg);
+  const photoLayers = makeLayers(document.getElementById("trip-photo"));
   let front = 0; // which layer is visible now
 
   // The list of photo paths for one type, e.g. ["images/trip/ski-1.jpg", ...]
@@ -797,13 +804,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const showSlide = (index) => {
     current = (index + slides.length) % slides.length;
-    const back = layers[1 - front];
-    back.onload = () => {
-      back.classList.add("is-visible");
-      layers[front].classList.remove("is-visible");
-      front = 1 - front;
+    const back = 1 - front;
+    // When the new photo has loaded, show it in both places and hide the old one
+    photoLayers[back].onload = () => {
+      [bgLayers, photoLayers].forEach((pair) => {
+        pair[back].classList.add("is-visible");
+        pair[front].classList.remove("is-visible");
+      });
+      front = back;
     };
-    back.src = slides[current];
+    bgLayers[back].src = slides[current];
+    photoLayers[back].src = slides[current];
     // Light up the matching dot
     dotsBox.querySelectorAll("button").forEach((dot, i) => {
       dot.classList.toggle("active", i === current);
