@@ -770,22 +770,23 @@ document.addEventListener("DOMContentLoaded", () => {
     planTrip();
   }
 
-  // ---------- Photo wall by trip type ----------
+  // ---------- Background slideshow by trip type ----------
   // Every trip type has its own photos in images/trip (city-1.jpg, city-2.jpg ...).
-  // The wall shows 5 photos of the type chosen LAST. chosenOrder keeps the order of clicks.
+  // One photo fills the header; every 5 seconds the next one fades in.
+  // The photos belong to the type chosen LAST. chosenOrder keeps the order of clicks.
   const PHOTO_COUNT = { city: 6, beach: 6, ski: 6, business: 5, nature: 5 };
-  const WALL_SIZE = 5;
+  const SLIDE_TIME = 5000;
   const tripBg = document.getElementById("trip-bg");
+  const dotsBox = document.getElementById("trip-dots");
   let chosenOrder = getTripTypes(); // types already ticked when the page opens
+  let slides = [];
+  let current = 0;
+  let timer = null;
 
-  // One <img> per column, created once
-  const wallImages = [];
-  for (let i = 0; i < WALL_SIZE; i++) {
-    const img = document.createElement("img");
-    img.alt = "";
-    tripBg.appendChild(img);
-    wallImages.push(img);
-  }
+  // Two photo layers: the new photo fades in on top of the old one
+  const layers = [document.createElement("img"), document.createElement("img")];
+  layers.forEach((img) => { img.alt = ""; tripBg.appendChild(img); });
+  let front = 0; // which layer is visible now
 
   // The list of photo paths for one type, e.g. ["images/trip/ski-1.jpg", ...]
   const photosOf = (type) =>
@@ -794,21 +795,41 @@ document.addEventListener("DOMContentLoaded", () => {
   // No type chosen: one photo from each type
   const mixedPhotos = () => Object.keys(PHOTO_COUNT).map((type) => photosOf(type)[0]);
 
+  const showSlide = (index) => {
+    current = (index + slides.length) % slides.length;
+    const back = layers[1 - front];
+    back.onload = () => {
+      back.classList.add("is-visible");
+      layers[front].classList.remove("is-visible");
+      front = 1 - front;
+    };
+    back.src = slides[current];
+    // Light up the matching dot
+    dotsBox.querySelectorAll("button").forEach((dot, i) => {
+      dot.classList.toggle("active", i === current);
+    });
+    // Load the next photo early, so it is ready when its turn comes
+    new Image().src = slides[(current + 1) % slides.length];
+  };
+
+  const startTimer = () => {
+    clearInterval(timer);
+    timer = setInterval(() => showSlide(current + 1), SLIDE_TIME);
+  };
+
+  // Start the slideshow again with the photos of the newest type
   const updateBackground = () => {
     const lastType = chosenOrder[chosenOrder.length - 1];
-    const photos = lastType ? photosOf(lastType) : mixedPhotos();
-    wallImages.forEach((img, i) => {
-      const next = photos[i % photos.length];
-      if (img.getAttribute("src") === next) return;
-      // Fade out, change the photo, fade in. Each column starts a bit later.
-      img.style.transitionDelay = `${i * 70}ms`;
-      img.classList.add("is-changing");
-      setTimeout(() => {
-        img.onload = () => img.classList.remove("is-changing");
-        img.onerror = img.onload;
-        img.src = next;
-      }, 300 + i * 70);
+    slides = lastType ? photosOf(lastType) : mixedPhotos();
+    // One dot for each photo; clicking a dot shows that photo
+    dotsBox.innerHTML = slides
+      .map((_, i) => `<button type="button" aria-label="Photo ${i + 1}"></button>`)
+      .join("");
+    dotsBox.querySelectorAll("button").forEach((dot, i) => {
+      dot.addEventListener("click", () => { showSlide(i); startTimer(); });
     });
+    showSlide(0);
+    startTimer();
   };
 
   document.querySelectorAll('input[name="trip-type"]').forEach((box) => {
@@ -819,15 +840,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // First photos without the fade
-  const firstType = chosenOrder[chosenOrder.length - 1];
-  const firstPhotos = firstType ? photosOf(firstType) : mixedPhotos();
-  wallImages.forEach((img, i) => { img.src = firstPhotos[i % firstPhotos.length]; });
-
-  // After the page has loaded, load the other photos so changing them has no delay
-  window.addEventListener("load", () => {
-    Object.keys(PHOTO_COUNT).forEach((type) => {
-      photosOf(type).slice(0, WALL_SIZE).forEach((path) => { new Image().src = path; });
-    });
-  });
+  updateBackground();
 });
