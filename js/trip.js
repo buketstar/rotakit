@@ -828,24 +828,29 @@ document.addEventListener("DOMContentLoaded", () => {
     timer = setInterval(() => showSlide(current + 1), SLIDE_TIME);
   };
 
-  // City break has a video. The other types use the photo slideshow.
+  // City break and Beach have a video. The other types use the photo slideshow.
   const tripHeroBox = document.getElementById("trip-hero");
-  const cityVideo = document.getElementById("trip-video");
-  const useVideo = (on) => {
-    tripHeroBox.classList.toggle("show-video", on);
-    if (on) {
-      cityVideo.play().catch(() => {}); // the browser may block autoplay: the poster stays
-      clearInterval(timer);
-    } else {
-      cityVideo.pause();
-    }
+  const videoBoxes = document.querySelectorAll(".trip-video");
+  const hasVideo = (type) => Array.from(videoBoxes).some((box) => box.dataset.type === type);
+
+  // Show the video of this type (or none) and pause the others
+  const useVideo = (type) => {
+    tripHeroBox.classList.toggle("show-video", hasVideo(type));
+    videoBoxes.forEach((box) => {
+      const video = box.querySelector("video");
+      const on = box.dataset.type === type;
+      box.classList.toggle("is-on", on);
+      if (on) video.play().catch(() => {}); // the browser may block autoplay: the poster stays
+      else video.pause();
+    });
+    if (hasVideo(type)) clearInterval(timer);
   };
 
   // Start the slideshow again with the photos of the newest type
   const updateBackground = () => {
     const lastType = chosenOrder[chosenOrder.length - 1];
-    useVideo(lastType === "city");
-    if (lastType === "city") return;
+    useVideo(lastType);
+    if (hasVideo(lastType)) return;
     slides = lastType ? photosOf(lastType) : mixedPhotos();
     // One dot for each photo; clicking a dot shows that photo
     dotsBox.innerHTML = slides

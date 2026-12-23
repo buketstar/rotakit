@@ -2059,7 +2059,7 @@ body.dark .gallery-stage {
   transform: translate(-50%, -50%) rotate(-90deg);
 }
 
-.page-head.trip-hero.show-video .trip-video {
+.page-head.trip-hero .trip-video.is-on {
   opacity: 1;
 }
 
@@ -2078,4 +2078,11 @@ body.dark .gallery-stage {
 /* Darker on the right, behind the form */
 .page-head.trip-hero.show-video::before {
   background: linear-gradient(to right, rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.5));
+}
+
+/* Phone: the form covers the whole video, so the dark layer is even */
+@media (max-width: 900px) {
+  .page-head.trip-hero.show-video::before {
+    background: rgba(0, 0, 0, 0.4);
+  }
 }

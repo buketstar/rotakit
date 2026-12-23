@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trip Planner | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224l">
-  <link rel="stylesheet" href="css/apple.css?v=20261224l">
+  <link rel="stylesheet" href="css/style.css?v=20261224m">
+  <link rel="stylesheet" href="css/apple.css?v=20261224m">
 </head>
 <body>
 
@@ -31,11 +31,15 @@
     <section class="page-head trip-hero" id="trip-hero">
       <!-- Slideshow: photos of the chosen trip type, filled by trip.js -->
       <div class="trip-bg" id="trip-bg" aria-hidden="true"></div>
-      <!-- City break: a looping city video instead of photos (the file is stored sideways,
-           so CSS turns it 90 degrees) -->
-      <div class="trip-video" aria-hidden="true">
-        <video id="trip-video" muted loop playsinline preload="auto"
+      <!-- City break and Beach: looping videos instead of photos. The files are stored
+           sideways (portrait), so CSS turns them 90 degrees. -->
+      <div class="trip-video" data-type="city" aria-hidden="true">
+        <video muted loop playsinline preload="auto"
           poster="images/trip/city-video-poster.jpg?v=2" src="images/trip/city-video.mp4"></video>
+      </div>
+      <div class="trip-video" data-type="beach" aria-hidden="true">
+        <video muted loop playsinline preload="metadata"
+          poster="images/trip/beach-video-poster.jpg" src="images/trip/beach-video.mp4"></video>
       </div>
       <div class="trip-dots" id="trip-dots"></div>
       <div class="container trip-hero-grid">
@@ -152,12 +156,12 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224l"></script>
-  <script src="js/common.js?v=20261224l"></script>
-  <script src="js/country-data.js?v=20261224l"></script>
-  <script src="js/icons.js?v=20261224l"></script>
-  <script src="js/trip.js?v=20261224l"></script>
+  <script src="js/products.js?v=20261224m"></script>
+  <script src="js/common.js?v=20261224m"></script>
+  <script src="js/country-data.js?v=20261224m"></script>
+  <script src="js/icons.js?v=20261224m"></script>
+  <script src="js/trip.js?v=20261224m"></script>
   <!-- Real product ratings from the reviews (Firestore) -->
-  <script type="module" src="js/ratings.js?v=20261224l"></script>
+  <script type="module" src="js/ratings.js?v=20261224m"></script>
 </body>
 </html>
