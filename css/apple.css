@@ -999,3 +999,223 @@ body.dark .gallery-stage {
     margin: -20px 0 24px;
   }
 }
+
+/* =========================================================
+   Product detail polish
+   ========================================================= */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.detail-section {
+  padding-top: 28px;
+}
+
+.crumbs {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.crumbs a {
+  color: var(--muted);
+}
+
+.crumbs a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.crumbs span {
+  margin: 0 4px;
+}
+
+.crumbs #crumb {
+  color: var(--text);
+  margin: 0;
+}
+
+.detail-grid {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+}
+
+/* the photo stays in view while the details on the right scroll */
+.gallery {
+  position: sticky;
+  top: 76px;
+}
+
+.detail-info h1 {
+  font-size: clamp(1.8rem, 2.6vw, 2.3rem);
+  margin: 6px 0 10px;
+}
+
+.detail-meta {
+  font-size: 0.88rem;
+}
+
+.detail-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 6px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-price .stock {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.size-guide-btn {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.size-guide-btn:hover {
+  color: var(--text);
+}
+
+/* Add to cart is the main action: it takes the free width */
+.detail-actions {
+  flex-wrap: nowrap;
+  margin: 24px 0 18px;
+}
+
+.detail-actions .qty-control {
+  height: 50px;
+}
+
+.detail-actions .qty-control button {
+  height: 100%;
+  width: 42px;
+}
+
+#add-btn {
+  flex: 1;
+  height: 50px;
+  font-size: 1rem;
+}
+
+.wish-icon-btn {
+  flex: 0 0 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.wish-icon-btn:hover {
+  border-color: var(--text);
+}
+
+.wish-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.wish-icon-btn .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.wish-icon-btn.saved {
+  color: #ff375f;
+  border-color: #ff375f;
+}
+
+.wish-icon-btn.saved .icon {
+  fill: currentColor;
+}
+
+/* Delivery and service lines with line icons */
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.perks {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 18px 20px;
+  font-size: 0.88rem;
+}
+
+.perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.perks .icon {
+  color: var(--primary);
+}
+
+.tab-panel {
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+.tab-panel p + p {
+  margin-top: 8px;
+}
+
+/* 360 button in the thumbnail row */
+.thumb-360 {
+  gap: 2px;
+}
+
+.thumb-360 svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .gallery {
+    position: static;
+  }
+
+  /* touch screens cannot hover: no zoom hint there */
+  .zoom-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail-tabs .tab {
+    font-size: 0.8rem;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}

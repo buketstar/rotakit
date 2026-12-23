@@ -33,8 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
       <div class="detail-price">${priceHTML(product)}
         ${getDiscount(product) ? `<span class="sale-badge" style="position:static">-${getDiscount(product)}%</span>` : ""}
+        ${stockHTML(product)}
       </div>
-      ${stockHTML(product)}
 
       <!-- Colour and size buttons (from common.js) -->
       <div id="variant-picker">${variantPickerHTML(product)}</div>
@@ -46,20 +46,21 @@ document.addEventListener("DOMContentLoaded", () => {
           <button id="qty-plus">+</button>
         </div>
         <button class="btn btn-primary" id="add-btn" ${product.stock === 0 ? "disabled" : ""}>Add to Cart</button>
-        <button class="btn btn-outline" id="wish-btn"></button>
+        <button class="wish-icon-btn" id="wish-btn">${icon("heart")}<span class="sr-only"></span></button>
       </div>
 
       <ul class="perks">
-        <li>🚚 Order today, delivered by <strong>${deliveryDate()}</strong></li>
-        <li>${product.price >= 1500 ? "✅ Free shipping for this product" : "📦 Free shipping over ₺1.500"}</li>
-        <li>↩️ 14-day free returns · 🛡️ 2-year warranty</li>
+        <li>${icon("truck")}<span>Order today, delivered by <strong>${deliveryDate()}</strong></span></li>
+        <li>${icon("box")}<span>${product.price >= 1500 ? "Free shipping for this product" : "Free shipping over ₺1.500"}</span></li>
+        <li>${icon("return")}<span>14-day free returns</span></li>
+        <li>${icon("shield")}<span>2-year warranty</span></li>
       </ul>
 
       <!-- Tabs: description / specifications / shipping -->
       <div class="tabs detail-tabs">
         <button class="tab active" data-panel="panel-desc">Description</button>
         <button class="tab" data-panel="panel-specs">Specifications</button>
-        <button class="tab" data-panel="panel-ship">Shipping &amp; Returns</button>
+        <button class="tab" data-panel="panel-ship">Delivery</button>
       </div>
       <div class="tab-panel" id="panel-desc">
         <p>${product.description}</p>
@@ -69,9 +70,9 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
       <div class="tab-panel hidden" id="panel-specs">${specsTableHTML(product)}</div>
       <div class="tab-panel hidden" id="panel-ship">
-        <p>📦 Orders placed before 16:00 leave our warehouse the same day.</p>
-        <p>🚚 Delivery in 1-3 business days anywhere in Türkiye. Shipping is ₺79,90, free over ₺1.500.</p>
-        <p>↩️ Not happy? Send it back within 14 days in its original box, the return is free.</p>
+        <p>Orders placed before 16:00 leave our warehouse the same day.</p>
+        <p>Delivery in 1-3 business days anywhere in Türkiye. Shipping is ₺79,90, free over ₺1.500.</p>
+        <p>Not happy? Send it back within 14 days in its original box, the return is free.</p>
       </div>
 
       <!-- Bonus: user rating saved in localStorage -->
@@ -122,7 +123,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------- Wishlist button ----------
   const wishBtn = document.getElementById("wish-btn");
   const drawWish = () => {
-    wishBtn.textContent = getWishlist().includes(product.id) ? "❤️ In wishlist" : "🤍 Wishlist";
+    const saved = getWishlist().includes(product.id);
+    wishBtn.classList.toggle("saved", saved);
+    wishBtn.title = saved ? "Remove from wishlist" : "Add to wishlist";
+    wishBtn.querySelector(".sr-only").textContent = saved ? "In wishlist" : "Wishlist";
   };
   drawWish();
   wishBtn.addEventListener("click", () => {
@@ -169,6 +173,18 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProductGrid(relatedGrid, related);
   enableGridButtons(relatedGrid);
 });
+
+// Small line icons (SVG) for the detail page
+function icon(name) {
+  const paths = {
+    truck: '<path d="M3 6h11v9H3z"/><path d="M14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+    box: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+    return: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+    heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+  };
+  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
+}
 
 // Delivery date = today + 2 business days (Saturday and Sunday are skipped)
 function deliveryDate() {

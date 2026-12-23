@@ -260,7 +260,7 @@ function variantPickerHTML(product) {
     html += `
       <div class="picker">
         <div class="picker-label">Size: <strong class="size-name">choose one</strong>
-          <button type="button" class="link-btn size-guide-btn">📏 Size guide</button></div>
+          <button type="button" class="link-btn size-guide-btn">Size guide</button></div>
         <div class="size-options">
           ${product.sizes.map((size) => `<button type="button" class="size-btn" data-size="${size}">${size}</button>`).join("")}
         </div>
@@ -324,7 +324,7 @@ function openSizeGuide(product) {
     <div class="modal small" role="dialog" aria-modal="true">
       <button class="modal-close" aria-label="Close">×</button>
       <div class="modal-info">
-        <h2>📏 Size guide</h2>
+        <h2>Size guide</h2>
         <p class="muted">${isShoe ? "Measure your foot from heel to toe." : "Measure around the widest part. Between two sizes? Take the larger one."}</p>
         <table class="size-table">
           <tr>${head}</tr>

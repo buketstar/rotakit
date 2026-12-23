@@ -47,7 +47,7 @@ function createGallery(box, product) {
       <button class="gallery-arrow prev" aria-label="Previous photo">‹</button>
       <button class="gallery-arrow next" aria-label="Next photo">›</button>
       <span class="gallery-counter"></span>
-      <span class="zoom-hint">🔍 Hover to zoom · click for full screen</span>
+      <span class="zoom-hint">Hover to zoom · click for full screen</span>
     </div>
 
     <div class="gallery-thumbs">
@@ -55,7 +55,7 @@ function createGallery(box, product) {
         <button class="thumb" data-index="${i}" title="${view.label}">
           <img src="${view.src}" alt="" style="object-position:${view.pos}; transform-origin:${view.pos}; transform:scale(${view.zoom})">
         </button>`).join("")}
-      <button class="thumb thumb-360" title="360° view">🔄<span>360°</span></button>
+      <button class="thumb thumb-360" title="360° view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 01-14.9 4"/><path d="M4 12a8 8 0 0114.9-4"/><path d="M19 3v5h-5"/><path d="M5 21v-5h5"/></svg><span>360°</span></button>
     </div>`;
 
   const stage = box.querySelector(".gallery-stage");
@@ -72,7 +72,7 @@ function createGallery(box, product) {
     current = (index + views.length) % views.length;
     track.style.transform = `translateX(-${current * 100}%)`;
     thumbs.forEach((thumb, i) => thumb.classList.toggle("active", i === current));
-    counter.textContent = `${current + 1} / ${views.length} · ${views[current].label}`;
+    counter.textContent = `${current + 1} / ${views.length}`;
   }
 
   box.querySelector(".gallery-arrow.prev").addEventListener("click", () => show(current - 1));
