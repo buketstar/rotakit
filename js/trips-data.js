@@ -213,7 +213,7 @@ function getMyOrders() {
 function getProfile() {
   const user = getCurrentUser();
   const all = loadData(KEYS.profiles, {});
-  const defaults = { cover: "city", color: AVATAR_COLORS[0], bio: "", travelerType: "Explorer" };
+  const defaults = { color: AVATAR_COLORS[0], bio: "", travelerType: "Explorer" };
   return { ...defaults, ...(all[user.email] || {}) };
 }
 

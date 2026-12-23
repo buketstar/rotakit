@@ -142,13 +142,211 @@
   padding-top: 24px;
 }
 
+/* Travel map in the place of a cover photo */
 .profile-cover {
-  height: 280px;
+  position: relative;
+  height: 320px;
   border-radius: 28px;
+  overflow: hidden;
   background-color: var(--surface-2);
-  background-size: cover;
-  background-position: center;
   box-shadow: var(--shadow);
+  isolation: isolate; /* Leaflet's layers stay under the site menu */
+}
+
+.profile-map {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-2);
+  font-family: inherit;
+}
+
+/* Glass label with the kilometres (top left; the avatar is at the bottom) */
+.map-stat {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  pointer-events: auto;
+}
+
+body.dark .map-stat {
+  background: rgba(30, 30, 32, 0.72);
+}
+
+.map-stat strong {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.map-stat span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.map-stat a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Flight lines and dots (Leaflet draws them as SVG) */
+.map-line {
+  fill: none;
+  stroke: #0071e3;
+  stroke-width: 2;
+  stroke-opacity: 0.55;
+  stroke-linecap: round;
+}
+
+.map-line.upcoming {
+  stroke-dasharray: 4 7;
+}
+
+.map-dot {
+  fill: #0071e3;
+  fill-opacity: 1;
+  stroke: #fff;
+  stroke-width: 3;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.map-dot.upcoming {
+  fill: #fff;
+  stroke: #0071e3;
+}
+
+.map-dot:hover {
+  stroke-width: 5;
+}
+
+.map-home {
+  fill: #1d1d1f;
+  fill-opacity: 1;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+body.dark .map-home {
+  fill: #f5f5f7;
+  stroke: #1d1d1f;
+}
+
+.leaflet-tooltip.map-home-label {
+  padding: 2px 8px;
+  border: none;
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.8);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.leaflet-tooltip.map-home-label::before {
+  display: none;
+}
+
+/* Pop-up of a dot, in the style of the site */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.leaflet-popup-tip {
+  background: var(--surface);
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px;
+  font: inherit;
+}
+
+.map-pop {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.map-pop img {
+  width: 34px;
+  height: 24px;
+  margin-top: 2px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.map-pop strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.map-pop small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.map-pop-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 980px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--muted);
+}
+
+.leaflet-control-zoom.leaflet-bar {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.leaflet-control-zoom a {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.leaflet-control-attribution {
+  font-size: 0.65rem;
+}
+
+/* A trip tile shines for a moment after "Show trip" on the map */
+.trip-tile.flash {
+  box-shadow: 0 0 0 3px var(--primary), var(--shadow-hover);
+  transition: box-shadow 0.3s;
 }
 
 .profile-head {
@@ -157,6 +355,13 @@
   gap: 24px;
   margin-top: -64px; /* the avatar sits on the bottom of the cover */
   padding: 0 32px;
+  position: relative;
+  z-index: 1; /* above the map */
+  pointer-events: none; /* the map under the empty part can still be clicked */
+}
+
+.profile-head > * {
+  pointer-events: auto;
 }
 
 .profile-avatar {
@@ -227,86 +432,12 @@
   color: var(--text);
 }
 
-/* ---------- 3. Numbers ---------- */
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-.stat-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 22px 24px;
-  background: var(--surface);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-}
-
-.stat-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 10px;
-  border-radius: 12px;
-  background: rgba(0, 113, 227, 0.1);
-  color: var(--primary);
-}
-
-.stat-tile strong {
-  font-size: 2.3rem;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-}
-
-.stat-tile span:last-child {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-/* ---------- 4. Countries and badges ---------- */
-.profile-two-col {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 20px;
-}
-
+/* ---------- 3. Badges ---------- */
 .profile-card {
   padding: 28px;
   background: var(--surface);
   border-radius: 24px;
   box-shadow: var(--shadow);
-}
-
-.flag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.flag-item {
-  margin: 0;
-  text-align: center;
-}
-
-.flag-item img {
-  display: block;
-  width: 64px;
-  height: 44px;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.flag-item figcaption {
-  margin-top: 6px;
-  font-size: 0.78rem;
-  color: var(--muted);
 }
 
 .badge-grid {
@@ -704,44 +835,6 @@
 .switch-row input:focus-visible + .switch {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
-}
-
-/* Cover photo choice */
-.cover-picker {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-}
-
-.cover-option,
-.color-option {
-  cursor: pointer;
-  text-align: center;
-}
-
-.cover-option input,
-.color-option input {
-  position: absolute;
-  opacity: 0;
-}
-
-.cover-option span {
-  display: block;
-  aspect-ratio: 4 / 3;
-  border-radius: 12px;
-  background-size: cover;
-  background-position: center;
-  border: 3px solid transparent;
-  transition: border-color 0.2s;
-}
-
-.cover-option input:checked + span {
-  border-color: var(--primary);
-}
-
-.cover-option small {
-  font-size: 0.72rem;
-  color: var(--muted);
 }
 
 /* Avatar colour choice */
@@ -1835,10 +1928,6 @@
 
 /* ---------- 8. Tablets and phones ---------- */
 @media (max-width: 900px) {
-  .stat-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .community-hero-grid {
     grid-template-columns: 1fr;
   }
@@ -1855,10 +1944,6 @@
     display: none;
   }
 
-  .profile-two-col {
-    grid-template-columns: 1fr;
-  }
-
   .profile-head {
     flex-wrap: wrap;
     padding: 0 16px;
@@ -1872,8 +1957,18 @@
 
 @media (max-width: 600px) {
   .profile-cover {
-    height: 180px;
+    height: 240px;
     border-radius: 22px;
+  }
+
+  .map-stat {
+    top: 12px;
+    left: 12px;
+    padding: 10px 14px;
+  }
+
+  .map-stat strong {
+    font-size: 1.4rem;
   }
 
   .profile-avatar {
@@ -1889,14 +1984,6 @@
   .profile-id {
     flex-basis: 100%;
     padding-top: 0;
-  }
-
-  .stat-tile {
-    padding: 18px;
-  }
-
-  .stat-tile strong {
-    font-size: 1.8rem;
   }
 
   .badge-grid {
@@ -1990,10 +2077,6 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 28px;
-  }
-
-  .cover-picker {
-    grid-template-columns: repeat(3, 1fr);
   }
 
   .community-toolbar .segmented {

@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224t">
-  <link rel="stylesheet" href="css/apple.css?v=20261224t">
-  <link rel="stylesheet" href="css/profile.css?v=20261224t">
+  <link rel="stylesheet" href="css/style.css?v=20261224u">
+  <link rel="stylesheet" href="css/apple.css?v=20261224u">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/profile.css?v=20261224u">
 </head>
 <body>
 
@@ -34,7 +35,11 @@
     <!-- ===== Cover photo, avatar, name ===== -->
     <section class="profile-hero">
       <div class="container">
-        <div class="profile-cover" id="profile-cover"></div>
+        <!-- Travel map instead of a cover photo (Leaflet + Esri map tiles) -->
+        <div class="profile-cover">
+          <div class="profile-map" id="profile-map"></div>
+          <div class="map-stat" id="map-stat"></div>
+        </div>
         <div class="profile-head">
           <div class="profile-avatar" id="profile-avatar"></div>
           <div class="profile-id">
@@ -51,21 +56,9 @@
       </div>
     </section>
 
-    <!-- ===== Numbers ===== -->
+    <!-- ===== Badges ===== -->
     <section class="profile-section">
       <div class="container">
-        <div class="stat-grid" id="stat-grid"></div>
-      </div>
-    </section>
-
-    <!-- ===== Countries + badges ===== -->
-    <section class="profile-section">
-      <div class="container profile-two-col">
-        <div class="profile-card">
-          <h2>Countries</h2>
-          <p class="muted">Every completed trip adds a flag.</p>
-          <div class="flag-row" id="flag-row"></div>
-        </div>
         <div class="profile-card">
           <h2>Badges</h2>
           <p class="muted" id="badge-count"></p>
@@ -80,7 +73,8 @@
         <div class="profile-section-head">
           <div>
             <h2>My trips</h2>
-            <p class="muted">Plans from the Trip Planner. Mark a trip as completed to write its story.</p>
+            <p class="muted">Plans from the Trip Planner. Mark a trip as completed to write its story.
+              <span id="items-packed"></span></p>
           </div>
           <div class="segmented" id="trip-filter">
             <button class="active" data-filter="upcoming">Upcoming</button>
@@ -138,12 +132,14 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224t"></script>
-  <script src="js/common.js?v=20261224t"></script>
-  <script src="js/validation.js?v=20261224t"></script>
-  <script src="js/icons.js?v=20261224t"></script>
-  <script src="js/trips-data.js?v=20261224t"></script>
+  <!-- Leaflet: map library for the travel map (https://leafletjs.com) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/products.js?v=20261224u"></script>
+  <script src="js/common.js?v=20261224u"></script>
+  <script src="js/validation.js?v=20261224u"></script>
+  <script src="js/icons.js?v=20261224u"></script>
+  <script src="js/trips-data.js?v=20261224u"></script>
   <!-- type="module": profile.js imports Firebase to share stories -->
-  <script type="module" src="js/profile.js?v=20261224t"></script>
+  <script type="module" src="js/profile.js?v=20261224u"></script>
 </body>
 </html>

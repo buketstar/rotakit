@@ -1,6 +1,7 @@
 // =========================================================
 // Profile page (profile.html)
-//  - cover photo, avatar colour, bio, traveller type (edit window)
+//  - travel map: home (Istanbul), every trip as a dot, flight lines
+//  - avatar colour, bio, traveller type (edit window)
 //  - numbers: trips, countries, km, items ordered
 //  - flags of visited countries and badges
 //  - "My trips": mark a trip as completed and write its story
@@ -39,10 +40,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let firebaseUser = null; // needed to share stories
   let tripFilter = "upcoming"; // "upcoming" or "completed"
 
-  // ---------- Header: cover, avatar, name ----------
+  // ---------- Header: avatar, name ----------
   function renderHeader() {
     const profile = getProfile();
-    document.getElementById("profile-cover").style.backgroundImage = `url("images/trip/${profile.cover}-1.jpg")`;
     document.getElementById("profile-avatar").innerHTML = avatarHTML(user.name, profile.color, user.photo);
     document.getElementById("profile-name").textContent = user.name;
     document.getElementById("profile-type").textContent = profile.travelerType;
@@ -52,36 +52,157 @@ document.addEventListener("DOMContentLoaded", () => {
       `${user.email} · ${user.provider === "google" ? "Signed in with Google" : "RotaKit account"}`;
   }
 
-  // ---------- Numbers, flags and badges ----------
-  function renderStats() {
-    const stats = travelStats(getMyTrips(), getMyOrders());
+  // ---------- Travel map ----------
+  // Leaflet draws the map; the map pictures (tiles) are Esri's free grey maps.
+  const HOME = { name: "Istanbul", latitude: 41.01, longitude: 28.98 };
+  const TILES = {
+    light: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    dark: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  };
 
-    const tiles = [
-      { icon: "plane", value: stats.trips, label: stats.trips === 1 ? "Trip" : "Trips" },
-      { icon: "globe", value: stats.countries.length, label: stats.countries.length === 1 ? "Country" : "Countries" },
-      { icon: "route", value: stats.km.toLocaleString("en-US"), label: "Km travelled" },
-      { icon: "package", value: stats.items, label: "Items ordered" },
+  const map = L.map("profile-map", {
+    zoomControl: false,
+    scrollWheelZoom: false, // the page scrolls, not the map
+    dragging: !L.Browser.mobile, // on phones one finger scrolls the page
+    worldCopyJump: true,
+    zoomSnap: 0.25, // in-between zoom levels, so the trips fill the map better
+  });
+  L.control.zoom({ position: "topright" }).addTo(map);
+
+  let tiles = null;
+  function setTiles() {
+    if (tiles) tiles.remove();
+    tiles = L.tileLayer(document.body.classList.contains("dark") ? TILES.dark : TILES.light, {
+      attribution: "Tiles &copy; Esri",
+      maxZoom: 10,
+    }).addTo(map);
+  }
+  setTiles();
+
+  // Dark mode button changes the class of <body>: change the map too
+  new MutationObserver(setTiles).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+  const mapLayer = L.layerGroup().addTo(map);
+
+  // Curved flight line: points of a curve from A to B that bends to the north
+  function flightLine(from, to) {
+    const control = [
+      (from[0] + to[0]) / 2 + Math.abs(to[1] - from[1]) * 0.15,
+      (from[1] + to[1]) / 2,
     ];
-    document.getElementById("stat-grid").innerHTML = tiles
-      .map((tile) => `
-        <div class="stat-tile">
-          <span class="stat-icon">${icon(tile.icon)}</span>
-          <strong>${tile.value}</strong>
-          <span>${tile.label}</span>
-        </div>`)
-      .join("");
+    const points = [];
+    for (let step = 0; step <= 30; step++) {
+      const t = step / 30;
+      points.push([
+        (1 - t) * (1 - t) * from[0] + 2 * (1 - t) * t * control[0] + t * t * to[0],
+        (1 - t) * (1 - t) * from[1] + 2 * (1 - t) * t * control[1] + t * t * to[1],
+      ]);
+    }
+    return points;
+  }
 
-    // Flags of the countries of completed trips
-    const flagRow = document.getElementById("flag-row");
-    const done = getMyTrips().filter((trip) => trip.completed);
-    flagRow.innerHTML = stats.countries.length === 0
-      ? `<p class="empty-note">${icon("map-pin")} No countries yet. Complete a trip to collect its flag.</p>`
-      : stats.countries
-          .map((code) => {
-            const trip = done.find((t) => t.countryCode === code);
-            return `<figure class="flag-item"><img src="${flagURL(code, 160)}" alt=""><figcaption>${trip.country}</figcaption></figure>`;
-          })
-          .join("");
+  function renderMap(trips, stats) {
+    mapLayer.clearLayers();
+    const home = [HOME.latitude, HOME.longitude];
+    const placed = trips.filter((trip) => typeof trip.latitude === "number");
+
+    placed.forEach((trip) => {
+      const point = [trip.latitude, trip.longitude];
+      L.polyline(flightLine(home, point), {
+        className: "map-line" + (trip.completed ? "" : " upcoming"),
+        interactive: false,
+      }).addTo(mapLayer);
+
+      const story = trip.story;
+      L.circleMarker(point, {
+        className: "map-dot" + (trip.completed ? "" : " upcoming"),
+        radius: 7,
+      })
+        .bindPopup(`
+          <div class="map-pop">
+            <img src="${flagURL(trip.countryCode)}" alt="">
+            <div>
+              <strong>${escapeHTML(trip.city)}</strong>
+              <small>${tripDates(trip.startDate, trip.days)}</small>
+              ${story ? `<span class="stars">${renderStars(story.stars)}</span>` : `<small>${trip.completed ? "Completed" : "Upcoming"}</small>`}
+            </div>
+          </div>
+          <button class="map-pop-btn" type="button" data-show-trip="${trip.id}">Show trip</button>`,
+          { minWidth: 190, autoPanPaddingTopLeft: [300, 130] }) // not under the km label
+        .addTo(mapLayer);
+    });
+
+    // Home: a small dark dot with its name
+    L.circleMarker(home, { className: "map-home", radius: 5, interactive: false })
+      .bindTooltip("Home", { permanent: true, direction: "right", className: "map-home-label" })
+      .addTo(mapLayer);
+
+    // Show all the places (or only Istanbul when there is no trip)
+    if (placed.length > 0) {
+      map.fitBounds(L.latLngBounds([home, ...placed.map((trip) => [trip.latitude, trip.longitude])]), {
+        paddingTopLeft: [70, 135], // room for the km label
+        paddingBottomRight: [70, 70],
+        maxZoom: 5,
+      });
+    } else {
+      map.setView(home, 4);
+    }
+
+    // Glass label on the map
+    document.getElementById("map-stat").innerHTML = trips.length === 0
+      ? `<strong>Your travel map</strong>
+         <span>Every trip you plan appears here.</span>
+         <a href="trip.html">Plan your first trip ${icon("arrow-right")}</a>`
+      : `<strong>${stats.km.toLocaleString("en-US")} km</strong>
+         <span>${stats.trips} ${stats.trips === 1 ? "trip" : "trips"} · ${stats.countries.length}
+           ${stats.countries.length === 1 ? "country" : "countries"}${trips.length > stats.trips ? ` · ${trips.length - stats.trips} upcoming` : ""}</span>`;
+  }
+
+  // "Show trip" in a map pop-up: open the right tab and show the trip
+  map.on("popupopen", (event) => {
+    const button = event.popup.getElement().querySelector("[data-show-trip]");
+    button.addEventListener("click", () => {
+      const trip = getTrip(button.dataset.showTrip);
+      map.closePopup();
+      tripFilter = trip.completed ? "completed" : "upcoming";
+      updateFilterButtons();
+      renderTrips();
+      const tile = document.querySelector(`.trip-tile[data-trip="${trip.id}"]`);
+      tile.scrollIntoView({ behavior: "smooth", block: "center" });
+      tile.classList.add("flash");
+      setTimeout(() => tile.classList.remove("flash"), 1600);
+    });
+  });
+
+  // Trips saved before the map existed have no coordinates:
+  // find them once with the Open-Meteo geocoding API and save them.
+  async function addMissingCoordinates() {
+    const missing = getMyTrips().filter((trip) => typeof trip.latitude !== "number");
+    for (const trip of missing) {
+      try {
+        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(trip.city)}&count=5&language=en&format=json`;
+        const data = await (await fetch(url)).json();
+        const results = data.results || [];
+        const place = results.find((result) => result.country_code === trip.countryCode) || results[0];
+        if (!place) continue;
+        trip.latitude = place.latitude;
+        trip.longitude = place.longitude;
+        saveTrip(trip);
+      } catch (error) {
+        console.warn("No coordinates for " + trip.city);
+      }
+    }
+    if (missing.length > 0) renderStats();
+  }
+
+  // ---------- Map, numbers and badges ----------
+  function renderStats() {
+    const trips = getMyTrips();
+    const stats = travelStats(trips, getMyOrders());
+    renderMap(trips, stats);
+
+    document.getElementById("items-packed").textContent =
+      stats.items > 0 ? `${stats.items} item${stats.items > 1 ? "s" : ""} ordered for your trips so far.` : "";
 
     // Badges: coloured when earned, grey when not
     const earnedCount = BADGES.filter((badge) => badge.earned(stats)).length;
@@ -120,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     return `
-      <article class="trip-tile">
+      <article class="trip-tile" data-trip="${trip.id}">
         <div class="trip-tile-photo" style="background-image:url('${cover}')">
           <img class="trip-tile-flag" src="${flagURL(trip.countryCode)}" alt="Flag of ${trip.country}">
           ${story && story.shared ? `<span class="trip-tile-status">${icon("users")} Shared</span>` : ""}
@@ -432,15 +553,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function openEditProfile() {
     const profile = getProfile();
 
-    const covers = Object.keys(TRIP_TYPE_INFO)
-      .map((type) => `
-        <label class="cover-option">
-          <input type="radio" name="cover" value="${type}" ${profile.cover === type ? "checked" : ""}>
-          <span style="background-image:url('images/trip/${type}-1.jpg')"></span>
-          <small>${TRIP_TYPE_INFO[type].label}</small>
-        </label>`)
-      .join("");
-
     const colors = AVATAR_COLORS
       .map((color) => `
         <label class="color-option">
@@ -456,9 +568,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const { overlay, close } = openSheet(`
       <form class="sheet-body" id="profile-form" novalidate>
         <h2>Edit profile</h2>
-
-        <label>Cover photo</label>
-        <div class="cover-picker">${covers}</div>
 
         <label>Avatar colour ${user.photo ? `<span class="muted">(your Google photo is shown instead)</span>` : ""}</label>
         <div class="color-picker">${colors}</div>
@@ -480,7 +589,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!setFieldError("profile-bio-input", bio.length > 120 ? "Max 120 characters." : "")) return;
 
       saveProfile({
-        cover: overlay.querySelector('input[name="cover"]:checked').value,
         color: overlay.querySelector('input[name="color"]:checked').value,
         travelerType: overlay.querySelector("#profile-type-input").value,
         bio: bio,
@@ -517,6 +625,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderAll();
   renderWishlist();
+  addMissingCoordinates();
 
   // Firebase remembers the login of login.html
   onAuthStateChanged(auth, (userOfFirebase) => {

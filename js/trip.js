@@ -658,6 +658,8 @@ document.addEventListener("DOMContentLoaded", () => {
         children: children,
         types: types,
         startDate: startDate,
+        latitude: place.latitude, // for the travel map on the profile page
+        longitude: place.longitude,
         // Straight-line distance from Istanbul (0 for domestic trips)
         flightKm: place.countryCode === "TR" ? 0 : distanceKm(HOME_CITY, place),
       };
