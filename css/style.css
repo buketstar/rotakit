@@ -1210,7 +1210,7 @@ img {
   background-size: cover;
   background-position: center;
   transition: background-image 0.6s ease;
-  padding: 60px 0 40px;
+  padding: 40px 0;
   color: #fff;
 }
 
@@ -1219,7 +1219,7 @@ img {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55));
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.65));
 }
 
 .page-head.trip-hero .container {
@@ -1233,6 +1233,74 @@ img {
 
 .page-head.trip-hero + .section {
   padding-top: 32px;
+}
+
+/* Two columns: title and form on the left, photo on the right */
+.trip-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  text-align: left;
+}
+
+.trip-hero-left h1,
+.trip-hero-left > .muted {
+  text-align: left;
+}
+
+/* The clear photo: the same picture as the background, in a rounded frame */
+.trip-photo {
+  border-radius: 24px;
+  background-color: #1d1d1f;
+  background-image: url("../images/banners/airport.jpg");
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.6s ease;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  min-height: 420px;
+}
+
+/* The left column is narrow, so the form uses 3 smaller columns:
+   city / start date + days / adults + children + budget / trip type / button */
+.trip-hero .trip-form {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 20px;
+}
+
+.trip-hero .trip-form .form-group:first-child,
+.trip-hero .trip-types,
+.trip-hero .plan-btn {
+  grid-column: 1 / -1;
+}
+
+.trip-hero .trip-form .form-group:has(#start-date) {
+  grid-column: span 2;
+}
+
+/* Tablet and phone: one column, the photo frame is hidden
+   (the photo is still seen behind the form) */
+@media (max-width: 900px) {
+  .trip-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-photo {
+    display: none;
+  }
+
+  /* Phone: 2 columns, budget on its own row */
+  .trip-hero .trip-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .trip-hero .trip-form .form-group:has(#start-date) {
+    grid-column: auto;
+  }
+
+  .trip-hero .trip-form .form-group:has(#budget) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Frosted glass form: the photo is seen through it, blurred */
