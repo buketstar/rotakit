@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224n">
-  <link rel="stylesheet" href="css/apple.css?v=20261224n">
+  <link rel="stylesheet" href="css/style.css?v=20261224o">
+  <link rel="stylesheet" href="css/apple.css?v=20261224o">
 </head>
 <body>
 
@@ -28,10 +28,17 @@
   </header>
 
   <main>
-    <section class="page-head">
-      <div class="container">
-        <h1>About Us</h1>
-        <p class="muted">Why we started RotaKit.</p>
+    <!-- Header with a fast photo slideshow: a sharp photo in a frame,
+         and a blurred copy of the same photo behind it (filled by about-slides.js) -->
+    <section class="about-hero" id="about-hero">
+      <div class="about-hero-bg" id="about-bg" aria-hidden="true"></div>
+      <div class="container about-hero-grid">
+        <div class="about-hero-photo" id="about-photo" aria-hidden="true"></div>
+        <div class="about-hero-text">
+          <h1>About Us</h1>
+          <p>Why we started RotaKit: city breaks, beaches, ski slopes, business trips and
+            mountain trails. Every trip needs a different suitcase.</p>
+        </div>
       </div>
     </section>
 
@@ -127,9 +134,10 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224n"></script>
-  <script src="js/common.js?v=20261224n"></script>
-  <script src="js/validation.js?v=20261224n"></script>
-  <script src="js/contact.js?v=20261224n"></script>
+  <script src="js/products.js?v=20261224o"></script>
+  <script src="js/common.js?v=20261224o"></script>
+  <script src="js/validation.js?v=20261224o"></script>
+  <script src="js/about-slides.js?v=20261224o"></script>
+  <script src="js/contact.js?v=20261224o"></script>
 </body>
 </html>

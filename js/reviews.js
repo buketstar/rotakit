@@ -28,7 +28,14 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-document.addEventListener("DOMContentLoaded", () => {
+// The module loads "async" (it does not hold up the rest of the page),
+// so the page may already be ready when this file runs.
+const onPageReady = (start) => {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+};
+
+onPageReady(() => {
   const params = new URLSearchParams(window.location.search);
   const product = getProductById(params.get("id"));
   const reviewSection = document.getElementById("reviews");

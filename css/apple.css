@@ -2080,3 +2080,109 @@ body.dark .gallery-stage {
     background: rgba(0, 0, 0, 0.4);
   }
 }
+
+/* Only videos now: the form stays on the right, the dark layer is always the video one */
+.trip-hero-grid {
+  justify-content: flex-end;
+}
+
+.page-head.trip-hero::before {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.5));
+}
+
+@media (max-width: 900px) {
+  .trip-hero-grid {
+    justify-content: center;
+  }
+  .page-head.trip-hero::before {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* =========================================================
+   About Us header: framed photo slideshow over a blurred copy
+   ========================================================= */
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  background: #1d1d1f;
+  color: #fff;
+  padding: 48px 0;
+}
+
+.about-hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.about-hero-bg img,
+.about-hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.about-hero-bg img {
+  filter: blur(28px) brightness(0.65) saturate(1.2);
+  transform: scale(1.15);
+}
+
+.about-hero-bg img.is-visible,
+.about-hero-photo img.is-visible {
+  opacity: 1;
+}
+
+.about-hero-grid {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+}
+
+.about-hero-photo {
+  position: relative;
+  flex: 0 0 auto;
+  height: 460px;
+  aspect-ratio: 2 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.about-hero-text h1 {
+  color: #fff;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  margin-bottom: 12px;
+}
+
+.about-hero-text p {
+  max-width: 460px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 700px) {
+  .about-hero-grid {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+  }
+  .about-hero-photo {
+    height: 340px;
+  }
+  .about-hero-text p {
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-bg img,
+  .about-hero-photo img {
+    transition: none;
+  }
+}
