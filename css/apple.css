@@ -2100,23 +2100,31 @@ body.dark .gallery-stage {
 }
 
 /* =========================================================
-   About Us header: framed photo slideshow over a blurred copy
+   About Us: text on top, photo slideshow next to the contact form
    ========================================================= */
-.about-hero {
+.about-intro {
+  max-width: 760px;
+  margin-bottom: 40px;
+}
+
+/* Photo frame on the left, contact form on the right, same height */
+.about-contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.about-photo {
   position: relative;
+  min-height: 420px;
+  border-radius: 24px;
   overflow: hidden;
-  background: #1d1d1f;
-  color: #fff;
-  padding: 48px 0;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
-.about-hero-bg {
-  position: absolute;
-  inset: 0;
-}
-
-.about-hero-bg img,
-.about-hero-photo img {
+.about-photo img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2126,63 +2134,21 @@ body.dark .gallery-stage {
   transition: opacity 0.6s ease;
 }
 
-.about-hero-bg img {
-  filter: blur(28px) brightness(0.65) saturate(1.2);
-  transform: scale(1.15);
-}
-
-.about-hero-bg img.is-visible,
-.about-hero-photo img.is-visible {
+.about-photo img.is-visible {
   opacity: 1;
 }
 
-.about-hero-grid {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 56px;
-}
-
-.about-hero-photo {
-  position: relative;
-  flex: 0 0 auto;
-  height: 460px;
-  aspect-ratio: 2 / 3;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
-}
-
-.about-hero-text h1 {
-  color: #fff;
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  margin-bottom: 12px;
-}
-
-.about-hero-text p {
-  max-width: 460px;
-  font-size: 1.1rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-@media (max-width: 700px) {
-  .about-hero-grid {
-    flex-direction: column;
-    text-align: center;
-    gap: 24px;
+@media (max-width: 800px) {
+  .about-contact-row {
+    grid-template-columns: 1fr;
   }
-  .about-hero-photo {
-    height: 340px;
-  }
-  .about-hero-text p {
-    margin: 0 auto;
+  .about-photo {
+    min-height: 360px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-hero-bg img,
-  .about-hero-photo img {
+  .about-photo img {
     transition: none;
   }
 }
