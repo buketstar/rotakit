@@ -1442,3 +1442,324 @@ body.dark .gallery-stage {
     height: 72px;
   }
 }
+
+/* =========================================================
+   Trip planner polish
+   ========================================================= */
+.trip-form {
+  border-radius: 24px;
+  padding: 26px;
+}
+
+.trip-types span {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.trip-types span:hover {
+  border-color: var(--text);
+}
+
+.trip-types input:checked + span {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.form-hint {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+/* Example trips shown before the first plan */
+.trip-examples {
+  margin-top: 40px;
+}
+
+.trip-examples h3 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+.example-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.example-links a {
+  display: block;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  color: var(--text);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.example-links a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.example-links strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.example-links span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Result header */
+.trip-header {
+  margin-top: 36px;
+  align-items: center;
+}
+
+.trip-header img {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.trip-header h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.trip-tags .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  color: var(--text);
+}
+
+.trip-tags .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.trip-section-title {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin: 36px 0 12px;
+}
+
+/* Weather: one strip with a column per day */
+.weather-strip {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  gap: 0;
+}
+
+.weather-day {
+  flex: 1 0 104px;
+  border: none;
+  background: none;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+}
+
+.weather-day + .weather-day {
+  border-left: 1px solid var(--surface-2);
+  border-radius: 0;
+}
+
+.weather-day > .muted:first-child {
+  font-size: 0.82rem;
+}
+
+.weather-day .w-icon {
+  width: 34px;
+  height: 34px;
+  margin: 4px 0;
+  stroke-width: 1.6;
+}
+
+.w-sun { color: #ff9f0a; }
+.w-cloud, .w-fog { color: var(--muted); }
+.w-rain, .w-storm { color: var(--primary); }
+.w-snow { color: #5ac8fa; }
+
+.w-temp {
+  font-variant-numeric: tabular-nums;
+}
+
+.w-temp strong {
+  font-size: 1.15rem;
+}
+
+.w-rain {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.w-rain.high {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Info cards */
+.info-cards {
+  margin-top: 20px;
+}
+
+.info-card {
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.info-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.98rem;
+}
+
+.info-card h4 .icon {
+  color: var(--primary);
+}
+
+/* Packing list: one card, rows split by thin lines */
+.pack-intro {
+  margin-bottom: 14px;
+  max-width: 70ch;
+}
+
+.pack-list {
+  background: var(--surface);
+  border: none;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: visible;
+}
+
+.pack-list .pack-item {
+  box-shadow: none;
+  border-radius: 0;
+  background: none;
+  border-bottom: none;
+  border-top: 1px solid var(--surface-2);
+  padding: 14px 22px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.pack-list .pack-item:hover {
+  background: rgba(0, 113, 227, 0.04);
+}
+
+.pack-item input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}
+
+.pack-item .product-image {
+  border-radius: 12px;
+}
+
+.pack-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pack-name:hover {
+  color: var(--primary);
+}
+
+.pack-reason {
+  font-size: 0.85rem;
+}
+
+.pack-price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pack-group-title {
+  background: none;
+  border: none;
+  padding: 22px 22px 8px;
+  font-size: 0.95rem;
+}
+
+.pack-group-title:first-child {
+  padding-top: 18px;
+}
+
+.pack-group-title + .pack-item {
+  border-top: none;
+}
+
+/* Total + button stay at the bottom of the screen while scrolling the list */
+.pack-footer {
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  margin: 8px 12px 12px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  padding: 14px 16px 14px 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pack-footer #pack-total {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .example-links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .weather-strip {
+    overflow-x: auto;
+  }
+
+  .pack-list .pack-item {
+    padding: 12px 14px;
+  }
+
+  .pack-footer {
+    margin: 8px 6px 6px;
+  }
+}

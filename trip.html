@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trip Planner | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261223n">
-  <link rel="stylesheet" href="css/apple.css?v=20261223n">
+  <link rel="stylesheet" href="css/style.css?v=20261223p">
+  <link rel="stylesheet" href="css/apple.css?v=20261223p">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
   <main>
     <section class="page-head">
       <div class="container">
-        <h1>✈️ Trip Planner</h1>
+        <h1>Trip Planner</h1>
         <p class="muted">Enter your trip. We check live weather, exchange rate, plug type and
           public holidays, then prepare your packing list.</p>
       </div>
@@ -69,21 +69,31 @@
           <!-- Trip type: radio buttons styled as chips -->
           <fieldset class="trip-types">
             <legend>Trip type</legend>
-            <label><input type="radio" name="trip-type" value="city" checked><span>🏙️ City break</span></label>
-            <label><input type="radio" name="trip-type" value="beach"><span>🏖️ Beach</span></label>
-            <label><input type="radio" name="trip-type" value="ski"><span>⛷️ Ski / Winter</span></label>
-            <label><input type="radio" name="trip-type" value="business"><span>💼 Business</span></label>
-            <label><input type="radio" name="trip-type" value="nature"><span>🥾 Nature &amp; Hiking</span></label>
+            <label><input type="radio" name="trip-type" value="city" checked><span>City break</span></label>
+            <label><input type="radio" name="trip-type" value="beach"><span>Beach</span></label>
+            <label><input type="radio" name="trip-type" value="ski"><span>Ski / Winter</span></label>
+            <label><input type="radio" name="trip-type" value="business"><span>Business</span></label>
+            <label><input type="radio" name="trip-type" value="nature"><span>Nature &amp; Hiking</span></label>
           </fieldset>
 
           <button class="btn btn-primary plan-btn" type="submit" id="plan-btn">Pack my suitcase</button>
         </form>
-        <p class="muted" style="margin-top:10px;font-size:0.9rem">
+        <p class="muted form-hint">
           The weather forecast covers the next 16 days, so the trip must end within this period.
         </p>
 
-        <!-- Results are drawn here by trip.js -->
-        <div id="trip-result"></div>
+        <!-- Results are drawn here by trip.js. Until then: example trips -->
+        <div id="trip-result">
+          <div class="trip-examples">
+            <h3>Not sure yet? Try an example</h3>
+            <div class="example-links">
+              <a href="trip.html?city=London&amp;type=city"><strong>London</strong><span>City break</span></a>
+              <a href="trip.html?city=Phuket&amp;type=beach"><strong>Phuket</strong><span>Beach</span></a>
+              <a href="trip.html?city=Innsbruck&amp;type=ski"><strong>Innsbruck</strong><span>Ski / Winter</span></a>
+              <a href="trip.html?city=Frankfurt&amp;type=business"><strong>Frankfurt</strong><span>Business</span></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -119,9 +129,9 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261223n"></script>
-  <script src="js/common.js?v=20261223n"></script>
-  <script src="js/country-data.js?v=20261223n"></script>
-  <script src="js/trip.js?v=20261223n"></script>
+  <script src="js/products.js?v=20261223p"></script>
+  <script src="js/common.js?v=20261223p"></script>
+  <script src="js/country-data.js?v=20261223p"></script>
+  <script src="js/trip.js?v=20261223p"></script>
 </body>
 </html>
