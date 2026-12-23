@@ -13,6 +13,7 @@
 //   image       photo path (images/products/<id>.jpg)
 //   icon, color emoji + background, used if there is no photo
 //   description, features  shown on the detail page
+//   (added below) sku, colors, sizes, photos
 // =========================================================
 
 const CATEGORIES = [
@@ -387,9 +388,80 @@ const PRODUCTS = [
 ];
 
 // Every product has a photo with the same name in images/products/
-PRODUCTS.forEach((product) => {
+// ---------------- Colour and size options ----------------
+// Colours: [name, hex code]. The first colour is the one in the photo.
+// If a photo named images/products/<id>-<colour>.jpg exists
+// (e.g. cabin-suitcase-navy.jpg) the detail page shows it for that colour.
+
+const BLACK = ["Black", "#222222"];
+const NAVY = ["Navy", "#1f3a5f"];
+const GREY = ["Grey", "#8a8f98"];
+const CLOTHING_SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+const SHOE_SIZES = ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"];
+
+const VARIANTS = {
+  "cabin-suitcase": { colors: [BLACK, NAVY, ["Sage", "#8a9a7b"], ["Silver", "#c0c4c8"]] },
+  "large-suitcase": { colors: [["Forest Green", "#2f5d50"], BLACK, NAVY] },
+  "travel-backpack": { colors: [["Olive Brown", "#5b5236"], BLACK, GREY] },
+  "duffel-bag": { colors: [["Olive", "#4b5a3a"], BLACK, NAVY] },
+  "anti-theft-bag": { colors: [NAVY, BLACK, GREY] },
+  "packing-cubes": { colors: [["Beige", "#d9c7a7"], NAVY, GREY] },
+  "laptop-backpack": { colors: [BLACK, GREY] },
+  "toiletry-bag": { colors: [BLACK, NAVY] },
+  "passport-wallet": { colors: [GREY, BLACK, NAVY] },
+  "tsa-lock": { colors: [["Blue", "#2563eb"], BLACK, ["White", "#f2f2f2"], ["Pink", "#e8579a"]] },
+  "luggage-tracker": { colors: [BLACK, ["Pink", "#f08fb3"], ["Teal", "#3fb8a8"]] },
+  "phone-pouch": { colors: [BLACK, ["Blue", "#3b82f6"]] },
+  "cable-organiser": { colors: [BLACK, GREY] },
+  "mini-fan": { colors: [["Mint", "#a8d8c0"], ["White", "#f2f2f2"], ["Pink", "#f2b8c6"]] },
+  "water-bottle": { colors: [["Silver", "#c0c4c8"], BLACK, ["Forest Green", "#3f6b4f"]] },
+  "travel-umbrella": { colors: [["Steel Blue", "#4a6fa5"], BLACK, ["Red", "#c0392b"]] },
+  "neck-pillow": { colors: [["Light Grey", "#c9c9c4"], NAVY] },
+  "travel-blanket": { colors: [["Sky Blue", "#a9c6d3"], GREY] },
+  "sleeping-bag": { colors: [["Blue", "#1e4b8f"], ["Green", "#3f6b4f"]] },
+  "kids-headphones": { colors: [["Pink", "#f2b8c6"], ["Blue", "#8ecae6"], ["Mint", "#a8d8c0"]] },
+  "travel-stroller": { colors: [["Olive", "#7d8c5a"], BLACK] },
+  "beach-towel": { colors: [["Pink", "#e8579a"], ["Turquoise", "#3fb8c4"], ["Sun Yellow", "#f2c94c"]] },
+  "beach-bag": { colors: [BLACK, NAVY] },
+  "sunglasses": { colors: [BLACK, ["Tortoise", "#7a4a2a"]] },
+  "ski-goggles": { colors: [["Pink Mirror", "#e85d9a"], ["Blue Mirror", "#3b82f6"], ["Gold Mirror", "#d4a017"]] },
+
+  // Clothing, shoes and helmets also have sizes
+  "rain-jacket": { colors: [["Mint", "#7fbfb0"], NAVY, ["Yellow", "#f2c94c"], BLACK], sizes: CLOTHING_SIZES },
+  "down-jacket": { colors: [["Midnight", "#1e2a3a"], ["Olive", "#4b5a3a"], ["Beige", "#d9c7a7"]], sizes: CLOTHING_SIZES },
+  "thermal-set": { colors: [["Light Grey", "#b9bcc0"], BLACK], sizes: CLOTHING_SIZES },
+  "beanie-gloves": { colors: [["Forest Green", "#3d5a3a"], BLACK, ["Cream", "#ede4d3"]], sizes: ["S", "M", "L"] },
+  "neck-gaiter": { colors: [BLACK, GREY] },
+  "ski-gloves": { colors: [BLACK], sizes: ["S", "M", "L", "XL"] },
+  "ski-socks": { colors: [["Ice Blue", "#7aa6c2"], GREY], sizes: ["35-38", "39-42", "43-46"] },
+  "compression-socks": { colors: [BLACK, GREY], sizes: ["S/M", "L/XL"] },
+  "ski-helmet": { colors: [["White", "#f2f2f2"], BLACK], sizes: ["S (52-55 cm)", "M (55-58 cm)", "L (58-61 cm)"] },
+  "hiking-boots": { colors: [["Slate Grey", "#4a5568"], ["Brown", "#7a5230"]], sizes: SHOE_SIZES },
+  "flip-flops": { colors: [["Lilac", "#e6b8d0"], BLACK, ["Blue", "#3b82f6"]], sizes: SHOE_SIZES },
+  "sun-hat": { colors: [["Olive", "#4b4e3a"], ["Beige", "#d9c7a7"], BLACK], sizes: ["S/M", "L/XL"] },
+};
+
+// Extra photos shown in the gallery of the detail page
+const EXTRA_PHOTOS = {
+  "phone-pouch": ["images/products/phone-pouch-2.jpg"],
+  "beach-bag": ["images/products/beach-bag-2.jpg"],
+  "tsa-lock": ["images/products/tsa-lock-2.jpg"],
+};
+
+// Fill in the fields every product needs
+PRODUCTS.forEach((product, index) => {
   if (!product.image) product.image = `images/products/${product.id}.jpg`;
+  product.sku = `RK-${String(index + 1).padStart(4, "0")}`; // product code, e.g. RK-0001
+  const variant = VARIANTS[product.id] || {};
+  product.colors = (variant.colors || []).map(([name, hex]) => ({ name, hex }));
+  product.sizes = variant.sizes || [];
+  product.photos = [product.image, ...(EXTRA_PHOTOS[product.id] || [])];
 });
+
+// Turn a colour name into a file-name part: "Forest Green" -> "forest-green"
+function slugify(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
 
 // Find one product by its id (returns undefined if not found)
 function getProductById(id) {

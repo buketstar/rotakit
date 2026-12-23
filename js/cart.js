@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>`;
     } else {
       itemsBox.innerHTML = cart
-        .map((item) => {
+        .map((item, index) => {
           const product = getProductById(item.id);
           if (!product) return ""; // product was removed from catalogue
           return `
@@ -39,14 +39,15 @@ document.addEventListener("DOMContentLoaded", () => {
               <div>
                 <a href="product-detail.html?id=${product.id}"><strong>${product.name}</strong></a>
                 <div class="muted">${formatPrice(product.price)}</div>
+                ${variantSelectsHTML(product, item, index)}
               </div>
               <div class="qty-control">
-                <button data-action="minus" data-id="${product.id}">−</button>
+                <button data-action="minus" data-index="${index}">−</button>
                 <span>${item.qty}</span>
-                <button data-action="plus" data-id="${product.id}">+</button>
+                <button data-action="plus" data-index="${index}">+</button>
               </div>
               <div class="cart-item-total">${formatPrice(product.price * item.qty)}</div>
-              <button class="btn btn-danger" data-action="remove" data-id="${product.id}">Remove</button>
+              <button class="btn btn-danger" data-action="remove" data-index="${index}">Remove</button>
             </div>`;
         })
         .join("");
@@ -86,20 +87,60 @@ document.addEventListener("DOMContentLoaded", () => {
     convertTotal();
   }
 
+  // ---------- Colour / size drop-downs inside a cart line ----------
+  function variantSelectsHTML(product, item, index) {
+    let html = "";
+    if (product.colors.length > 0) {
+      html += `<select class="mini-select" data-change="color" data-index="${index}" aria-label="Colour">
+        ${product.colors.map((c) => `<option ${c.name === item.color ? "selected" : ""}>${c.name}</option>`).join("")}
+      </select>`;
+    }
+    if (product.sizes.length > 0) {
+      html += `<select class="mini-select" data-change="size" data-index="${index}" aria-label="Size">
+        ${product.sizes.map((size) => `<option ${size === item.size ? "selected" : ""}>${size}</option>`).join("")}
+      </select>`;
+    }
+    return html ? `<div class="cart-variants">${html}</div>` : "";
+  }
+
   // ---------- Quantity / remove buttons (event delegation) ----------
+  // Every button knows the line number (data-index) of its cart line.
   itemsBox.addEventListener("click", (event) => {
     const button = event.target.closest("[data-action]");
     if (!button) return;
 
     let cart = getCart();
-    const item = cart.find((entry) => entry.id === button.dataset.id);
+    const index = Number(button.dataset.index);
+    const item = cart[index];
 
     if (button.dataset.action === "plus") item.qty++;
     if (button.dataset.action === "minus") item.qty--;
 
     // Remove when quantity is 0 or "Remove" is clicked
     if (button.dataset.action === "remove" || item.qty <= 0) {
-      cart = cart.filter((entry) => entry.id !== button.dataset.id);
+      cart.splice(index, 1);
+    }
+
+    saveCart(cart);
+    renderCart();
+  });
+
+  // Changing colour or size of a line
+  itemsBox.addEventListener("change", (event) => {
+    const select = event.target.closest("[data-change]");
+    if (!select) return;
+
+    const cart = getCart();
+    const index = Number(select.dataset.index);
+    cart[index][select.dataset.change] = select.value;
+
+    // If the same product + colour + size is already in another line, join them
+    const item = cart[index];
+    const twin = cart.findIndex((other, i) =>
+      i !== index && other.id === item.id && other.color === item.color && other.size === item.size);
+    if (twin !== -1) {
+      cart[twin].qty += item.qty;
+      cart.splice(index, 1);
     }
 
     saveCart(cart);

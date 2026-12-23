@@ -35,7 +35,9 @@ function saveData(key, value) {
 }
 
 // ---------- Cart ----------
-// The cart is stored as an array: [{ id: "power-bank", qty: 2 }, ...]
+// The cart is stored as an array:
+// [{ id: "rain-jacket", qty: 2, color: "Navy", size: "M" }, ...]
+// The same product in another colour or size is a separate line.
 
 function getCart() {
   return loadData(KEYS.cart, []);
@@ -46,19 +48,34 @@ function saveCart(cart) {
   updateCartBadge();
 }
 
-function addToCart(productId, qty = 1) {
+// Size used when no size was chosen (e.g. items added from the trip planner)
+function defaultSize(product) {
+  if (product.sizes.length === 0) return "";
+  return product.sizes.includes("M") ? "M" : product.sizes[Math.floor(product.sizes.length / 2)];
+}
+
+// Short text for a cart line, e.g. "Navy · M"
+function variantText(item) {
+  return [item.color, item.size].filter(Boolean).join(" · ");
+}
+
+function addToCart(productId, qty = 1, options = {}) {
+  const product = getProductById(productId);
+  const color = options.color || (product.colors[0] ? product.colors[0].name : "");
+  const size = options.size || defaultSize(product);
+
   const cart = getCart();
-  const item = cart.find((entry) => entry.id === productId);
+  const item = cart.find((entry) => entry.id === productId && (entry.color || "") === color && (entry.size || "") === size);
 
   if (item) {
-    item.qty += qty; // already in cart: increase quantity
+    item.qty += qty; // same product, colour and size: increase quantity
   } else {
-    cart.push({ id: productId, qty: qty });
+    cart.push({ id: productId, qty: qty, color: color, size: size });
   }
 
   saveCart(cart);
-  const product = getProductById(productId);
-  showToast(`${product.name} added to cart`);
+  const variant = variantText({ color, size });
+  showToast(`${product.name}${variant ? ` (${variant})` : ""} added to cart`);
 }
 
 function getCartCount() {
@@ -146,20 +163,24 @@ function productCardHTML(product) {
       <button class="wish-btn" data-wish="${product.id}" title="Wishlist">
         ${inWishlist ? "❤️" : "🤍"}
       </button>
-      <a href="product-detail.html?id=${product.id}">
-        ${productImageHTML(product)}
-      </a>
+      <div class="card-media">
+        <a href="product-detail.html?id=${product.id}">
+          ${productImageHTML(product)}
+        </a>
+        <button class="quick-view-btn" data-quick="${product.id}">👁 Quick View</button>
+      </div>
       <div class="product-body">
         <span class="product-category">${product.category}</span>
         <a href="product-detail.html?id=${product.id}">
           <h3 class="product-name">${product.name}</h3>
         </a>
+        ${swatchDotsHTML(product)}
         <span class="stars">${renderStars(product.rating)}
           <small class="muted">${product.rating}</small></span>
         ${priceHTML(product)}
         ${stockHTML(product)}
         <button class="btn btn-primary" data-add="${product.id}" ${product.stock === 0 ? "disabled" : ""}>
-          Add to Cart</button>
+          ${product.sizes.length > 0 ? "Choose Size" : "Add to Cart"}</button>
       </div>
     </article>`;
 }
@@ -179,14 +200,205 @@ function enableGridButtons(container) {
   container.addEventListener("click", (event) => {
     const addBtn = event.target.closest("[data-add]");
     const wishBtn = event.target.closest("[data-wish]");
+    const quickBtn = event.target.closest("[data-quick]");
 
     if (addBtn) {
-      addToCart(addBtn.dataset.add);
+      const product = getProductById(addBtn.dataset.add);
+      // Clothes and shoes need a size first, so open the Quick View window
+      if (product.sizes.length > 0) openQuickView(product.id);
+      else addToCart(product.id);
     }
     if (wishBtn) {
       const added = toggleWishlist(wishBtn.dataset.wish);
       wishBtn.textContent = added ? "❤️" : "🤍";
     }
+    if (quickBtn) {
+      openQuickView(quickBtn.dataset.quick);
+    }
+  });
+}
+
+// ---------- Colour and size choice ----------
+
+// Small colour dots on product cards
+function swatchDotsHTML(product) {
+  if (product.colors.length < 2) return "";
+  return `<div class="swatch-dots" title="${product.colors.length} colours">
+    ${product.colors.map((c) => `<span style="background:${c.hex}"></span>`).join("")}
+  </div>`;
+}
+
+// Colour buttons + size buttons (used on the detail page and in Quick View)
+function variantPickerHTML(product) {
+  let html = "";
+  if (product.colors.length > 0) {
+    html += `
+      <div class="picker">
+        <div class="picker-label">Colour: <strong class="color-name">${product.colors[0].name}</strong></div>
+        <div class="color-options">
+          ${product.colors.map((c, i) => `
+            <button type="button" class="color-swatch ${i === 0 ? "selected" : ""}" data-color="${c.name}"
+              style="background:${c.hex}" title="${c.name}" aria-label="${c.name}"></button>`).join("")}
+        </div>
+      </div>`;
+  }
+  if (product.sizes.length > 0) {
+    html += `
+      <div class="picker">
+        <div class="picker-label">Size: <strong class="size-name">choose one</strong>
+          <button type="button" class="link-btn size-guide-btn">📏 Size guide</button></div>
+        <div class="size-options">
+          ${product.sizes.map((size) => `<button type="button" class="size-btn" data-size="${size}">${size}</button>`).join("")}
+        </div>
+        <small class="picker-error hidden">Please choose a size.</small>
+      </div>`;
+  }
+  return html;
+}
+
+// Makes the buttons work. onColorChange(colour) is called when a colour is clicked.
+// Returns { getChoice } -> { color, size } or null if a size is still missing.
+function setupVariantPicker(root, product, onColorChange) {
+  let color = product.colors[0] ? product.colors[0].name : "";
+  let size = "";
+
+  root.querySelectorAll(".color-swatch").forEach((button) => {
+    button.addEventListener("click", () => {
+      root.querySelectorAll(".color-swatch").forEach((b) => b.classList.remove("selected"));
+      button.classList.add("selected");
+      color = button.dataset.color;
+      root.querySelector(".color-name").textContent = color;
+      if (onColorChange) onColorChange(color);
+    });
+  });
+
+  root.querySelectorAll(".size-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      root.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("selected"));
+      button.classList.add("selected");
+      size = button.dataset.size;
+      root.querySelector(".size-name").textContent = size;
+      root.querySelector(".picker-error").classList.add("hidden");
+    });
+  });
+
+  const guideBtn = root.querySelector(".size-guide-btn");
+  if (guideBtn) guideBtn.addEventListener("click", () => openSizeGuide(product));
+
+  return {
+    getChoice() {
+      if (product.sizes.length > 0 && !size) {
+        root.querySelector(".picker-error").classList.remove("hidden");
+        return null;
+      }
+      return { color, size };
+    },
+  };
+}
+
+// Size guide table in a pop-up window
+function openSizeGuide(product) {
+  const isShoe = product.sizes.includes("40");
+  const rows = isShoe
+    ? [["36", "23.0"], ["37", "23.5"], ["38", "24.0"], ["39", "25.0"], ["40", "25.5"], ["41", "26.5"], ["42", "27.0"], ["43", "27.5"], ["44", "28.5"], ["45", "29.0"]]
+    : [["XS", "82-86", "66-70"], ["S", "87-92", "71-76"], ["M", "93-100", "77-84"], ["L", "101-108", "85-92"], ["XL", "109-116", "93-100"], ["XXL", "117-124", "101-108"]];
+  const head = isShoe ? "<th>EU size</th><th>Foot length (cm)</th>" : "<th>Size</th><th>Chest (cm)</th><th>Waist (cm)</th>";
+
+  const box = document.createElement("div");
+  box.className = "modal-overlay open";
+  box.innerHTML = `
+    <div class="modal small" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Close">×</button>
+      <div class="modal-info">
+        <h2>📏 Size guide</h2>
+        <p class="muted">${isShoe ? "Measure your foot from heel to toe." : "Measure around the widest part. Between two sizes? Take the larger one."}</p>
+        <table class="size-table">
+          <tr>${head}</tr>
+          ${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}
+        </table>
+      </div>
+    </div>`;
+  document.body.appendChild(box);
+  const close = () => box.remove();
+  box.addEventListener("click", (event) => {
+    if (event.target === box || event.target.closest(".modal-close")) close();
+  });
+}
+
+// ---------- Quick View: product preview in a pop-up window ----------
+
+function openQuickView(productId) {
+  const product = getProductById(productId);
+  if (!product) return;
+
+  const modal = document.createElement("div");
+  modal.className = "modal-overlay";
+  modal.innerHTML = `
+    <div class="modal" role="dialog" aria-modal="true" aria-label="${product.name}">
+      <button class="modal-close" aria-label="Close">×</button>
+      ${productImageHTML(product, "modal-image")}
+      <div class="modal-info">
+        <span class="product-category">${product.category}</span>
+        <h2>${product.name}</h2>
+        <span class="stars">${renderStars(product.rating)} <small class="muted">${product.rating}</small></span>
+        ${priceHTML(product)}
+        ${stockHTML(product)}
+        <p>${product.description}</p>
+        ${variantPickerHTML(product)}
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modal-add" ${product.stock === 0 ? "disabled" : ""}>Add to Cart</button>
+          <a class="btn btn-outline" href="product-detail.html?id=${product.id}">View details</a>
+        </div>
+      </div>
+    </div>`;
+
+  document.body.appendChild(modal);
+  document.body.classList.add("no-scroll");
+  requestAnimationFrame(() => modal.classList.add("open")); // start the fade-in
+
+  function close() {
+    modal.remove();
+    document.body.classList.remove("no-scroll");
+    document.removeEventListener("keydown", onKey);
+  }
+  function onKey(event) {
+    if (event.key === "Escape") close();
+  }
+
+  // Close with the × button, a click outside the window, or the Esc key
+  modal.querySelector(".modal-close").addEventListener("click", close);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("keydown", onKey);
+
+  const picker = setupVariantPicker(modal, product);
+  modal.querySelector("#modal-add").addEventListener("click", () => {
+    const choice = picker.getChoice();
+    if (!choice) return; // size not chosen yet
+    addToCart(product.id, 1, choice);
+    close();
+  });
+}
+
+// ---------- Scroll animation: sections fade in when they reach the screen ----------
+
+function enableScrollReveal() {
+  const items = document.querySelectorAll(".section, .trip-card");
+  if (!("IntersectionObserver" in window)) return; // old browsers: show everything
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target); // animate only once
+      }
+    });
+  }, { threshold: 0 }); // 0 = as soon as any part is on screen (works for very tall sections too)
+
+  items.forEach((item) => {
+    item.classList.add("reveal");
+    observer.observe(item);
   });
 }
 
@@ -255,4 +467,8 @@ function setupNavbar() {
   if (year) year.textContent = new Date().getFullYear();
 }
 
-document.addEventListener("DOMContentLoaded", setupNavbar);
+document.addEventListener("DOMContentLoaded", () => {
+  setupNavbar();
+  // setTimeout 0 = run after every page script has drawn its content
+  setTimeout(enableScrollReveal, 0);
+});
