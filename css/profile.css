@@ -451,23 +451,22 @@ body.dark .globe-card {
   box-shadow: var(--shadow);
 }
 
+/* Small badges: icon on the left, name and rule on the right */
 .badge-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 20px;
+  gap: 12px;
 }
 
 .badge-item {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 2px;
-  padding: 14px 6px;
+  gap: 12px;
+  padding: 12px 14px;
   border-radius: 16px;
-  background: var(--bg);
-  opacity: 0.45; /* not earned yet */
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  opacity: 0.5; /* not earned yet */
   filter: grayscale(1);
 }
 
@@ -478,11 +477,11 @@ body.dark .globe-card {
 
 .badge-icon {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 6px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--surface-2);
   color: var(--muted);
@@ -491,23 +490,174 @@ body.dark .globe-card {
 .badge-item.earned .badge-icon {
   background: linear-gradient(135deg, #0071e3, #5e5ce6);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(0, 113, 227, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
 }
 
 .badge-icon .icon {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
 }
 
 .badge-item strong {
-  font-size: 0.84rem;
+  display: block;
+  font-size: 0.88rem;
   font-weight: 600;
 }
 
 .badge-item small {
-  font-size: 0.72rem;
+  display: block;
+  font-size: 0.75rem;
   color: var(--muted);
   line-height: 1.3;
+}
+
+/* ---------- 4. Trip memories: one big photo at a time ---------- */
+.memories {
+  position: relative;
+  height: 440px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #1d1d1f;
+  box-shadow: var(--shadow);
+}
+
+.memory {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s, visibility 1s;
+}
+
+.memory.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.memory-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Slow zoom on the active photo */
+.memory.active .memory-photo {
+  animation: memory-zoom 7s ease-out forwards;
+}
+
+@keyframes memory-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* Dark at the bottom left so the white text can be read */
+.memory::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(20deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.15) 55%, transparent);
+}
+
+.memory-text {
+  position: absolute;
+  left: 40px;
+  bottom: 40px;
+  z-index: 1;
+  max-width: 520px;
+  color: #fff;
+}
+
+.memory-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.memory-place img {
+  width: 26px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.memory-text h3 {
+  margin: 6px 0 8px;
+  color: #fff;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.memory-text blockquote,
+.memory-text p {
+  margin: 10px 0 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.memory-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.memory-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #1d1d1f;
+}
+
+.memory-btn:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.memory-actions .photo-count {
+  position: static;
+}
+
+/* Dots bottom right */
+.memory-dots {
+  position: absolute;
+  right: 32px;
+  bottom: 40px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.memory-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+
+.memory-dots button.active {
+  width: 24px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory.active .memory-photo {
+    animation: none;
+  }
 }
 
 /* ---------- 5. Trip tiles ---------- */
@@ -1947,6 +2097,10 @@ body.dark .globe-card {
     grid-template-columns: 1fr;
   }
 
+  .badge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .kit-cover {
     min-height: 0;
   }
@@ -2006,7 +2160,24 @@ body.dark .globe-card {
   }
 
   .badge-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+  }
+
+  .memories {
+    height: 420px;
+    border-radius: 22px;
+  }
+
+  .memory-text {
+    left: 22px;
+    right: 22px;
+    bottom: 56px;
+  }
+
+  .memory-dots {
+    left: 22px;
+    right: auto;
+    bottom: 24px;
   }
 
   .kit-cover {

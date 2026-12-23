@@ -1,6 +1,7 @@
 // =========================================================
 // Profile page (profile.html)
 //  - travel globe: home (Istanbul), every trip as a dot, flight arcs
+//  - trip memories: best completed trips as a slide show
 //  - avatar colour, bio, traveller type (edit window)
 //  - numbers: trips, countries, km, items ordered
 //  - flags of visited countries and badges
@@ -39,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let firebaseUser = null; // needed to share stories
   let tripFilter = "upcoming"; // "upcoming" or "completed"
+  let showAllBadges = false;
 
   // ---------- Header: avatar, name ----------
   function renderHeader() {
@@ -199,9 +201,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.target.closest(".globe-card-close")) hideTripCard();
     const button = event.target.closest("[data-show-trip]");
     if (!button) return;
-    // "Show trip": open the right tab and show the trip
-    const trip = getTrip(button.dataset.showTrip);
     hideTripCard();
+    showTripTile(button.dataset.showTrip);
+  });
+
+  // "Show trip": open the right tab, scroll to the trip and let it shine
+  function showTripTile(id) {
+    const trip = getTrip(id);
     tripFilter = trip.completed ? "completed" : "upcoming";
     updateFilterButtons();
     renderTrips();
@@ -209,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
     tile.scrollIntoView({ behavior: "smooth", block: "center" });
     tile.classList.add("flash");
     setTimeout(() => tile.classList.remove("flash"), 1600);
-  });
+  }
 
   // Trips saved before the map existed have no coordinates:
   // find them once with the Open-Meteo geocoding API and save them.
@@ -241,18 +247,102 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("items-packed").textContent =
       stats.items > 0 ? `${stats.items} item${stats.items > 1 ? "s" : ""} ordered for your trips so far.` : "";
 
-    // Badges: coloured when earned, grey when not
+    renderMemories(trips);
+
+    // Badges: earned ones first; only 4 until "Show all" is clicked
+    const sorted = [...BADGES].sort((a, b) => b.earned(stats) - a.earned(stats));
     const earnedCount = BADGES.filter((badge) => badge.earned(stats)).length;
     document.getElementById("badge-count").textContent = `${earnedCount} of ${BADGES.length} earned`;
-    document.getElementById("badge-grid").innerHTML = BADGES
+    document.getElementById("badge-more").textContent = showAllBadges ? "Show less" : `Show all ${BADGES.length}`;
+    document.getElementById("badge-grid").innerHTML = sorted
+      .slice(0, showAllBadges ? BADGES.length : 4)
       .map((badge) => `
         <div class="badge-item ${badge.earned(stats) ? "earned" : ""}" title="${badge.text}">
           <span class="badge-icon">${icon(badge.icon)}</span>
-          <strong>${badge.title}</strong>
-          <small>${badge.text}</small>
+          <div><strong>${badge.title}</strong><small>${badge.text}</small></div>
         </div>`)
       .join("");
   }
+
+  document.getElementById("badge-more").addEventListener("click", () => {
+    showAllBadges = !showAllBadges;
+    renderStats();
+  });
+
+  // ---------- Trip memories ----------
+  // Completed trips (best rated and newest first, up to 5) as big photos
+  // that change every 6 seconds. The photo zooms in slowly.
+  let memoryIndex = 0;
+  let memoryTimer = null;
+  const memoriesBox = document.getElementById("memories");
+
+  function renderMemories(trips) {
+    const best = trips
+      .filter((trip) => trip.completed)
+      .sort((a, b) => (b.story ? b.story.stars : 0) - (a.story ? a.story.stars : 0) || b.startDate.localeCompare(a.startDate))
+      .slice(0, 5);
+    document.getElementById("memories-section").classList.toggle("hidden", best.length === 0);
+    if (best.length === 0) return;
+    if (memoryIndex >= best.length) memoryIndex = 0;
+
+    const slides = best
+      .map((trip) => {
+        const story = trip.story;
+        const photos = story ? storyPhotos(story) : [];
+        const photo = photos.length > 0 ? photos[0] : tripPhoto(trip.types, trip.city);
+        const quote = story ? story.text.split(/(?<=[.!?])\s/)[0] : "";
+        return `
+          <article class="memory">
+            <div class="memory-photo" style="background-image:url('${photo}')"></div>
+            <div class="memory-text">
+              <span class="memory-place"><img src="${flagURL(trip.countryCode)}" alt=""> ${escapeHTML(trip.country)} · ${tripDates(trip.startDate, trip.days)}</span>
+              <h3>${escapeHTML(trip.city)}</h3>
+              ${story ? `<span class="stars">${renderStars(story.stars)}</span>
+                <blockquote>“${escapeHTML(quote)}”</blockquote>` : `<p>No story yet. How was it?</p>`}
+              <div class="memory-actions">
+                ${story
+                  ? `<button class="btn memory-btn" type="button" data-memory-show="${trip.id}">Show trip</button>`
+                  : `<button class="btn memory-btn" type="button" data-memory-story="${trip.id}">${icon("pen-line")} Write your story</button>`}
+                ${photos.length > 1 ? `<span class="photo-count">${icon("camera")} ${photos.length}</span>` : ""}
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    const dots = best.length > 1
+      ? `<div class="memory-dots">${best.map((trip, index) => `<button data-memory-go="${index}" aria-label="${escapeHTML(trip.city)}"></button>`).join("")}</div>`
+      : "";
+    memoriesBox.innerHTML = slides + dots;
+    showMemory(memoryIndex);
+    startMemories();
+  }
+
+  function showMemory(index) {
+    const slides = memoriesBox.querySelectorAll(".memory");
+    memoryIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("active", i === memoryIndex));
+    memoriesBox.querySelectorAll(".memory-dots button").forEach((dot, i) => dot.classList.toggle("active", i === memoryIndex));
+  }
+
+  function startMemories() {
+    clearInterval(memoryTimer);
+    const count = memoriesBox.querySelectorAll(".memory").length;
+    if (count > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      memoryTimer = setInterval(() => showMemory(memoryIndex + 1), 6000);
+    }
+  }
+
+  memoriesBox.addEventListener("mouseenter", () => clearInterval(memoryTimer));
+  memoriesBox.addEventListener("mouseleave", startMemories);
+  memoriesBox.addEventListener("click", (event) => {
+    const go = event.target.closest("[data-memory-go]");
+    const show = event.target.closest("[data-memory-show]");
+    const write = event.target.closest("[data-memory-story]");
+    if (go) showMemory(Number(go.dataset.memoryGo));
+    if (show) showTripTile(show.dataset.memoryShow);
+    if (write) openStory(getTrip(write.dataset.memoryStory));
+  });
 
   // ---------- My trips ----------
   function tripTileHTML(trip) {
