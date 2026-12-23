@@ -1763,3 +1763,14 @@ body.dark .gallery-stage {
     margin: 8px 6px 6px;
   }
 }
+
+/* Planner after merge: weather icon is an <svg> inside .w-icon */
+.weather-day .w-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.weather-day .w-icon {
+  width: auto;
+  height: auto;
+}

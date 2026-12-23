@@ -12,7 +12,6 @@ const KEYS = {
   users: "rk_users",
   currentUser: "rk_currentUser",
   wishlist: "rk_wishlist",
-  ratings: "rk_ratings",
   theme: "rk_theme",
   lastTrip: "rk_lastTrip",
 };
@@ -126,6 +125,50 @@ function renderStars(rating) {
   return "★".repeat(full) + "☆".repeat(5 - full);
 }
 
+// ---------- Ratings (real averages of customer reviews) ----------
+
+// Filled from the Firestore database by ratings.js / reviews.js:
+//   { productId: { average: 4.5, count: 2 } }
+let productRatings = {};
+
+function getRating(productId) {
+  return productRatings[productId] || { average: 0, count: 0 };
+}
+
+// Calculate the average stars of every product from a list of reviews
+function calculateRatings(reviews) {
+  productRatings = {};
+  reviews.forEach((review) => {
+    if (!productRatings[review.productId]) productRatings[review.productId] = { total: 0, count: 0 };
+    productRatings[review.productId].total += review.stars;
+    productRatings[review.productId].count++;
+  });
+  for (const id in productRatings) {
+    productRatings[id].average = productRatings[id].total / productRatings[id].count;
+  }
+  updateRatings();
+}
+
+// Stars and text of a rating, e.g. "★★★★☆ 4.5 (2 reviews)"
+function ratingHTML(productId) {
+  const rating = getRating(productId);
+  if (rating.count === 0) {
+    return `<span class="stars">${renderStars(0)} <small class="muted">No reviews yet</small></span>`;
+  }
+  const countText = rating.count === 1 ? "1 review" : `${rating.count} reviews`;
+  return `<span class="stars">${renderStars(rating.average)}
+    <small class="muted">${rating.average.toFixed(1)} (${countText})</small></span>`;
+}
+
+// Redraw every rating on the page (cards and product detail)
+function updateRatings() {
+  document.querySelectorAll("[data-rating]").forEach((box) => {
+    box.innerHTML = ratingHTML(box.dataset.rating);
+  });
+  // Tell the page that the ratings changed (shop.js sorts again)
+  document.dispatchEvent(new Event("ratingsloaded"));
+}
+
 // Picture of a product: a real photo if the product has one,
 // otherwise its emoji on a coloured background.
 // extraClass: "" (card), "large" (detail page)
@@ -176,8 +219,7 @@ function productCardHTML(product) {
           <h3 class="product-name">${product.name}</h3>
         </a>
         ${swatchDotsHTML(product)}
-        <span class="stars">${renderStars(product.rating)}
-          <small class="muted">${product.rating}</small></span>
+        <div data-rating="${product.id}">${ratingHTML(product.id)}</div>
         ${priceHTML(product)}
         ${stockHTML(product)}
         <button class="btn btn-primary" data-add="${product.id}" ${product.stock === 0 ? "disabled" : ""}>
@@ -354,7 +396,7 @@ function openQuickView(productId) {
       <div class="modal-info">
         <span class="product-category">${product.category}</span>
         <h2>${product.name}</h2>
-        <span class="stars">${renderStars(product.rating)} <small class="muted">${product.rating}</small></span>
+        <div data-rating="${product.id}">${ratingHTML(product.id)}</div>
         ${priceHTML(product)}
         ${stockHTML(product)}
         <p>${product.description}</p>

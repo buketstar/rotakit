@@ -16,7 +16,8 @@ then checks live data and builds a packing list where every product comes with a
 
 ## APIs (no API keys)
 - Open-Meteo Geocoding + Forecast – city coordinates and weather
-- Frankfurter – exchange rates
+- ExchangeRate-API (open.er-api.com) – exchange rates for the Trip Planner (Frankfurter as backup)
+- Frankfurter – exchange rates in the cart
 - Nager.Date – public holidays
 - Firebase Authentication – Google login
 

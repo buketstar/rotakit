@@ -65,7 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Sorting (copy is sorted, original array stays the same)
     if (sortSelect.value === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
     if (sortSelect.value === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
-    if (sortSelect.value === "rating") list = [...list].sort((a, b) => b.rating - a.rating);
+    if (sortSelect.value === "rating") {
+      list = [...list].sort((a, b) => getRating(b.id).average - getRating(a.id).average);
+    }
 
     resultCount.textContent = `${list.length} products`;
     drawTags(searchInput.value.trim());
@@ -77,6 +79,12 @@ document.addEventListener("DOMContentLoaded", () => {
   categorySelect.addEventListener("change", updateList);
   priceSelect.addEventListener("change", updateList);
   sortSelect.addEventListener("change", updateList);
+
+  // Ratings come from the database a moment later (ratings.js):
+  // sort again if the list is sorted by rating
+  document.addEventListener("ratingsloaded", () => {
+    if (sortSelect.value === "rating") updateList();
+  });
 
   // A tag's x removes that one filter; "Clear all" removes every filter
   tagBox.addEventListener("click", (event) => {

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261223p">
-  <link rel="stylesheet" href="css/apple.css?v=20261223p">
+  <link rel="stylesheet" href="css/style.css?v=20261224h">
+  <link rel="stylesheet" href="css/apple.css?v=20261224h">
 </head>
 <body>
 
@@ -34,6 +34,18 @@
 
         <!-- Filled by product-detail.js -->
         <div class="detail-grid" id="detail"></div>
+      </div>
+    </section>
+
+    <!-- Customer reviews: filled by reviews.js (Firestore database) -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <h2 class="section-title">Customer reviews</h2>
+        <p class="section-subtitle" id="review-summary">Loading reviews...</p>
+        <div class="review-layout">
+          <div class="review-form-box" id="review-form-box"></div>
+          <div class="review-list" id="review-list"></div>
+        </div>
       </div>
     </section>
 
@@ -77,9 +89,12 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261223p"></script>
-  <script src="js/common.js?v=20261223p"></script>
-  <script src="js/gallery.js?v=20261223p"></script>
-  <script src="js/product-detail.js?v=20261223p"></script>
+  <script src="js/products.js?v=20261224h"></script>
+  <script src="js/common.js?v=20261224h"></script>
+  <script src="js/validation.js?v=20261224h"></script>
+  <script src="js/gallery.js?v=20261224h"></script>
+  <script src="js/product-detail.js?v=20261224h"></script>
+  <!-- type="module" lets us import Firebase from its CDN -->
+  <script type="module" src="js/reviews.js?v=20261224h"></script>
 </body>
 </html>
