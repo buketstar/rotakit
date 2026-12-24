@@ -2563,3 +2563,22 @@ body.dark .gallery-stage {
     font-size: 0.85rem;
   }
 }
+
+/* Small suitcase in front of the Valiz name (inline SVG in every header and footer) */
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-mark {
+  margin-right: 7px;
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  transform: translateY(-1px);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover .logo-mark {
+  transform: translateY(-1px) rotate(-8deg);
+}
