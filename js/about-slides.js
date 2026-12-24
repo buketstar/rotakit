@@ -6,15 +6,11 @@
 // has no visible jump.
 // =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-  const PHOTO_COUNT = { city: 6, beach: 6, ski: 6, business: 5, nature: 5 };
-
-  // Mix the types: city-1, beach-1, ski-1, business-1, nature-1, city-2 ...
-  const photos = [];
-  for (let i = 1; i <= 6; i++) {
-    Object.keys(PHOTO_COUNT).forEach((type) => {
-      if (i <= PHOTO_COUNT[type]) photos.push(`images/about/${type}-${i}.jpg`);
-    });
-  }
+  // Ten photos with the same warm travel feeling, in the order they appear
+  const photos = [
+    "city-6", "beach-3", "beach-5", "city-5", "nature-2",
+    "beach-6", "city-4", "nature-4", "ski-2", "ski-6",
+  ].map((name) => `images/about/${name}.jpg`);
 
   const track = document.getElementById("about-strip");
   [...photos, ...photos].forEach((src) => {

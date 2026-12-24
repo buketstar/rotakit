@@ -3,6 +3,27 @@
 // =========================================================
 
 document.addEventListener("DOMContentLoaded", () => {
+  // ---------- "Where to next?" video cards ----------
+  // With a mouse: the video plays while the mouse is on the card.
+  // On a phone (no mouse): the video plays while the card is on screen.
+  const reels = document.querySelectorAll(".trip-reel");
+  const hasMouse = window.matchMedia("(hover: hover)").matches;
+  reels.forEach((reel) => {
+    const video = reel.querySelector("video");
+    const play = () => video.play().catch(() => {});
+    const stop = () => video.pause();
+    if (hasMouse) {
+      reel.addEventListener("mouseenter", play);
+      reel.addEventListener("mouseleave", stop);
+      reel.addEventListener("focus", play);
+      reel.addEventListener("blur", stop);
+    } else {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? play() : stop()));
+      }, { threshold: 0.6 }).observe(reel);
+    }
+  });
+
   // 1. Personal greeting after login
   const user = getCurrentUser();
   if (user) {
