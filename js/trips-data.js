@@ -58,7 +58,7 @@ const CITY_PHOTOS = {
 function cityPhoto(types, city) {
   const name = (city || "").trim().toLowerCase();
   const file = CITY_PHOTOS[`${name}:${types[0]}`] || CITY_PHOTOS[name];
-  return file ? `images/community/${file}.jpg` : null;
+  return file ? `images/community/${file}.jpg?v=3` : null;
 }
 
 // Photo of a trip: the city's own photo if we have one. Otherwise a photo
