@@ -817,7 +817,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.getElementById("edit-profile-btn").addEventListener("click", openEditProfile);
-  document.getElementById("logout-btn").addEventListener("click", logout);
 
   // ---------- Wishlist ----------
   function renderWishlist() {

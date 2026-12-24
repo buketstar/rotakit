@@ -7,7 +7,7 @@
        version.txt is never cached; if it names a newer version than this page,
        the page reloads once. (Change both with the same ?v= value.) -->
   <script>
-    const PAGE_VERSION = "v=20261225j";
+    const PAGE_VERSION = "v=20261225l";
     fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
       .then((response) => response.text())
       .then((latest) => {
@@ -21,8 +21,8 @@
       .catch(() => {});
   </script>
   <title>Login | Valiz</title>
-  <link rel="stylesheet" href="css/style.css?v=20261225j">
-  <link rel="stylesheet" href="css/apple.css?v=20261225j">
+  <link rel="stylesheet" href="css/style.css?v=20261225l">
+  <link rel="stylesheet" href="css/apple.css?v=20261225l">
 </head>
 <body>
 
@@ -36,6 +36,7 @@
         <li><a href="community.html">Community</a></li>
         <li><a href="cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
         <li><a href="about.html">About Us</a></li>
+        <li><a href="faq.html">FAQ</a></li>
       </ul>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" title="Dark / light mode" aria-label="Dark / light mode"><span data-icon="moon"></span></button>
@@ -62,12 +63,12 @@
           <form id="login-form" novalidate>
             <div class="form-group">
               <label for="login-email">Email</label>
-              <input class="form-control" type="email" id="login-email" autocomplete="email">
+              <input class="form-control" type="email" id="login-email" autocomplete="email" placeholder="e.g. ayse@gmail.com">
               <div class="error-text" id="login-email-error"></div>
             </div>
             <div class="form-group">
               <label for="login-password">Password</label>
-              <input class="form-control" type="password" id="login-password" autocomplete="current-password">
+              <input class="form-control" type="password" id="login-password" autocomplete="current-password" placeholder="Your password">
               <div class="error-text" id="login-password-error"></div>
             </div>
             <button class="btn btn-primary btn-block" type="submit">Login</button>
@@ -77,22 +78,22 @@
           <form id="register-form" class="hidden" novalidate>
             <div class="form-group">
               <label for="reg-name">Full name</label>
-              <input class="form-control" type="text" id="reg-name" autocomplete="name">
+              <input class="form-control" type="text" id="reg-name" autocomplete="name" placeholder="e.g. Ayşe Yılmaz">
               <div class="error-text" id="reg-name-error"></div>
             </div>
             <div class="form-group">
               <label for="reg-email">Email</label>
-              <input class="form-control" type="email" id="reg-email" autocomplete="email">
+              <input class="form-control" type="email" id="reg-email" autocomplete="email" placeholder="e.g. ayse@gmail.com">
               <div class="error-text" id="reg-email-error"></div>
             </div>
             <div class="form-group">
               <label for="reg-password">Password</label>
-              <input class="form-control" type="password" id="reg-password" autocomplete="new-password">
+              <input class="form-control" type="password" id="reg-password" autocomplete="new-password" placeholder="At least 6 characters">
               <div class="error-text" id="reg-password-error"></div>
             </div>
             <div class="form-group">
               <label for="reg-password2">Confirm password</label>
-              <input class="form-control" type="password" id="reg-password2" autocomplete="new-password">
+              <input class="form-control" type="password" id="reg-password2" autocomplete="new-password" placeholder="Type the password again">
               <div class="error-text" id="reg-password2-error"></div>
             </div>
             <button class="btn btn-primary btn-block" type="submit">Create account</button>
@@ -143,6 +144,7 @@
       <nav class="footer-col" aria-label="Company">
         <h4>Company</h4>
         <a href="about.html">About us</a>
+        <a href="faq.html">FAQ</a>
         <a href="about.html#contact">Contact us</a>
       </nav>
     </div>
@@ -152,13 +154,13 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261225j"></script>
-  <script src="js/icons.js?v=20261225j"></script>
-  <script src="js/common.js?v=20261225j"></script>
-  <script src="js/validation.js?v=20261225j"></script>
-  <script src="js/auth.js?v=20261225j"></script>
+  <script src="js/products.js?v=20261225l"></script>
+  <script src="js/icons.js?v=20261225l"></script>
+  <script src="js/common.js?v=20261225l"></script>
+  <script src="js/validation.js?v=20261225l"></script>
+  <script src="js/auth.js?v=20261225l"></script>
   <!-- type="module" lets us import Firebase from its CDN; async: the page does not wait for it -->
-  <script type="module" async src="js/firebase-auth.js?v=20261225j"></script>
-  <script type="module" async src="js/ratings.js?v=20261225j"></script>
+  <script type="module" async src="js/firebase-auth.js?v=20261225l"></script>
+  <script type="module" async src="js/ratings.js?v=20261225l"></script>
 </body>
 </html>

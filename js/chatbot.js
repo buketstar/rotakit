@@ -78,16 +78,14 @@ const BUDGETS = [
   { label: "A set for ₺2.500", total: 2500 },
 ];
 
-// Frequently asked questions: the same facts as the cart and product pages
+// Frequently asked questions: the same answers as faq.html
 const FAQ = [
-  { q: "How much is shipping?", a: "Shipping is ₺79,90. Orders over ₺1.500 ship for free." },
-  { q: "When will my order arrive?", a: "Delivery takes 1–3 business days anywhere in Türkiye." },
-  { q: "Can I return a product?", a: "Yes. Send it back within 14 days in its original box, the return is free." },
-  { q: "Is there a warranty?", a: "Every product has a 2-year warranty." },
-  { q: "Do I need an account?", a: "No, you can shop as a guest. To write reviews or share trip stories you need an account." },
-  { q: "How do I pay?", a: "This is a student demo shop: checkout saves your order, but no real payment is taken." },
-  { q: "How does the Trip Planner work?", a: "Enter a city, a date and a trip type. We check the weather, currency, plug type and holidays live and build your packing list. <a href=\"trip.html\">Try it</a>." },
-  { q: "What are the cabin bag rules?", a: "Most airlines allow a 55 × 40 × 20 cm cabin bag. Liquids must be 100 ml or less each, in a clear bag." },
+  { q: "How much is shipping?", a: "Shipping is free for orders over ₺1.500. Below that it costs ₺79,90. The cart shows how much more you need for free shipping." },
+  { q: "When will my order arrive?", a: "Orders are delivered in 2 business days. The exact date is shown on every product page." },
+  { q: "Can I return a product?", a: "Yes, you can return a product within 14 days. Every product also has a 2-year warranty." },
+  { q: "Is the payment real?", a: "No. Valiz is a university project, so checkout is a demo and no money is taken." },
+  { q: "Do I need an account to shop?", a: "No, you can shop and plan trips as a guest. With an account you can write reviews, save your trips to your profile and share them in the Community." },
+  { q: "How does the Trip Planner choose products?", a: "You enter a city, a start date, the number of days and the trip type. We check the weather, the exchange rate, the plug type and the public holidays, and every product shows its reason. <a href=\"trip.html\">Try it</a>." },
 ];
 
 // "What did I forget?" without a planned trip: things most travellers take
@@ -550,6 +548,7 @@ document.addEventListener("DOMContentLoaded", () => {
     FAQ.forEach((item, index) => {
       if (index !== askedIndex) options.push({ label: item.q, onPick: () => botSay(item.a, () => showFaqChips(index)) });
     });
+    options.push({ label: "See all questions", onPick: () => (window.location.href = "faq.html") });
     options.push({ label: "Back", onPick: askAgain });
     showChips(options);
   }
