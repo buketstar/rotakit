@@ -1,5 +1,5 @@
 // =========================================================
-// Product catalogue (RotaKit's own product database)
+// Product catalogue (Valiz's own product database)
 //
 // Fields of a product:
 //   id          unique text id, also used in URLs and the cart

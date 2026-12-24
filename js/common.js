@@ -505,6 +505,7 @@ function setupNavbar() {
     accountLink.href = "profile.html"; // logged in: the link opens the profile
     if (page === "profile.html") accountLink.classList.add("active");
   }
+  if (accountLink && !user && page === "login.html") accountLink.classList.add("active");
 
   // 3. Mobile menu (hamburger button)
   const toggle = document.getElementById("menu-toggle");

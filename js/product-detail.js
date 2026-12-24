@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  document.title = `${product.name} | RotaKit`;
+  document.title = `${product.name} | Valiz`;
   document.getElementById("crumb").textContent = product.name;
 
   let quantity = 1;
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="detail-meta">
         <!-- Average of the customer reviews (updated by reviews.js) -->
         <a href="#reviews" class="rating-link" data-rating="${product.id}">${ratingHTML(product.id)}</a>
-        <span class="muted">· Brand: <strong>RotaKit</strong> · SKU: ${product.sku}</span>
+        <span class="muted">· Brand: <strong>Valiz</strong> · SKU: ${product.sku}</span>
       </div>
       <div class="detail-price">${priceHTML(product)}
         ${getDiscount(product) ? `<span class="sale-badge" style="position:static">-${getDiscount(product)}%</span>` : ""}
@@ -171,7 +171,7 @@ function deliveryDate() {
 function specsTableHTML(product) {
   const rows = [
     ["Product code", product.sku],
-    ["Brand", "RotaKit"],
+    ["Brand", "Valiz"],
     ["Category", product.category],
   ];
   if (product.colors.length) rows.push(["Colours", product.colors.map((c) => c.name).join(", ")]);

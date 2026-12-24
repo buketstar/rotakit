@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("profile-bio").textContent = profile.bio || "Add a short bio with “Edit profile”.";
     document.getElementById("profile-bio").classList.toggle("muted", !profile.bio);
     document.getElementById("profile-meta").textContent =
-      `${user.email} · ${user.provider === "google" ? "Signed in with Google" : "RotaKit account"}`;
+      `${user.email} · ${user.provider === "google" ? "Signed in with Google" : "Valiz account"}`;
   }
 
   // ---------- Travel globe ----------
@@ -385,7 +385,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <h3>${trip.city}<span>, ${trip.country}</span></h3>
           <p class="muted">${tripDates(trip.startDate, trip.days)} · ${trip.days} days</p>
           <div class="trip-tags">${tags}</div>
-          <p class="trip-tile-items">${icon("package")} ${itemCount === 0 ? "No items ordered for this trip" : `${itemCount} item${itemCount > 1 ? "s" : ""} from RotaKit`}</p>
+          <p class="trip-tile-items">${icon("package")} ${itemCount === 0 ? "No items ordered for this trip" : `${itemCount} item${itemCount > 1 ? "s" : ""} from Valiz`}</p>
           ${story ? `
             <div class="trip-tile-story">
               <span class="stars">${renderStars(story.stars)}</span>

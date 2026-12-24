@@ -1,5 +1,5 @@
 /* =========================================================
-   RotaKit - "Apple style" design layer
+   Valiz - "Apple style" design layer
    Loaded AFTER style.css, so these rules win.
    Ideas taken from Apple's design language:
      - system font, big bold headlines with tight letter spacing
@@ -2528,4 +2528,38 @@ body.dark .gallery-stage {
 /* Shorter video cards, so the page feels calmer */
 .trip-reels {
   height: 400px;
+}
+
+/* =========================================================
+   Header: logo on the left, page links in the middle,
+   dark mode button and account (Login or the user's name) on the right
+   ========================================================= */
+.nav-account {
+  display: inline-flex;
+  align-items: center;
+  max-width: 160px;
+  padding: 8px 16px;
+  border-radius: 980px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-account:hover,
+.nav-account.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .nav-account {
+    max-width: 110px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+  }
 }

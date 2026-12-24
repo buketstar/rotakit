@@ -170,9 +170,9 @@ onPageReady(() => {
 
   // ---------- Save a review (new or edited) ----------
   async function saveReview(stars, text) {
-    // Name on the review: the RotaKit account name, or the Firebase name
+    // Name on the review: the Valiz account name, or the Firebase name
     const user = getCurrentUser();
-    const name = user ? user.name : firebaseUser.displayName || "RotaKit customer";
+    const name = user ? user.name : firebaseUser.displayName || "Valiz customer";
 
     document.getElementById("review-submit").disabled = true;
     try {
