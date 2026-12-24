@@ -1,49 +1,39 @@
-/* =========================================================
-   Valiz - Main stylesheet
-   1. Variables (light / dark theme)
-   2. Base
-   3. Header & navigation
-   4. Buttons & forms
-   5. Home page
-   6. Product cards & shop
-   7. Product detail
-   8. Cart
-   9. Trip planner
-   10. Login / account
-   11. About & contact
-   12. Footer, toast
-   13. Responsive (media queries)
-   ========================================================= */
-
 /* ---------- 1. Variables ---------- */
 :root {
-  --bg: #f6f7fb;
-  --surface: #ffffff;
-  --surface-2: #eef1f7;
-  --text: #1c2434;
-  --muted: #5d6b82;
-  --border: #dde2ec;
-  --primary: #0f6e8c;
-  --primary-dark: #0b5269;
-  --accent: #f2994a;
-  --success: #2e9d5b;
-  --danger: #d64545;
-  --radius: 14px;
-  --shadow: 0 6px 20px rgba(20, 35, 60, 0.08);
   --max-width: 1180px;
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #e8e8ed;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #d2d2d7;
+  --primary: #0071e3;
+  --primary-dark: #0077ed;
+  --accent: #0071e3;
+  --success: #248a3d;
+  --danger: #e30000;
+  --radius: 18px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display",
+    "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --orange: #ff8a00;
+  --orange-dark: #e07000;
 }
 
 /* Dark theme: activated by adding class "dark" to <body> */
 body.dark {
-  --bg: #11161f;
-  --surface: #1a212d;
-  --surface-2: #232c3b;
-  --text: #e8edf5;
-  --muted: #9aa7bb;
-  --border: #2e3848;
-  --primary: #3aa9c9;
-  --primary-dark: #2b8eab;
-  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --bg: #000000;
+  --surface: #1d1d1f;
+  --surface-2: #2c2c2e;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --border: #38383a;
+  --primary: #2997ff;
+  --primary-dark: #0a84ff;
+  --accent: #2997ff;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.6);
 }
 
 /* ---------- 2. Base ---------- */
@@ -54,7 +44,6 @@ body.dark {
 }
 
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -85,18 +74,12 @@ img {
   padding: 0 20px;
 }
 
-.section {
-  padding: 48px 0;
-}
-
 .section-title {
-  font-size: 1.7rem;
   margin-bottom: 8px;
 }
 
 .section-subtitle {
   color: var(--muted);
-  margin-bottom: 28px;
 }
 
 .muted {
@@ -109,8 +92,6 @@ img {
 
 /* ---------- 3. Header & navigation ---------- */
 .site-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -120,18 +101,11 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 68px;
   gap: 16px;
 }
 
 .logo {
-  font-size: 1.45rem;
-  font-weight: 800;
   color: var(--text);
-}
-
-.logo span {
-  color: var(--accent);
 }
 
 .nav-links {
@@ -141,24 +115,9 @@ img {
   align-items: center;
 }
 
-.nav-links a {
-  color: var(--text);
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-weight: 500;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  background: var(--surface-2);
-  color: var(--primary);
-}
-
 .cart-badge {
-  background: var(--accent);
   color: #fff;
   border-radius: 999px;
-  font-size: 0.75rem;
   padding: 1px 7px;
   margin-left: 4px;
 }
@@ -170,12 +129,7 @@ img {
 }
 
 .icon-btn {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
   color: var(--text);
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
   cursor: pointer;
   font-size: 1.1rem;
 }
@@ -188,59 +142,16 @@ img {
 .btn {
   display: inline-block;
   border: none;
-  border-radius: 10px;
-  padding: 11px 22px;
-  font-size: 1rem;
-  font-weight: 600;
   cursor: pointer;
   text-align: center;
-  transition: background 0.2s, transform 0.1s;
 }
 
 .btn:active {
   transform: scale(0.98);
 }
 
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  background: var(--primary-dark);
-}
-
-.btn-accent {
-  background: var(--accent);
-  color: #fff;
-}
-
-.btn-accent:hover {
-  filter: brightness(0.95);
-}
-
 .btn-outline {
   background: transparent;
-  border: 2px solid var(--primary);
-  color: var(--primary);
-}
-
-.btn-outline:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-light {
-  background: #fff;
-  color: var(--primary-dark);
-}
-
-.btn-danger {
-  background: transparent;
-  color: var(--danger);
-  border: 1px solid var(--danger);
-  padding: 6px 12px;
-  font-size: 0.9rem;
 }
 
 .btn-block {
@@ -258,24 +169,15 @@ img {
 
 .form-group label {
   display: block;
-  font-weight: 600;
   margin-bottom: 6px;
 }
 
 .form-control {
   width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
   background: var(--surface);
   color: var(--text);
   font-size: 1rem;
   font-family: inherit;
-}
-
-.form-control:focus {
-  outline: 2px solid var(--primary);
-  border-color: transparent;
 }
 
 .form-control.invalid {
@@ -304,8 +206,6 @@ img {
   background: rgba(46, 157, 91, 0.12);
   color: var(--success);
 }
-
-/* ---------- 5. Home page ---------- */
 
 /* Hero slider: slides sit on top of each other, only .active is visible */
 .hero-slider {
@@ -372,8 +272,7 @@ img {
 .slide-content h1,
 .slide-content h2,
 .slide-content p,
-.slide-content .hero-buttons,
-.slide-tag {
+.slide-content .hero-buttons {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.6s ease, transform 0.6s ease;
@@ -382,8 +281,7 @@ img {
 .slide.active .slide-content h1,
 .slide.active .slide-content h2,
 .slide.active .slide-content p,
-.slide.active .slide-content .hero-buttons,
-.slide.active .slide-tag {
+.slide.active .slide-content .hero-buttons {
   opacity: 1;
   transform: none;
 }
@@ -393,23 +291,8 @@ img {
 .slide.active .slide-content p { transition-delay: 0.35s; }
 .slide.active .slide-content .hero-buttons { transition-delay: 0.5s; }
 
-.slide-tag {
-  display: inline-block;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 6px 14px;
-  border-radius: 999px;
-  margin-bottom: 18px;
-}
-
 .slide-content h1,
 .slide-content h2 {
-  font-size: 3rem;
-  line-height: 1.15;
   margin-bottom: 16px;
 }
 
@@ -425,16 +308,12 @@ img {
   top: 50%;
   transform: translateY(-50%);
   z-index: 3;
-  width: 48px;
-  height: 48px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.2);
   color: #fff;
   font-size: 2rem;
   line-height: 1;
   cursor: pointer;
-  backdrop-filter: blur(4px);
   transition: background 0.2s;
 }
 
@@ -481,30 +360,20 @@ img {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  pointer-events: none; /* clicks pass through to the slides... */
+  pointer-events: none;
 }
 
 .hero-form-wrap .hero-card {
   pointer-events: auto; /* ...except on the form itself */
   width: 340px;
-  background: rgba(6, 30, 42, 0.55);
-  backdrop-filter: blur(10px);
 }
 
 /* "Where to next?" trip type cards with big photos */
-.trip-cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 210px;
-  gap: 18px;
-}
 
 .trip-card {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
   color: #fff;
-  box-shadow: var(--shadow);
 }
 
 .trip-card.big {
@@ -526,36 +395,8 @@ img {
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 60%);
 }
 
-.trip-card-text {
-  position: absolute;
-  left: 20px;
-  bottom: 18px;
-  z-index: 1;
-}
-
-.trip-card-text h3 {
-  font-size: 1.4rem;
-}
-
-.trip-card.big .trip-card-text h3 {
-  font-size: 2rem;
-}
-
-.trip-card-text span {
-  font-size: 0.9rem;
-  opacity: 0;
-  transform: translateY(8px);
-  display: inline-block;
-  transition: opacity 0.3s, transform 0.3s;
-}
-
 .trip-card:hover img {
   transform: scale(1.1);
-}
-
-.trip-card:hover .trip-card-text span {
-  opacity: 1;
-  transform: none;
 }
 
 .hero-buttons {
@@ -568,9 +409,7 @@ img {
   display: inline-block;
   background: rgba(255, 255, 255, 0.18);
   padding: 6px 14px;
-  border-radius: 999px;
   margin-bottom: 16px;
-  font-weight: 600;
 }
 
 .hero-card {
@@ -581,41 +420,10 @@ img {
   backdrop-filter: blur(4px);
 }
 
-.hero-card h3 {
-  margin-bottom: 12px;
-}
-
-.hero-card .form-control {
-  background: #fff;
-  color: #1c2434;
-  margin-bottom: 10px;
-}
-
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-}
-
-.step {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: var(--shadow);
-}
-
-.step-number {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  margin-bottom: 12px;
 }
 
 .last-trip {
@@ -624,10 +432,6 @@ img {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--accent);
-  border-radius: var(--radius);
   padding: 18px 22px;
   margin-top: 28px;
 }
@@ -636,23 +440,14 @@ img {
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 22px;
 }
 
 .product-card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow);
-  transition: transform 0.15s;
   position: relative;
-}
-
-.product-card:hover {
-  transform: translateY(-3px);
 }
 
 /* Product "image": emoji on a coloured background */
@@ -662,13 +457,11 @@ img {
   align-items: center;
   justify-content: center;
   font-size: 4.5rem;
-}
-
-/* Real product photo covers the emoji (emoji = fallback) */
-.product-image {
   position: relative;
   overflow: hidden;
 }
+
+/* Real product photo covers the emoji (emoji = fallback) */
 
 .product-image img {
   position: absolute;
@@ -691,12 +484,9 @@ img {
   top: 10px;
   left: 10px;
   z-index: 2;
-  background: var(--danger);
   color: #fff;
   font-size: 0.8rem;
-  font-weight: 700;
   padding: 3px 8px;
-  border-radius: 6px;
 }
 
 .stock {
@@ -720,7 +510,6 @@ img {
 }
 
 .product-body {
-  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -728,21 +517,15 @@ img {
 }
 
 .product-category {
-  font-size: 0.8rem;
-  color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .product-name {
-  font-size: 1.05rem;
   color: var(--text);
 }
 
 .product-price {
   font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--primary);
 }
 
 .product-body .btn {
@@ -753,8 +536,6 @@ img {
   position: absolute;
   top: 10px;
   right: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -763,7 +544,6 @@ img {
 }
 
 .stars {
-  color: #f5b301;
   letter-spacing: 1px;
 }
 
@@ -771,17 +551,7 @@ img {
   letter-spacing: normal;
 }
 
-.shop-layout {
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  gap: 28px;
-  align-items: start;
-}
-
 .filters {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   padding: 20px;
   position: sticky;
   top: 90px;
@@ -791,17 +561,9 @@ img {
   margin-bottom: 14px;
 }
 
-.price-row {
-  display: flex;
-  gap: 8px;
-}
-
 .shop-toolbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
   flex-wrap: wrap;
 }
 
@@ -819,48 +581,30 @@ img {
 /* ---------- 7. Product detail ---------- */
 .detail-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
   align-items: start;
-}
-
-.detail-info h1 {
-  font-size: 2rem;
-  margin: 6px 0 10px;
-}
-
-.detail-price .product-price {
-  font-size: inherit;
 }
 
 .detail-price {
   font-size: 1.9rem;
   font-weight: 800;
   color: var(--primary);
-  margin: 12px 0;
 }
 
 .detail-actions {
   display: flex;
   gap: 12px;
   align-items: center;
-  flex-wrap: wrap;
-  margin: 20px 0;
 }
 
 .qty-control {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
 }
 
 .qty-control button {
   width: 36px;
   height: 38px;
   border: none;
-  background: var(--surface-2);
   color: var(--text);
   font-size: 1.1rem;
   cursor: pointer;
@@ -944,8 +688,6 @@ img {
 /* ---------- 8. Cart ---------- */
 .cart-layout {
   display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 28px;
   align-items: start;
 }
 
@@ -954,34 +696,20 @@ img {
   grid-template-columns: 80px 1fr auto auto auto;
   gap: 16px;
   align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   padding: 14px;
   margin-bottom: 12px;
 }
 
 .cart-item .product-image {
-  height: 80px;
-  width: 80px;
   font-size: 2.4rem;
-  border-radius: 10px;
 }
 
 .cart-item-total {
-  font-weight: 700;
-  min-width: 100px;
   text-align: right;
 }
 
 .summary-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
-  box-shadow: var(--shadow);
   position: sticky;
-  top: 90px;
 }
 
 .summary-row {
@@ -992,7 +720,6 @@ img {
 
 .summary-row.total {
   font-size: 1.25rem;
-  font-weight: 800;
   border-top: 1px solid var(--border);
   padding-top: 12px;
 }
@@ -1011,11 +738,6 @@ img {
   grid-template-columns: 2fr 1.2fr 0.8fr 0.8fr 0.8fr;
   gap: 14px;
   align-items: end;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
-  box-shadow: var(--shadow);
 }
 
 .trip-form .form-group {
@@ -1048,17 +770,9 @@ img {
 .trip-types span {
   display: inline-block;
   padding: 8px 14px;
-  border: 1px solid var(--border);
   border-radius: 999px;
   cursor: pointer;
-  background: var(--surface-2);
   font-weight: 500;
-}
-
-.trip-types input:checked + span {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
 }
 
 .trip-types input:focus-visible + span {
@@ -1098,9 +812,6 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 18px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
   font-weight: 700;
 }
 
@@ -1136,20 +847,16 @@ img {
 .loading {
   text-align: center;
   padding: 40px;
-  color: var(--muted);
 }
 
 .trip-header {
   display: flex;
-  align-items: center;
   gap: 16px;
   margin: 32px 0 20px;
 }
 
 .trip-header img {
   width: 64px;
-  border-radius: 6px;
-  box-shadow: var(--shadow);
 }
 
 .info-cards {
@@ -1157,13 +864,6 @@ img {
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   margin-bottom: 28px;
-}
-
-.info-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px;
 }
 
 .info-card h4 {
@@ -1176,18 +876,12 @@ img {
 
 .weather-strip {
   display: flex;
-  gap: 12px;
   overflow-x: auto;
-  padding-bottom: 8px;
   margin-bottom: 28px;
 }
 
 .weather-day {
   min-width: 110px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px;
   text-align: center;
 }
 
@@ -1206,11 +900,9 @@ img {
 .page-head.trip-hero {
   position: relative;
   background-color: #1d1d1f;
-  background-image: url("../images/banners/airport.jpg");
   background-size: cover;
   background-position: center;
   transition: background-image 0.6s ease;
-  padding: 40px 0;
   color: #fff;
 }
 
@@ -1220,11 +912,11 @@ img {
   position: absolute;
   inset: 0;
   /* light on the left (photo stays bright), a bit darker on the right (behind the form) */
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4));
+  z-index: 1;
 }
 
 .page-head.trip-hero .container {
-  position: relative; /* text stays above the dark layer */
+  position: relative;
 }
 
 .page-head.trip-hero h1,
@@ -1239,66 +931,22 @@ img {
 /* Title and form on the right side of the screen, the photo fills the rest */
 .trip-hero-grid {
   max-width: none;
-  padding: 0 5vw;
   display: flex;
-  justify-content: flex-end;
 }
 
 .trip-hero-panel {
   width: 100%;
-  max-width: 580px;
   text-align: left;
 }
 
 .trip-hero-panel h1,
 .trip-hero-panel > .muted {
   text-align: left;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); /* readable on bright photos */
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 /* The panel is narrow, so the form uses 3 smaller columns:
    city / start date + days / adults + children + budget / trip type / button */
-.trip-hero .trip-form {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding: 20px;
-}
-
-.trip-hero .trip-form .form-group:first-child,
-.trip-hero .trip-types,
-.trip-hero .plan-btn {
-  grid-column: 1 / -1;
-}
-
-.trip-hero .trip-form .form-group:has(#start-date) {
-  grid-column: span 2;
-}
-
-/* Tablet and phone: the panel uses the full width */
-@media (max-width: 900px) {
-  .trip-hero-panel {
-    max-width: none;
-  }
-
-  .page-head.trip-hero::before {
-    background: rgba(0, 0, 0, 0.4);
-  }
-
-  /* Phone: 2 columns, budget on its own row */
-  .trip-hero .trip-form {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .trip-hero .trip-form .form-group:has(#start-date) {
-    grid-column: auto;
-  }
-
-  .trip-hero .trip-form .form-group:has(#budget) {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Frosted glass form: the photo is seen through it, blurred */
 .trip-hero .trip-form {
   margin-top: 28px;
   text-align: left;
@@ -1308,6 +956,8 @@ img {
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
 }
+
+/* Frosted glass form: the photo is seen through it, blurred */
 
 .trip-hero .trip-form label,
 .trip-hero .trip-form legend {
@@ -1338,18 +988,13 @@ body.dark .trip-hero .trip-form .form-control {
 }
 
 .trip-hero .trip-note {
-  margin-top: 12px;
-  font-size: 0.9rem;
   text-align: left;
   opacity: 0.85;
 }
 
 /* Line icons from icons.js: as big as the text, on the text line */
 .icon {
-  width: 1.15em;
-  height: 1.15em;
   vertical-align: -0.2em;
-  flex-shrink: 0;
 }
 
 .trip-types i {
@@ -1367,36 +1012,21 @@ body.dark .trip-hero .trip-form .form-control {
   }
 }
 
-.pack-list {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
 .pack-item {
   display: grid;
   grid-template-columns: auto 56px 1fr auto;
   gap: 14px;
   align-items: center;
   padding: 14px 18px;
-  border-bottom: 1px solid var(--border);
-}
-
-.pack-item input {
-  width: 20px;
-  height: 20px;
 }
 
 .pack-item .product-image {
   height: 56px;
   width: 56px;
   font-size: 1.8rem;
-  border-radius: 10px;
 }
 
 .pack-reason {
-  font-size: 0.9rem;
   color: var(--muted);
 }
 
@@ -1406,42 +1036,28 @@ body.dark .trip-hero .trip-form .form-control {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 18px;
-  background: var(--surface-2);
 }
 
 /* ---------- 10. Login / account ---------- */
 .auth-box {
   max-width: 460px;
   margin: 0 auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   padding: 30px;
-  box-shadow: var(--shadow);
 }
 
 .tabs {
   display: flex;
   margin-bottom: 22px;
-  border-bottom: 2px solid var(--border);
 }
 
 .tab {
   flex: 1;
   background: none;
   border: none;
-  padding: 12px;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--muted);
   cursor: pointer;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
 }
 
 .tab.active {
-  color: var(--primary);
   border-bottom-color: var(--primary);
 }
 
@@ -1476,13 +1092,6 @@ body.dark .trip-hero .trip-form .form-control {
   background: #f7f8f8;
 }
 
-.account-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
 .avatar {
   width: 64px;
   height: 64px;
@@ -1507,58 +1116,25 @@ body.dark .trip-hero .trip-form .form-control {
 }
 
 /* ---------- 11. About & contact ---------- */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-}
 
 .contact-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   padding: 26px;
-  box-shadow: var(--shadow);
 }
 
 .page-head {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
   padding: 34px 0;
-}
-
-.page-head h1 {
-  font-size: 2rem;
 }
 
 /* ---------- 12. Footer, toast ---------- */
 .site-footer {
-  background: #0c1b2a;
-  color: #b8c4d6;
-  padding: 30px 0;
   margin-top: 40px;
-  font-size: 0.92rem;
-}
-
-.footer-grid {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.site-footer a {
-  color: #fff;
 }
 
 .toast {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background: #1c2434;
   color: #fff;
-  padding: 12px 18px;
-  border-radius: 10px;
   box-shadow: var(--shadow);
   opacity: 0;
   transform: translateY(20px);
@@ -1571,8 +1147,6 @@ body.dark .trip-hero .trip-form .form-control {
   opacity: 1;
   transform: translateY(0);
 }
-
-/* ---------- 12b. Interactive images: hover zoom, Quick View, lightbox ---------- */
 
 /* Product card: square photo, like most online shops */
 .product-card .product-image {
@@ -1601,10 +1175,6 @@ body.dark .trip-hero .trip-form .form-control {
   transform: scale(1.08);
 }
 
-.product-card:hover {
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
-}
-
 .wish-btn {
   z-index: 3;
 }
@@ -1618,10 +1188,7 @@ body.dark .trip-hero .trip-form .form-control {
   z-index: 2;
   padding: 9px;
   border: none;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.95);
   color: #1c2434;
-  font-weight: 600;
   cursor: pointer;
   opacity: 0;
   transform: translateY(12px);
@@ -1667,7 +1234,6 @@ body.dark .trip-hero .trip-form .form-control {
   overflow: auto;
   background: var(--surface);
   color: var(--text);
-  border-radius: var(--radius);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
   transform: scale(0.94);
   transition: transform 0.25s;
@@ -1702,13 +1268,8 @@ body.dark .trip-hero .trip-form .form-control {
   top: 10px;
   right: 12px;
   z-index: 5;
-  width: 38px;
-  height: 38px;
   border: none;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -1746,18 +1307,11 @@ body.dark .trip-hero .trip-form .form-control {
 
 /* ---------- 12c. Product gallery, 360° view, colours and sizes ---------- */
 
-.gallery {
-  position: sticky;
-  top: 90px;
-}
-
 .gallery-stage {
   position: relative;
   overflow: hidden;
   aspect-ratio: 1 / 1;
-  border-radius: var(--radius);
   cursor: zoom-in;
-  box-shadow: var(--shadow);
 }
 
 .gallery-track {
@@ -1789,12 +1343,10 @@ body.dark .trip-hero .trip-form .form-control {
   height: 42px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
   color: #1c2434;
   font-size: 1.7rem;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -1807,7 +1359,6 @@ body.dark .trip-hero .trip-form .form-control {
 .zoom-hint {
   position: absolute;
   z-index: 3;
-  background: rgba(0, 0, 0, 0.6);
   color: #fff;
   font-size: 0.8rem;
   padding: 5px 10px;
@@ -1838,11 +1389,8 @@ body.dark .trip-hero .trip-form .form-control {
   height: 72px;
   padding: 0;
   overflow: hidden;
-  border: 2px solid var(--border);
-  border-radius: 10px;
   background: #fff;
   cursor: pointer;
-  opacity: 0.7;
   transition: opacity 0.2s, border-color 0.2s;
 }
 
@@ -1850,12 +1398,6 @@ body.dark .trip-hero .trip-form .form-control {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.thumb:hover,
-.thumb.active {
-  opacity: 1;
-  border-color: var(--primary);
 }
 
 .thumb-360 {
@@ -1962,40 +1504,22 @@ body.dark .trip-hero .trip-form .form-control {
 }
 
 .color-swatch {
-  width: 34px;
-  height: 34px;
   border-radius: 50%;
-  border: 2px solid var(--surface);
-  box-shadow: 0 0 0 1px var(--border);
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .color-swatch:hover { transform: scale(1.1); }
 
-.color-swatch.selected {
-  box-shadow: 0 0 0 2px var(--primary);
-}
-
 .size-btn {
   min-width: 48px;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
   background: var(--surface);
   color: var(--text);
-  font-weight: 600;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }
 
 .size-btn:hover { border-color: var(--primary); }
-
-.size-btn.selected {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
-}
 
 .picker-error {
   display: block;
@@ -2008,23 +1532,15 @@ body.dark .trip-hero .trip-form .form-control {
 
 .link-btn {
   margin-left: 10px;
-  border: none;
-  background: none;
-  color: var(--primary);
   font-weight: 600;
-  cursor: pointer;
   text-decoration: underline;
 }
 
 .perks {
   list-style: none;
   margin: 18px 0;
-  padding: 14px 16px;
-  border: 1px dashed var(--border);
   border-radius: var(--radius);
   display: grid;
-  gap: 6px;
-  font-size: 0.92rem;
 }
 
 .detail-tabs {
@@ -2093,15 +1609,10 @@ body.dark .trip-hero .trip-form .form-control {
 }
 
 .mini-select {
-  padding: 4px 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
   background: var(--surface);
   color: var(--text);
   font-size: 0.85rem;
 }
-
-/* ---------- 13. Responsive ---------- */
 
 /* Tablet */
 @media (max-width: 900px) {
@@ -2119,33 +1630,18 @@ body.dark .trip-hero .trip-form .form-control {
 
   .hero-form-wrap .hero-card {
     width: 100%;
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .slide-content h1,
-  .slide-content h2 {
-    font-size: 2.3rem;
   }
 
   .slider-arrow {
-    display: none; /* swipe is used on touch screens */
-  }
-
-  .trip-cards {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 180px;
+    display: none;
   }
 
   .modal {
     grid-template-columns: 1fr;
   }
 
-  .gallery {
-    position: static;
-  }
-
   .gallery-arrow {
-    opacity: 1; /* no hover on touch screens */
+    opacity: 1;
   }
 
   .product-image.modal-image {
@@ -2153,20 +1649,14 @@ body.dark .trip-hero .trip-form .form-control {
   }
 
   /* No hover on touch screens: always show Quick View and trip card text */
-  .quick-view-btn,
-  .trip-card-text span {
+  .quick-view-btn {
     opacity: 1;
     transform: none;
   }
 
   .detail-grid,
   .review-layout,
-  .cart-layout,
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .shop-layout {
+  .cart-layout {
     grid-template-columns: 1fr;
   }
 
@@ -2197,12 +1687,10 @@ body.dark .trip-hero .trip-form .form-control {
   .nav-links {
     display: none;
     position: absolute;
-    top: 68px;
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    background: var(--surface);
     border-bottom: 1px solid var(--border);
     padding: 10px 20px 16px;
   }
@@ -2218,17 +1706,8 @@ body.dark .trip-hero .trip-form .form-control {
     height: 440px;
   }
 
-  .slide-content h1,
-  .slide-content h2 {
-    font-size: 1.8rem;
-  }
-
   .slide-content p {
     font-size: 1rem;
-  }
-
-  .trip-cards {
-    grid-template-columns: 1fr;
   }
 
   .trip-card.big {
@@ -2254,11 +1733,6 @@ body.dark .trip-hero .trip-form .form-control {
     grid-template-columns: 64px 1fr;
   }
 
-  .cart-item .product-image {
-    width: 64px;
-    height: 64px;
-  }
-
   .cart-item-total {
     text-align: left;
   }
@@ -2274,5 +1748,2433 @@ body.dark .trip-hero .trip-form .form-control {
   .toast {
     left: 16px;
     right: 16px;
+  }
+}
+
+/* Buttons and form fields do not take the page font by themselves */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+body {
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3,
+.section-title,
+.product-name {
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* ---------- 2. Frosted glass navigation ---------- */
+.site-header {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.dark .site-header {
+  background: rgba(22, 22, 23, 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav {
+  height: 52px;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.logo span {
+  color: #ff9f0a;
+}
+
+.nav-links a {
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: var(--text);
+  opacity: 0.8;
+  padding: 6px 10px;
+  border-radius: 980px;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: none;
+  opacity: 1;
+  color: var(--text);
+}
+
+.nav-links a.active {
+  font-weight: 600;
+}
+
+.cart-badge {
+  background: var(--primary);
+  font-size: 0.7rem;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+}
+
+/* ---------- 3. Buttons and forms ---------- */
+.btn {
+  border-radius: 980px; /* pill shape */
+  padding: 11px 24px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-primary,
+.btn-accent {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover,
+.btn-accent:hover {
+  background: var(--primary-dark);
+  filter: none;
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 113, 227, 0.08);
+  color: var(--primary);
+}
+
+.btn-light {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1d1d1f;
+}
+
+.form-control,
+.mini-select {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mini-select {
+  padding: 5px 10px;
+  border-radius: 980px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.2);
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+/* ---------- 4. Sections and headlines ---------- */
+.section {
+  padding: 72px 0;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.1;
+}
+
+.section-subtitle {
+  font-size: 1.15rem;
+  margin-bottom: 36px;
+}
+
+.page-head {
+  background: transparent;
+  border-bottom: none;
+  text-align: center;
+  padding-top: 36px;
+  padding-bottom: 0;
+}
+
+.page-head p {
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+
+/* less empty space between the page title and the content below it */
+.page-head + .section {
+  padding-top: 32px;
+}
+
+.page-head h1 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+/* ---------- 5. Home: slider and cards ---------- */
+.slide-content h1,
+.slide-content h2 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.slider-arrow {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.hero-form-wrap .hero-card {
+  border-radius: 24px;
+}
+
+.hero-card .form-control {
+  border: none;
+}
+
+.greeting {
+  border-radius: 980px;
+  font-weight: 500;
+}
+
+.trip-card,
+.step,
+.info-card,
+.filters,
+.summary-box,
+.cart-item,
+.auth-box,
+.contact-box,
+.last-trip,
+.trip-form,
+.pack-item {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+.trip-card {
+  border-radius: 24px;
+}
+
+.step {
+  padding: 32px;
+}
+
+/* ---------- 6. Product cards ---------- */
+.product-grid {
+  gap: 24px;
+}
+
+.product-card {
+  border: none;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-body {
+  padding: 18px 20px 20px;
+}
+
+.product-category {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.product-name {
+  font-size: 1.05rem;
+}
+
+.product-price {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stars {
+  color: #ff9f0a;
+}
+
+.sale-badge {
+  border-radius: 980px;
+  background: #e30000;
+  font-weight: 600;
+}
+
+.wish-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.quick-view-btn {
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  font-weight: 500;
+}
+
+/* ---------- 7. Product detail ---------- */
+.detail-info h1 {
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.detail-price .product-price {
+  font-size: 1.6rem;
+}
+
+.gallery-stage {
+  border-radius: 28px;
+  box-shadow: none;
+  background: #fff !important;
+}
+
+body.dark .gallery-stage {
+  background: #1d1d1f !important;
+}
+
+.gallery-arrow {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.gallery-counter,
+.zoom-hint {
+  background: rgba(29, 29, 31, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.thumb {
+  border-radius: 14px;
+  border: 2px solid transparent;
+  opacity: 0.6;
+}
+
+.thumb:hover,
+.thumb.active {
+  border-color: var(--primary);
+  opacity: 1;
+}
+
+/* Colour and size: Apple Store style (selected = blue ring) */
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.color-swatch.selected {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.size-btn {
+  border-radius: 12px;
+  font-weight: 500;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+}
+
+.size-btn.selected {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--primary);
+  padding: 9px 13px;
+}
+
+.perks {
+  border: none;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.qty-control {
+  border-radius: 980px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.qty-control button {
+  background: transparent;
+}
+
+/* Tabs become a segmented control */
+.tabs {
+  border-bottom: none;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.tab {
+  border-bottom: none;
+  margin-bottom: 0;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 12px 4px;
+}
+
+/* ---------- 8. Pop-ups ---------- */
+.modal {
+  border-radius: 28px;
+}
+
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.modal-close {
+  background: rgba(118, 118, 128, 0.24);
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  font-size: 1.3rem;
+}
+
+.toast {
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.85);
+  backdrop-filter: blur(20px);
+  padding: 12px 22px;
+  font-weight: 500;
+}
+
+/* ---------- 9. Footer (light, small text like Apple) ---------- */
+.site-footer {
+  background: var(--bg);
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.site-footer a {
+  color: var(--text);
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 10. Phones ---------- */
+@media (max-width: 900px) {
+  .nav-links {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    top: 52px;
+  }
+
+  body.dark .nav-links {
+    background: rgba(22, 22, 23, 0.95);
+  }
+
+  .nav-links a {
+    font-size: 1.1rem;
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 48px 0;
+  }
+}
+
+/* ===== Shop filters: one tidy bar of dropdowns ===== */
+
+.shop-filters {
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border-radius: 980px;
+  padding: 0 16px;
+  height: 42px;
+}
+
+.search-box svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--text);
+  height: 100%;
+  min-width: 0;
+}
+
+.sort-select {
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 980px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.sort-select:focus,
+.search-box:focus-within {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+/* A dropdown with a chosen filter gets an orange border */
+.sort-select.in-use {
+  border-color: var(--orange);
+  color: var(--orange-dark);
+  font-weight: 600;
+}
+
+.shop-toolbar {
+  margin-bottom: 18px;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The open list stays black; only the closed box is orange */
+.sort-select option {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.filter-tag {
+  border: none;
+  background: var(--orange);
+  color: #fff;
+  border-radius: 980px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-tag span {
+  margin-left: 4px;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.filter-tag:hover {
+  background: var(--orange-dark);
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: var(--orange-dark);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Phones: categories scroll sideways instead of taking many rows */
+@media (max-width: 600px) {
+  .sort-select {
+    flex: 1 1 40%;
+  }
+}
+
+/* Hero form: a solid card that reads clearly on any photo */
+.hero-form-wrap .hero-card {
+  background: var(--surface);
+  color: var(--text);
+  border: none;
+  backdrop-filter: none;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  padding: 26px;
+}
+
+.hero-card h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.hero-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hero-card .form-control {
+  background: var(--surface-2);
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.hero-card .btn {
+  margin-top: 4px;
+}
+
+.hero-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* How it works: steps on the left, example plan on the right */
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.how-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0 0 32px;
+  padding: 0;
+}
+
+.how-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 28px 60px;
+}
+
+/* the number in a circle */
+.how-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  color: var(--primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* the thin line joining the numbers */
+.how-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 48px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+
+.how-steps h3 {
+  font-size: 1.15rem;
+  margin: 8px 0 4px;
+}
+
+.example-plan {
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  padding: 28px;
+}
+
+.example-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.example-head .muted {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.example-head h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.example-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.example-facts span {
+  background: var(--surface-2);
+  border-radius: 980px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.example-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.example-list li + li {
+  border-top: 1px solid var(--surface-2);
+}
+
+.example-list a {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  color: inherit;
+}
+
+.example-list img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.example-text strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.example-text small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.example-price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.example-list a:hover strong {
+  color: var(--primary);
+}
+
+/* Section heading with a link on the right */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.see-all {
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 36px;
+  white-space: nowrap;
+}
+
+.see-all:hover {
+  text-decoration: underline;
+}
+
+/* Footer: link columns and a bottom line */
+.site-footer {
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-top: 48px;
+  padding-bottom: 36px;
+}
+
+.footer-brand p {
+  margin-top: 10px;
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.footer-col a {
+  display: block;
+  color: var(--muted);
+  padding: 4px 0;
+}
+
+.site-footer .footer-col a:hover {
+  color: var(--text);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
+  padding-top: 18px;
+  padding-bottom: 22px;
+  font-size: 0.78rem;
+}
+
+/* the line above stays inside the content width (container has 20px padding) */
+.footer-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: var(--border);
+}
+
+@media (max-width: 900px) {
+  /* the form sits under the photo here, on the page colour */
+  .hero-slider {
+    background: var(--bg);
+  }
+
+  .how-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .see-all {
+    margin: -20px 0 24px;
+  }
+}
+
+/* =========================================================
+   Product detail polish
+   ========================================================= */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.detail-section {
+  padding-top: 28px;
+}
+
+.crumbs {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.crumbs a {
+  color: var(--muted);
+}
+
+.crumbs a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.crumbs span {
+  margin: 0 4px;
+}
+
+.crumbs #crumb {
+  color: var(--text);
+  margin: 0;
+}
+
+.detail-grid {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+}
+
+/* the photo stays in view while the details on the right scroll */
+.gallery {
+  position: sticky;
+  top: 76px;
+}
+
+.detail-info h1 {
+  font-size: clamp(1.8rem, 2.6vw, 2.3rem);
+  margin: 6px 0 10px;
+}
+
+.detail-meta {
+  font-size: 0.88rem;
+}
+
+.detail-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 6px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-price .stock {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.size-guide-btn {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.size-guide-btn:hover {
+  color: var(--text);
+}
+
+/* Add to cart is the main action: it takes the free width */
+.detail-actions {
+  flex-wrap: nowrap;
+  margin: 24px 0 18px;
+}
+
+.detail-actions .qty-control {
+  height: 50px;
+}
+
+.detail-actions .qty-control button {
+  height: 100%;
+  width: 42px;
+}
+
+#add-btn {
+  flex: 1;
+  height: 50px;
+  font-size: 1rem;
+}
+
+.wish-icon-btn {
+  flex: 0 0 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.wish-icon-btn:hover {
+  border-color: var(--text);
+}
+
+.wish-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.wish-icon-btn .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.wish-icon-btn.saved {
+  color: #ff375f;
+  border-color: #ff375f;
+}
+
+.wish-icon-btn.saved .icon {
+  fill: currentColor;
+}
+
+/* Delivery and service lines with line icons */
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.perks {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 18px 20px;
+  font-size: 0.88rem;
+}
+
+.perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.perks .icon {
+  color: var(--primary);
+}
+
+.tab-panel {
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+.tab-panel p + p {
+  margin-top: 8px;
+}
+
+/* 360 button in the thumbnail row */
+.thumb-360 {
+  gap: 2px;
+}
+
+.thumb-360 svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .gallery {
+    position: static;
+  }
+
+  /* touch screens cannot hover: no zoom hint there */
+  .zoom-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail-tabs .tab {
+    font-size: 0.8rem;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
+
+/* =========================================================
+   Cart page polish
+   ========================================================= */
+.cart-layout {
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+}
+
+/* All lines sit in one white card, split by thin lines */
+.cart-list {
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 4px 24px;
+}
+
+.cart-list .cart-item {
+  grid-template-columns: 88px 1fr auto 110px 40px;
+  gap: 20px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 20px 0;
+}
+
+.cart-list .cart-item + .cart-item {
+  border-top: 1px solid var(--surface-2);
+}
+
+.cart-item .product-image {
+  width: 88px;
+  height: 88px;
+  border-radius: 14px;
+}
+
+.cart-item-name {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cart-item-name:hover {
+  color: var(--primary);
+}
+
+.cart-item-unit {
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.cart-item .cart-variants {
+  margin-top: 8px;
+}
+
+.cart-item-total {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+
+.remove-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.remove-btn:hover {
+  background: rgba(255, 59, 48, 0.1);
+  color: #ff3b30;
+}
+
+/* Summary */
+.summary-box {
+  border-radius: 24px;
+  padding: 26px;
+  top: 76px;
+}
+
+.summary-title {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.summary-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-row.total {
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.ship-progress {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+}
+
+.ship-bar {
+  height: 6px;
+  border-radius: 980px;
+  background: var(--border);
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.ship-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ship-progress.done .ship-bar span {
+  background: #34c759;
+}
+
+.summary-currency {
+  margin-top: 18px;
+}
+
+.summary-trust {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+#order-message:not(:empty) {
+  margin-top: 12px;
+}
+
+/* Empty cart: no summary, one message in the middle */
+.cart-layout.is-empty {
+  grid-template-columns: 1fr;
+}
+
+.cart-layout.is-empty .summary-box {
+  display: none;
+}
+
+.cart-layout.is-empty .cart-list,
+.cart-list:has(.cart-empty) {
+  background: none;
+  box-shadow: none;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+
+.cart-empty .empty-icon {
+  width: 56px;
+  height: 56px;
+  stroke-width: 1.3;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.cart-empty h2 {
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.cart-empty p {
+  margin: 6px auto 22px;
+  max-width: 40ch;
+}
+
+.cart-empty-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-list {
+    padding: 4px 16px;
+  }
+
+  .cart-list .cart-item {
+    grid-template-columns: 72px 1fr 40px;
+    grid-template-areas:
+      "img info remove"
+      "img qty total";
+    gap: 10px 14px;
+  }
+
+  .cart-list .cart-item > a { grid-area: img; align-self: start; }
+  .cart-list .cart-item-info { grid-area: info; }
+  .cart-list .qty-control { grid-area: qty; justify-self: start; }
+  .cart-list .cart-item-total { grid-area: total; text-align: right; grid-column: 2 / 4; justify-self: end; }
+  .cart-list .remove-btn { grid-area: remove; }
+
+  .cart-item .product-image {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* =========================================================
+   Trip planner polish
+   ========================================================= */
+.trip-form {
+  border-radius: 24px;
+  padding: 26px;
+}
+
+.trip-types span {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.trip-types span:hover {
+  border-color: var(--text);
+}
+
+.trip-types input:checked + span {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+/* Example trips shown before the first plan */
+.trip-examples {
+  margin-top: 40px;
+}
+
+.trip-examples h3 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+.example-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.example-links a {
+  display: block;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  color: var(--text);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.example-links a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.example-links strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.example-links span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Result header */
+.trip-header {
+  margin-top: 36px;
+  align-items: center;
+}
+
+.trip-header img {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.trip-header h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.trip-tags .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  color: var(--text);
+}
+
+.trip-tags .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.trip-section-title {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin: 36px 0 12px;
+}
+
+/* Weather: one strip with a column per day */
+.weather-strip {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  gap: 0;
+}
+
+.weather-day {
+  flex: 1 0 104px;
+  border: none;
+  background: none;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+}
+
+.weather-day + .weather-day {
+  border-left: 1px solid var(--surface-2);
+  border-radius: 0;
+}
+
+.weather-day > .muted:first-child {
+  font-size: 0.82rem;
+}
+
+.weather-day .w-icon {
+  margin: 4px 0;
+  stroke-width: 1.6;
+  width: auto;
+  height: auto;
+}
+
+/* Info cards */
+.info-cards {
+  margin-top: 20px;
+}
+
+.info-card {
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.info-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.98rem;
+}
+
+.info-card h4 .icon {
+  color: var(--primary);
+}
+
+/* Packing list: one card, rows split by thin lines */
+
+.pack-list {
+  background: var(--surface);
+  border: none;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: visible;
+}
+
+.pack-list .pack-item {
+  box-shadow: none;
+  border-radius: 0;
+  background: none;
+  border-bottom: none;
+  border-top: 1px solid var(--surface-2);
+  padding: 14px 22px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.pack-list .pack-item:hover {
+  background: rgba(0, 113, 227, 0.04);
+}
+
+.pack-item input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}
+
+.pack-item .product-image {
+  border-radius: 12px;
+}
+
+.pack-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pack-name:hover {
+  color: var(--primary);
+}
+
+.pack-reason {
+  font-size: 0.85rem;
+}
+
+.pack-price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pack-group-title {
+  background: none;
+  border: none;
+  padding: 22px 22px 8px;
+  font-size: 0.95rem;
+}
+
+.pack-group-title:first-child {
+  padding-top: 18px;
+}
+
+.pack-group-title + .pack-item {
+  border-top: none;
+}
+
+/* Total + button stay at the bottom of the screen while scrolling the list */
+.pack-footer {
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  margin: 8px 12px 12px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  padding: 14px 16px 14px 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pack-footer #pack-total {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .example-links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .weather-strip {
+    overflow-x: auto;
+  }
+
+  .pack-list .pack-item {
+    padding: 12px 14px;
+  }
+
+  .pack-footer {
+    margin: 8px 6px 6px;
+  }
+}
+
+/* Planner after merge: weather icon is an <svg> inside .w-icon */
+.weather-day .w-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* =========================================================
+   Trip planner: photo wall + compact form on the right
+   ========================================================= */
+.page-head.trip-hero {
+  background-image: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* Dark layer: light on the left, darker behind the form */
+
+.page-head.trip-hero .container {
+  z-index: 2;
+  width: 100%;
+}
+
+/* Narrow, tall panel */
+.trip-hero-panel {
+  max-width: 400px;
+}
+
+.trip-hero-panel h1 {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.trip-hero-panel > .muted {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.trip-hero .trip-form {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.trip-hero .trip-form .form-group:first-child,
+.trip-hero .trip-form .form-group:has(#budget),
+.trip-hero .trip-types,
+.trip-hero .plan-btn {
+  grid-column: 1 / -1;
+}
+
+.trip-hero .trip-form .form-group:has(#start-date) {
+  grid-column: auto;
+}
+
+.trip-hero .trip-form label,
+.trip-hero .trip-types legend {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.trip-hero .trip-form .form-control {
+  height: 40px;
+  padding: 0 12px;
+  font-size: 0.92rem;
+  border-radius: 10px;
+}
+
+.trip-hero .trip-types {
+  gap: 6px;
+}
+
+.trip-hero .trip-types span {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  gap: 5px;
+}
+
+.trip-hero .trip-types span svg {
+  width: 14px;
+  height: 14px;
+}
+
+.trip-hero .plan-btn {
+  height: 44px;
+  margin-top: 4px;
+}
+
+.trip-hero .trip-note {
+  font-size: 0.78rem;
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Tablet: 3 photos. Phone: 2 photos, the form uses the full width */
+@media (max-width: 900px) {
+  .trip-hero-panel {
+    max-width: 460px;
+    margin: 0 auto;
+  }
+}
+
+/* Empty error lines take no space, so the form stays short */
+.trip-hero .error-text:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.page-head.trip-hero {
+  min-height: min(640px, calc(100vh - 52px));
+  padding: 28px 0;
+}
+
+/* Sharp photo in a frame + blurred copy behind it.
+   The photos are small portrait pictures, so they are not stretched across the screen. */
+
+.trip-hero-grid {
+  align-items: center;
+  gap: 40px;
+  padding: 0 6vw;
+  justify-content: flex-end;
+}
+
+/* City break and Beach videos (wide 1080p videos from Pixabay) fill the header */
+.trip-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.trip-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-head.trip-hero .trip-video.is-on {
+  opacity: 1;
+}
+
+/* Only videos now: the form stays on the right, the dark layer is always the video one */
+
+.page-head.trip-hero::before {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.5));
+}
+
+@media (max-width: 900px) {
+  .trip-hero-grid {
+    justify-content: center;
+  }
+  .page-head.trip-hero::before {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Right side: a light panel with three icon rows */
+.about-points {
+  border-radius: 18px;
+  background: var(--bg);
+}
+
+.about-points h3 {
+  font-size: 1rem;
+  margin-bottom: 18px;
+}
+
+.about-points ul {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+
+.about-points li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.point-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--orange);
+  box-shadow: var(--shadow);
+}
+
+.point-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.about-points strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.about-points li span:not(.point-icon) {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* About Us: intro card, photo and contact form side by side in one row */
+
+.about-points {
+  padding: 22px;
+}
+
+/* =========================================================
+   About Us (final): centred story, a sliding strip of travel photos,
+   then "what makes us different" next to the contact form
+   ========================================================= */
+.about-lead {
+  max-width: 760px;
+  text-align: center;
+}
+
+.about-lead h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.about-lead p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+/* Full-width strip; soft fade on the left and right edges */
+.about-strip {
+  margin: 48px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.about-strip-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: about-slide 70s linear infinite;
+}
+
+/* Stop when the mouse is on a photo, so it can be looked at */
+.about-strip:hover .about-strip-track {
+  animation-play-state: paused;
+}
+
+.about-strip img {
+  width: 250px;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+.about-strip img:hover {
+  transform: scale(1.04);
+}
+
+/* The track holds the photos twice: moving by half its width is one full loop */
+@keyframes about-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-50% - 8px)); }
+}
+
+/* Bottom row: points card on the left, contact form on the right */
+.about-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.about-bottom .about-points {
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.about-bottom .about-points h3 {
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+}
+
+.about-bottom .about-points ul {
+  gap: 24px;
+}
+
+.about-bottom .point-icon {
+  background: var(--bg);
+  box-shadow: none;
+}
+
+.about-contact {
+  padding: 32px;
+}
+
+.about-contact .section-title {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.about-contact .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .about-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-strip img {
+    width: 180px;
+    height: 260px;
+  }
+  .about-contact,
+  .about-bottom .about-points {
+    padding: 24px;
+  }
+  .about-contact .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* No sliding for people who turned motion off: the strip scrolls by hand instead */
+@media (prefers-reduced-motion: reduce) {
+  .about-strip-track {
+    animation: none;
+  }
+  .about-strip {
+    overflow-x: auto;
+  }
+}
+
+/* =========================================================
+   Home: "Where to next?" as five tall video cards.
+   The card under the mouse grows a little and its video plays.
+   ========================================================= */
+.trip-reels {
+  display: flex;
+  gap: 14px;
+  height: 400px;
+}
+
+.trip-reel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #1d1d1f;
+  color: #fff;
+  box-shadow: var(--shadow);
+  transition: flex-grow 0.5s ease;
+}
+
+.trip-reel:hover,
+.trip-reel:focus-visible {
+  flex-grow: 1.7;
+}
+
+.trip-reel video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark fade at the bottom so the white text is easy to read */
+.trip-reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 45%, transparent 70%);
+}
+
+.trip-reel-text {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1;
+}
+
+.trip-reel-text h3 {
+  font-size: 1.35rem;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.trip-reel-text p {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 12px;
+}
+
+.trip-reel-text span {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d1d1f;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.trip-reel:hover .trip-reel-text span {
+  background: var(--orange);
+  color: #fff;
+}
+
+/* Tablet and phone: cards in a row that scrolls sideways */
+@media (max-width: 900px) {
+  .trip-reels {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+  }
+  .trip-reel {
+    flex: 0 0 62%;
+    scroll-snap-align: start;
+  }
+  .trip-reel:hover {
+    flex-grow: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .trip-reel {
+    flex-basis: 78%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-reel {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   Header: logo on the left, page links in the middle,
+   dark mode button and account (Login or the user's name) on the right
+   ========================================================= */
+.nav-account {
+  display: inline-flex;
+  align-items: center;
+  max-width: 160px;
+  padding: 8px 16px;
+  border-radius: 980px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-account:hover,
+.nav-account.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .nav-account {
+    max-width: 110px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Small suitcase in front of the Valiz name (inline SVG in every header and footer) */
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-mark {
+  margin-right: 7px;
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  transform: translateY(-1px);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover .logo-mark {
+  transform: translateY(-1px) rotate(-8deg);
+}
+/* Category: a calm grey label instead of orange */
+.product-category,
+body.dark .product-category {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Price on the left, a small bag button on the right */
+.card-buy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.card-buy .stock {
+  display: block;
+  margin-top: 2px;
+}
+
+.card-add {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-add .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.card-add:hover,
+.card-add:focus-visible {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.card-add:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Wishlist heart: outline, filled red when saved */
+.wish-btn {
+  display: grid;
+  place-items: center;
+  color: #1d1d1f;
+}
+
+.wish-btn .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.wish-btn.on .icon {
+  fill: #ff3b30;
+  stroke: #ff3b30;
+}
+
+.quick-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quick-view-btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Header icons */
+#theme-toggle {
+  display: grid;
+  place-items: center;
+}
+
+/* The menu button keeps its own show/hide rule (only on small screens) */
+#menu-toggle {
+  place-items: center;
+}
+
+#theme-toggle .icon,
+#menu-toggle .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-account {
+  gap: 6px;
+}
+
+.nav-account .icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.filter-tag .icon {
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
+}
+
+/* Home hero form: frosted glass like the Trip Planner form.
+   Only on wide screens: on phones the form sits under the photo */
+@media (min-width: 901px) {
+  .hero-form-wrap .hero-card {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-card h3,
+  .hero-label,
+  .hero-note {
+    color: #fff;
+  }
+
+  .hero-note {
+    opacity: 0.85;
+  }
+
+  /* Inputs stay almost solid, so what you type is easy to read */
+  .hero-card .form-control {
+    background: rgba(255, 255, 255, 0.92);
+    color: #1d1d1f;
+  }
+
+  body.dark .hero-card .form-control {
+    background: rgba(28, 28, 30, 0.85);
+    color: #f5f5f7;
+  }
+
+  .hero-card .greeting {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+}
+
+/* "Continue as guest" under the Google button (login page) */
+.guest-btn {
+  margin-top: 10px;
+}
+
+.guest-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Log out button next to the user's name in the header */
+.nav-logout {
+  display: grid;
+  place-items: center;
+}
+
+.nav-logout .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.nav-logout:hover {
+  color: #ff3b30;
+}
+
+/* Hints inside the login and register fields */
+.form-control::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+/* =========================================================
+   FAQ: questions open and close (<details>), grouped by topic
+   ========================================================= */
+.faq {
+  max-width: 820px;
+}
+
+.faq-group {
+  font-size: 1.35rem;
+  margin: 40px 0 14px;
+}
+
+.faq-group:first-child {
+  margin-top: 0;
+}
+
+.faq-list {
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.faq-item + .faq-item {
+  border-top: 1px solid var(--border);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  color: var(--primary);
+}
+
+.faq-item summary .icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--muted);
+  transition: transform 0.25s ease;
+}
+
+/* The plus turns into a cross when the answer is open */
+.faq-item[open] summary .icon {
+  transform: rotate(45deg);
+  color: var(--primary);
+}
+
+.faq-item p {
+  padding: 0 24px 22px;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+.faq-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: var(--surface-2);
+}
+
+.faq-contact p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item summary .icon {
+    transition: none;
   }
 }
