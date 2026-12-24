@@ -1,6 +1,7 @@
 // Firestore security rules (copied into Firebase Console -> Firestore -> Rules)
-// Everyone can read reviews. Only logged-in users can write,
-// one review per product, and only their own.
+// Everyone can read reviews and trip stories. Only logged-in users can write,
+// one review per product / one story per trip, and only their own.
+// Trips (profile page) are private: only their owner can read and write them.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -20,6 +21,40 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
 
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Trip stories shared from the profile page (community.html shows them)
+    match /stories/{storyId} {
+      allow read: if true;
+
+      allow create, update: if request.auth != null
+        && storyId == request.auth.uid + "_" + request.resource.data.tripId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1
+        && request.resource.data.stars <= 5
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 40
+        && request.resource.data.get("photos", []) is list
+        && request.resource.data.get("photos", []).size() <= 3
+        && request.resource.data.createdAt == request.time;
+
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Copy of the trips of the profile page: private, only the owner
+    match /trips/{tripDoc} {
+      allow read, delete: if request.auth != null && resource.data.uid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && tripDoc == request.auth.uid + "_" + request.resource.data.id
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.city is string
+        && request.resource.data.city.size() <= 100;
     }
   }
 }

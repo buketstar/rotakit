@@ -1,0 +1,2256 @@
+/* =========================================================
+   RotaKit - Profile and Community pages
+   Loaded after style.css and apple.css on profile.html and
+   community.html. Uses the same colours, radius and shadows
+   (CSS variables from apple.css), so dark mode works too.
+   ========================================================= */
+
+/* ---------- 1. Shared pieces ---------- */
+
+/* Small coloured text above a headline */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: -0.01em;
+}
+
+.profile-section {
+  padding: 28px 0;
+}
+
+.profile-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.profile-section-head h2,
+.profile-card h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.profile-section-head p,
+.profile-card > p {
+  margin: 4px 0 0;
+}
+
+/* Segmented control (Apple style switch between options) */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border-radius: 980px;
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 7px 16px;
+  border-radius: 980px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.segmented button.active {
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.segmented.small button {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+/* "Useful" is green, "Didn't use" is red when chosen */
+.segmented.small button.active[data-choice="useful"] {
+  color: var(--success);
+}
+
+.segmented.small button.active[data-choice="unused"] {
+  color: var(--danger);
+}
+
+/* Empty state card: icon, title, text, button */
+.empty-card {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.empty-card > .icon {
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+}
+
+.empty-card h3 {
+  margin: 12px 0 6px;
+  font-size: 1.2rem;
+}
+
+.empty-card p {
+  margin: 0 0 18px;
+}
+
+.empty-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 8px 0;
+}
+
+/* Status pill on photos ("Shared", "Your story") */
+.trip-tile-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 980px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* ---------- 2. Profile header ---------- */
+.profile-hero {
+  padding-top: 24px;
+}
+
+/* Travel globe in the place of a cover photo */
+.profile-cover {
+  position: relative;
+  height: 320px;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 75% 85%, rgba(0, 113, 227, 0.18), transparent 55%),
+    radial-gradient(circle at 10% 10%, rgba(175, 82, 222, 0.12), transparent 50%),
+    linear-gradient(160deg, #f9fbff, #e8eef8);
+  box-shadow: var(--shadow);
+}
+
+body.dark .profile-cover {
+  background:
+    radial-gradient(circle at 75% 85%, rgba(58, 109, 240, 0.35), transparent 55%),
+    radial-gradient(circle at 10% 10%, rgba(175, 82, 222, 0.18), transparent 50%),
+    linear-gradient(160deg, #0b1020, #141a2e);
+}
+
+/* Square globe canvas on the right; its lower part is cut off like a rising planet */
+.profile-globe {
+  position: absolute;
+  top: -30px;
+  right: 4%;
+  cursor: grab;
+}
+
+.profile-globe:active {
+  cursor: grabbing;
+}
+
+/* Left side: km label and the card of a clicked city */
+.globe-side {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none; /* the globe under it can still be turned */
+}
+
+.globe-side > * {
+  pointer-events: auto;
+}
+
+.map-stat,
+.globe-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+body.dark .map-stat,
+body.dark .globe-card {
+  background: rgba(30, 30, 32, 0.72);
+}
+
+.map-stat strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.map-stat span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.map-stat a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.globe-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.globe-hint .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Card of a clicked city: hidden until a city is clicked,
+   then it is shown in the place of the km label */
+.globe-side.card-open .map-stat,
+.globe-side:not(.card-open) .globe-card {
+  display: none;
+}
+
+.globe-card {
+  position: relative;
+  width: 240px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none !important;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.globe-card.open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto !important;
+}
+
+.globe-card-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.18);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.globe-card-close .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.map-pop {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.map-pop img {
+  width: 34px;
+  height: 24px;
+  margin-top: 2px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.map-pop strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.map-pop small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.map-pop-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 980px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* "Home" pill on Istanbul (an HTML element that follows the globe) */
+.globe-home {
+  padding: 2px 8px;
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.8);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translate(10px, -50%);
+}
+
+/* Clickable city name on the globe */
+.globe-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border: none;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: opacity 0.3s, box-shadow 0.2s;
+}
+
+.globe-city span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+}
+
+.globe-city.upcoming span {
+  background: #ff9f0a;
+  box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.25);
+}
+
+.globe-city:hover {
+  box-shadow: 0 0 0 2px #0071e3, 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+body.dark .globe-city {
+  background: rgba(44, 44, 46, 0.92);
+  color: #f5f5f7;
+}
+
+/* globe.gl's help text is not needed */
+.scene-nav-info {
+  display: none;
+}
+
+/* City name when the mouse is on a dot */
+.float-tooltip-kap {
+  padding: 3px 10px;
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.85);
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+}
+
+/* A trip tile shines for a moment after "Show trip" on the map */
+.trip-tile.flash {
+  box-shadow: 0 0 0 3px var(--primary), var(--shadow-hover);
+  transition: box-shadow 0.3s;
+}
+
+.profile-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: -64px; /* the avatar sits on the bottom of the cover */
+  padding: 0 32px;
+  position: relative;
+  z-index: 1; /* above the map */
+  pointer-events: none; /* the map under the empty part can still be clicked */
+}
+
+.profile-head > * {
+  pointer-events: auto;
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  border: 5px solid var(--bg);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  background: var(--surface);
+}
+
+.profile-avatar span,
+.profile-avatar img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  color: #fff;
+  font-size: 3.4rem;
+  font-weight: 600;
+}
+
+.profile-id {
+  flex: 1;
+  min-width: 0;
+  padding-top: 78px; /* starts under the cover photo */
+}
+
+.profile-id h1 {
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 2px 0 6px;
+}
+
+.profile-bio {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.profile-meta {
+  font-size: 0.88rem;
+  margin: 4px 0 0;
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 84px;
+}
+
+.profile-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-actions .icon-btn {
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+/* ---------- 3. Trip memories: one big photo at a time ---------- */
+.memories {
+  position: relative;
+  height: 440px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #1d1d1f;
+  box-shadow: var(--shadow);
+}
+
+.memory {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s, visibility 1s;
+}
+
+.memory.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.memory-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Slow zoom on the active photo */
+.memory.active .memory-photo {
+  animation: memory-zoom 7s ease-out forwards;
+}
+
+@keyframes memory-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* Dark at the bottom left so the white text can be read */
+.memory::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(20deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.15) 55%, transparent);
+}
+
+.memory-text {
+  position: absolute;
+  left: 40px;
+  bottom: 40px;
+  z-index: 1;
+  max-width: 520px;
+  color: #fff;
+}
+
+.memory-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.memory-place img {
+  width: 26px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.memory-text h3 {
+  margin: 6px 0 8px;
+  color: #fff;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.memory-text blockquote,
+.memory-text p {
+  margin: 10px 0 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.memory-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.memory-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #1d1d1f;
+}
+
+.memory-btn:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.memory-actions .photo-count {
+  position: static;
+}
+
+/* Dots bottom right */
+.memory-dots {
+  position: absolute;
+  right: 32px;
+  bottom: 40px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.memory-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+
+.memory-dots button.active {
+  width: 24px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory.active .memory-photo {
+    animation: none;
+  }
+}
+
+/* ---------- 5. Trip tiles ---------- */
+.trip-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.trip-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.trip-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.trip-tile-photo {
+  position: relative;
+  height: 170px;
+  background-size: cover;
+  background-position: center;
+}
+
+.trip-tile-flag {
+  position: absolute;
+  left: 18px;
+  bottom: -16px;
+  z-index: 2;
+  width: 46px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 3px solid var(--surface);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Delete button: shown when the mouse is on the tile */
+.trip-tile-delete {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.trip-tile:hover .trip-tile-delete,
+.trip-tile-delete:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .trip-tile-delete {
+    opacity: 1;
+  }
+}
+
+.trip-tile-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 20px 20px;
+}
+
+.trip-tile-body h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.trip-tile-body h3 span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.trip-tile-body > p {
+  margin: 0;
+}
+
+.trip-tile-items {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.trip-tile-story {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.trip-tile-story p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* max 3 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.trip-tile-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.trip-tile-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- 6. Pop-up windows (story, edit profile) ---------- */
+.modal.sheet {
+  display: block;
+  width: min(560px, 100%);
+  padding: 0;
+}
+
+.sheet-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 160px;
+  padding: 22px 26px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.sheet-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+
+.sheet-cover > * {
+  position: relative; /* above the dark layer */
+}
+
+.sheet-cover img {
+  width: 42px;
+  height: 29px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.sheet-cover h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.6rem;
+  letter-spacing: -0.025em;
+}
+
+.sheet-cover p {
+  margin: 2px 0 0;
+  opacity: 0.85;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 28px 28px;
+}
+
+.sheet-body h2 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  letter-spacing: -0.025em;
+}
+
+.sheet-body > label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-top: 10px;
+}
+
+.sheet-body .btn-block {
+  margin-top: 16px;
+}
+
+/* Big star buttons */
+.star-picker {
+  display: flex;
+  gap: 4px;
+  border-radius: 12px;
+}
+
+.star-picker button {
+  border: none;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--border);
+  transition: transform 0.15s, color 0.15s;
+}
+
+.star-picker button:hover {
+  transform: scale(1.12);
+}
+
+.star-picker .icon {
+  width: 34px;
+  height: 34px;
+}
+
+.star-picker button.on {
+  color: #ff9f0a;
+}
+
+.star-picker button.on .icon {
+  fill: currentColor;
+}
+
+.field-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.field-foot small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* One row per ordered product: photo, name, useful / didn't use */
+.gear-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.gear-row .product-image {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 1.4rem;
+}
+
+.gear-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* iOS style on/off switch (the real checkbox is hidden) */
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.switch-row > span:first-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.switch-row small {
+  font-size: 0.8rem;
+}
+
+.switch-row input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 51px;
+  height: 31px;
+  border-radius: 31px;
+  background: var(--surface-2);
+  transition: background 0.2s;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.switch-row input:checked + .switch {
+  background: #34c759;
+}
+
+.switch-row input:checked + .switch::after {
+  transform: translateX(20px);
+}
+
+.switch-row input:focus-visible + .switch {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Avatar colour choice */
+.color-picker {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.color-option span {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: box-shadow 0.2s;
+}
+
+.color-option input:checked + span {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--text);
+}
+
+/* ---------- 7. Community page ---------- */
+
+/* Top of the page: soft colour light behind the title and the cards */
+.community-hero {
+  padding: 56px 0 40px;
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 30%, rgba(0, 113, 227, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 5% 95%, rgba(255, 159, 10, 0.1), transparent 70%);
+}
+
+.community-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.community-hero-text h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  margin: 8px 0 14px;
+}
+
+.community-hero-text > p {
+  font-size: 1.15rem;
+  max-width: 460px;
+  margin: 0;
+}
+
+/* Under the title: two buttons and the travellers who shared */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.hero-actions .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  font-size: 1rem;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hero-link .icon {
+  transform: rotate(90deg); /* arrow points down to the stories */
+  transition: transform 0.2s;
+}
+
+.hero-link:hover .icon {
+  transform: rotate(90deg) translateX(3px);
+}
+
+.hero-people {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hero-people strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.hero-people .avatar-stack .story-avatar {
+  width: 36px;
+  height: 36px;
+  margin-left: -10px;
+  border: 3px solid var(--bg);
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+
+.hero-people .avatar-stack .story-avatar:first-child {
+  margin-left: 0;
+}
+
+.hero-people .avatar-stack .story-avatar:hover {
+  transform: translateY(-3px);
+}
+
+/* The stories section does not hide under the fixed menu after the jump */
+#stories {
+  scroll-margin-top: 70px;
+}
+
+/* Featured stories: cards that can be turned like a deck */
+.featured-stack {
+  position: relative;
+  height: 430px;
+  touch-action: pan-y; /* the page still scrolls up and down on phones */
+  user-select: none;
+}
+
+.featured-card {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 60%;
+  background: var(--surface);
+  border-radius: 26px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s, filter 0.4s, box-shadow 0.3s;
+}
+
+.featured-card.front {
+  z-index: 3;
+  transform: translateX(-50%);
+}
+
+.featured-card.left {
+  z-index: 2;
+  transform: translateX(-108%) rotate(-7deg) scale(0.86);
+  filter: brightness(0.92);
+}
+
+.featured-card.right {
+  z-index: 2;
+  transform: translateX(8%) rotate(7deg) scale(0.86);
+  filter: brightness(0.92);
+}
+
+.featured-card.away {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.7);
+}
+
+/* Side cards come out a little when the mouse is on them */
+.featured-card.left:hover {
+  transform: translateX(-114%) rotate(-9deg) scale(0.88);
+  filter: none;
+}
+
+.featured-card.right:hover {
+  transform: translateX(14%) rotate(9deg) scale(0.88);
+  filter: none;
+}
+
+.featured-card.front:hover {
+  box-shadow: 0 36px 70px rgba(0, 0, 0, 0.26);
+}
+
+.featured-card:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.featured-photo {
+  position: relative;
+  height: 210px;
+  background-size: cover;
+  background-position: center;
+}
+
+.featured-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.6));
+}
+
+.featured-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+
+.featured-body blockquote {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  /* at most two lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.featured-open {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--primary);
+  transition: transform 0.2s;
+}
+
+.featured-card.front:hover .featured-open {
+  transform: translateX(3px);
+}
+
+/* Arrows and dots under the cards */
+.featured-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.round-btn:hover {
+  transform: scale(1.08);
+}
+
+.featured-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.featured-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 980px;
+  background: rgba(128, 128, 128, 0.35);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+
+.featured-dots button.active {
+  width: 24px;
+  background: var(--primary);
+}
+
+/* "3 photos" pill on a story photo */
+.photo-count {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 980px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.photo-count .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Community kit: photo panel on the left, product list on the right */
+.kit-card {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  background: var(--surface);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.kit-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 420px;
+  padding: 30px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.kit-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.7));
+}
+
+.kit-cover > * {
+  position: relative; /* above the dark layer */
+}
+
+.kit-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.kit-type .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.kit-cover h3 {
+  margin: 14px 0 4px;
+  color: #fff;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.kit-cover p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.kit-cover blockquote {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.kit-cover cite {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-style: normal;
+  opacity: 0.8;
+}
+
+.kit-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 14px 14px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.kit-total small {
+  display: block;
+  opacity: 0.8;
+  font-size: 0.8rem;
+}
+
+.kit-total strong {
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.kit-add-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #1d1d1f;
+}
+
+.kit-add-all:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+/* Product rows */
+.kit-list {
+  margin: 0;
+  padding: 12px 22px;
+  list-style: none;
+  align-self: center;
+}
+
+.kit-row {
+  display: grid;
+  grid-template-columns: 20px 64px 1fr auto 38px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.kit-row + .kit-row {
+  border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.kit-rank {
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.kit-photo .product-image {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  font-size: 1.6rem;
+}
+
+.kit-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kit-info a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.kit-info a:hover {
+  color: var(--primary);
+}
+
+.kit-info strong {
+  font-weight: 600;
+}
+
+.kit-fans {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.avatar-stack {
+  display: flex;
+}
+
+.avatar-stack .story-avatar {
+  width: 22px;
+  height: 22px;
+  margin-left: -6px;
+  border: 2px solid var(--surface);
+  font-size: 0.65rem;
+}
+
+.avatar-stack .story-avatar:first-child {
+  margin-left: 0;
+}
+
+.kit-price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kit-add {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--primary);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.kit-add:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.kit-add.added {
+  background: #34c759;
+  color: #fff;
+}
+
+#kit-tabs button {
+  white-space: nowrap;
+}
+
+#kit-tabs .icon {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+}
+
+/* "Back from a trip?" band */
+.share-band {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 40px 44px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #0071e3, #5e5ce6);
+  color: #fff;
+}
+
+.share-band h2 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  letter-spacing: -0.03em;
+}
+
+.share-band p {
+  margin: 0;
+  opacity: 0.85;
+  max-width: 460px;
+}
+
+.share-band-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #0071e3;
+  white-space: nowrap;
+}
+
+.share-band-btn:hover {
+  background: #f5f5f7;
+  color: #0071e3;
+}
+
+/* Big faint line icons as decoration */
+.share-band-art {
+  position: absolute;
+  right: 220px;
+  top: 50%;
+  display: flex;
+  gap: 18px;
+  transform: translateY(-50%) rotate(-8deg);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.share-band-art .icon {
+  width: 84px;
+  height: 84px;
+}
+
+/* Slide up when the card comes on screen (class "in" is added by community.js) */
+.rise {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.rise.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Filters */
+.community-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.community-search {
+  display: flex;
+  gap: 8px;
+}
+
+.community-search input {
+  width: 240px;
+}
+
+.community-search select {
+  width: auto;
+}
+
+/* Stories in columns of different heights (masonry) */
+.story-grid {
+  columns: 3 320px;
+  column-gap: 20px;
+}
+
+.story-grid .empty-card,
+.story-grid .loading {
+  column-span: all;
+}
+
+.story-card {
+  cursor: pointer;
+  display: inline-block; /* keeps a card in one column */
+  width: 100%;
+  margin-bottom: 20px;
+  break-inside: avoid;
+  background: var(--surface);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.story-photo {
+  position: relative;
+  height: 190px;
+  background-size: cover;
+  background-position: center;
+}
+
+.story-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.6));
+}
+
+.story-place {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.story-place img {
+  width: 36px;
+  height: 25px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.story-place h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.4rem;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.story-place span {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.story-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 20px;
+}
+
+.story-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.story-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 600;
+}
+
+.story-author div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-author small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.story-text {
+  margin: 0;
+  line-height: 1.5;
+  /* at most four lines; the whole text is in the story window */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.story-gear small {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.story-gear div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gear-thumb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  opacity: 0.55; /* not marked useful */
+}
+
+.gear-thumb.useful {
+  opacity: 1;
+}
+
+.gear-thumb .product-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  font-size: 1.4rem;
+}
+
+/* Green tick: the traveller found it useful */
+.gear-thumb > span {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: #34c759;
+  color: #fff;
+}
+
+.gear-thumb > span .icon {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+}
+
+.story-regret {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.story-link .icon {
+  transition: transform 0.2s;
+}
+
+.story-link:hover .icon {
+  transform: translateX(3px);
+}
+
+.story-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.story-read {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 980px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.story-read:hover {
+  background: rgba(0, 113, 227, 0.12);
+  color: var(--primary);
+}
+
+/* Story window: big photo, small photos, the whole story and the gear */
+.modal.sheet.story-sheet {
+  width: min(680px, 100%);
+}
+
+.detail-photo {
+  height: 340px;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.3s;
+}
+
+.detail-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 28px 0;
+}
+
+.detail-thumbs button {
+  width: 64px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.detail-thumbs button.active,
+.detail-thumbs button:hover {
+  opacity: 1;
+  border-color: var(--primary);
+}
+
+.detail-body {
+  gap: 14px;
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-head img {
+  width: 40px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.detail-head h2 {
+  margin: 0;
+}
+
+.detail-head .stars {
+  margin-left: auto;
+}
+
+.detail-text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.detail-title {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+}
+
+.detail-gear-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.detail-gear {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.detail-gear + .detail-gear {
+  border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.detail-gear:hover {
+  background: rgba(0, 113, 227, 0.06);
+}
+
+.detail-gear .product-image,
+.detail-gear img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  font-size: 1.4rem;
+}
+
+.detail-gear strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.detail-gear small {
+  color: var(--muted);
+}
+
+.detail-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 980px;
+  background: rgba(128, 128, 128, 0.14);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.detail-verdict.useful {
+  background: rgba(52, 199, 89, 0.15);
+  color: #28a745;
+}
+
+.detail-verdict .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.detail-regret {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 159, 10, 0.12);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.detail-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Photos in the story form (profile page) */
+.photo-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.photo-thumb,
+.photo-add {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-thumb button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+}
+
+.photo-thumb button .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px dashed rgba(128, 128, 128, 0.4);
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.photo-add:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ---------- 8. Tablets and phones ---------- */
+@media (max-width: 900px) {
+  .community-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kit-card {
+    grid-template-columns: 1fr;
+  }
+
+
+  .kit-cover {
+    min-height: 0;
+  }
+
+  .share-band-art {
+    display: none;
+  }
+
+  .profile-head {
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+
+  .profile-actions {
+    width: 100%;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-cover {
+    height: 260px;
+    border-radius: 22px;
+  }
+
+  .globe-side {
+    top: 12px;
+    left: 12px;
+  }
+
+  .map-stat {
+    padding: 10px 14px;
+  }
+
+  .profile-globe {
+    right: -18%;
+    top: 50px;
+  }
+
+  .map-stat strong {
+    font-size: 1.15rem;
+  }
+
+  .profile-avatar {
+    width: 104px;
+    height: 104px;
+  }
+
+  .profile-avatar span {
+    font-size: 2.6rem;
+  }
+
+  /* Phone: name and bio go under the avatar */
+  .profile-id {
+    flex-basis: 100%;
+    padding-top: 0;
+  }
+
+
+  .memories {
+    height: 420px;
+    border-radius: 22px;
+  }
+
+  .memory-text {
+    left: 22px;
+    right: 22px;
+    bottom: 56px;
+  }
+
+  .memory-dots {
+    left: 22px;
+    right: auto;
+    bottom: 24px;
+  }
+
+  .kit-cover {
+    padding: 22px;
+  }
+
+  .kit-list {
+    padding: 4px 16px;
+  }
+
+  /* Phone: price goes under the name */
+  .kit-row {
+    grid-template-columns: 52px 1fr 38px;
+    gap: 12px;
+  }
+
+  .kit-rank {
+    display: none;
+  }
+
+  .kit-photo {
+    grid-row: 1 / 3;
+  }
+
+  .kit-info {
+    grid-column: 2;
+  }
+
+  .kit-photo .product-image {
+    width: 52px;
+    height: 52px;
+  }
+
+  .kit-price {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: -6px;
+    font-size: 0.92rem;
+  }
+
+  .kit-add {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  #kit-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Phone: one card at a time, change it with a swipe or the dots */
+  .featured-stack {
+    height: 410px;
+  }
+
+  .featured-card {
+    width: 100%;
+  }
+
+  .featured-card.left,
+  .featured-card.right,
+  .featured-card.left:hover,
+  .featured-card.right:hover {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  .detail-photo {
+    height: 240px;
+  }
+
+  .detail-thumbs {
+    padding: 10px 20px 0;
+  }
+
+  .detail-gear {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .detail-verdict {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .share-band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+  }
+
+  .community-toolbar .segmented {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .community-search,
+  .community-search input {
+    width: 100%;
+  }
+
+  .gear-row {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .gear-row .segmented {
+    grid-column: 1 / -1;
+  }
+}

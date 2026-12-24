@@ -206,6 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    saveOrder(getCart()); // trips-data.js: order history + items of each trip
     saveCart([]);
     justOrdered = true;
     renderCart();

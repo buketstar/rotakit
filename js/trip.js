@@ -377,7 +377,17 @@ function buildPackingList(trip, weather, countryInfo) {
   if (days >= 5) suggest("first-aid", 2, "Longer trip: be ready for small problems");
   if (days >= 7) suggest("laundry-sheets", days >= 10 ? 3 : 2, "Wash clothes and pack less");
 
-  // ---------- 8. Quantities + sorted list ----------
+  // ---------- 8. What other travellers found useful (Community page) ----------
+  // A product that most travellers on the same trip type marked "useful" gets +1
+  const votes = communityVotes(types);
+  Object.keys(votes).forEach((id) => {
+    const { useful, total } = votes[id];
+    if (useful > 0 && useful / total >= 0.5) {
+      suggest(id, 1, `${useful} traveller${useful > 1 ? "s" : ""} found it useful on similar trips`);
+    }
+  });
+
+  // ---------- 9. Quantities + sorted list ----------
   const people = trip.adults + children;
   return Object.entries(scores)
     .map(([id, score]) => {
@@ -648,6 +658,8 @@ document.addEventListener("DOMContentLoaded", () => {
         children: children,
         types: types,
         startDate: startDate,
+        latitude: place.latitude, // for the travel map on the profile page
+        longitude: place.longitude,
         // Straight-line distance from Istanbul (0 for domestic trips)
         flightKm: place.countryCode === "TR" ? 0 : distanceKm(HOME_CITY, place),
       };
@@ -694,8 +706,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       setupPackingList(budget);
 
-      // Remember the trip for the home page
+      // Remember the trip for the home page and for "My trips" in the profile
       saveData(KEYS.lastTrip, trip);
+      rememberTrip(trip);
     } catch (error) {
       result.innerHTML = `<p class="form-message error" style="margin-top:20px">Something went wrong. Check your internet connection and try again.</p>`;
     } finally {
@@ -733,12 +746,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const cart = getCart();
       let count = 0;
 
+      // tripId: when the order is completed, the items are added to this trip (trips-data.js)
+      const tripId = getCurrentUser() ? loadData(KEYS.activeTrip, null) : null;
+
       checkboxes.forEach((box) => {
         if (!box.checked) return;
         const qty = Number(box.dataset.qty);
         const item = cart.find((entry) => entry.id === box.dataset.id);
-        if (item) item.qty += qty;
-        else cart.push({ id: box.dataset.id, qty: qty });
+        if (item) {
+          item.qty += qty;
+          item.tripId = tripId;
+        } else {
+          cart.push({ id: box.dataset.id, qty: qty, tripId: tripId });
+        }
         count += qty;
       });
 

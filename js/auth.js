@@ -25,7 +25,6 @@ function loginUser(user) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const authSection = document.getElementById("auth-section");
-  const accountSection = document.getElementById("account-section");
   const params = new URLSearchParams(window.location.search);
 
   // Coming from the "Logout" button
@@ -36,33 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const user = getCurrentUser();
 
-  // ---------- Logged IN: show account panel ----------
+  // ---------- Logged IN: the account page is profile.html ----------
   if (user) {
-    accountSection.classList.remove("hidden");
-    document.getElementById("account-name").textContent = user.name;
-    document.getElementById("account-email").textContent = user.email;
-    document.getElementById("account-provider").textContent =
-      user.provider === "google" ? "Signed in with Google" : "RotaKit account";
-
-    // Avatar: Google photo, or first letter of the name
-    const avatar = document.getElementById("avatar");
-    if (user.photo) {
-      avatar.innerHTML = `<img src="${user.photo}" alt="${user.name}" referrerpolicy="no-referrer">`;
-    } else {
-      avatar.textContent = user.name.charAt(0).toUpperCase();
-    }
-
-    document.getElementById("logout-btn").addEventListener("click", logout);
-
-    // Wishlist products
-    const wishGrid = document.getElementById("wishlist-grid");
-    const wishProducts = getWishlist().map(getProductById).filter(Boolean);
-    if (wishProducts.length === 0) {
-      wishGrid.innerHTML = `<p class="empty-state">Your wishlist is empty. Tap 🤍 on a product to add it.</p>`;
-    } else {
-      renderProductGrid(wishGrid, wishProducts);
-      enableGridButtons(wishGrid);
-    }
+    window.location.replace("profile.html");
     return;
   }
 
