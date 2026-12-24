@@ -2191,7 +2191,7 @@ body.dark .trip-hero .trip-form .form-control {
 
   /* Mobile menu: links hidden until the hamburger button is pressed */
   .menu-toggle {
-    display: block;
+    display: grid;
   }
 
   .nav-links {

@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const user = getCurrentUser();
   if (user) {
     const greeting = document.getElementById("greeting");
-    greeting.textContent = `👋 Welcome, ${user.name.split(" ")[0]}!`;
+    greeting.textContent = `Welcome back, ${user.name.split(" ")[0]}.`;
     greeting.classList.remove("hidden");
   }
 

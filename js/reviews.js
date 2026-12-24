@@ -87,7 +87,7 @@ onPageReady(() => {
     }
 
     // Average was calculated by calculateRatings() in common.js
-    summary.innerHTML = ratingHTML(product.id);
+    summary.innerHTML = ratingHTML(product.id, "No reviews yet");
 
     listBox.innerHTML = reviews
       .map((review) => {
