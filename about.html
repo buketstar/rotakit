@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224z">
-  <link rel="stylesheet" href="css/apple.css?v=20261224z">
+  <link rel="stylesheet" href="css/style.css?v=20261225a">
+  <link rel="stylesheet" href="css/apple.css?v=20261225a">
 </head>
 <body>
 
@@ -37,33 +37,51 @@
     </section>
 
     <section class="section">
-      <div class="container about-grid">
-        <div>
-          <h2 class="section-title">Packing should not be stressful</h2>
+      <!-- Our story: a centred heading and two short paragraphs -->
+      <div class="container about-lead">
+          <h2>Packing should not be stressful</h2>
           <p>Every traveller asks the same questions before a trip: Will it rain? Do I need an
             adapter? How much is the local money worth? RotaKit answers these questions with live
             data and turns the answers into a packing list.</p>
-          <br>
           <p>Our Trip Planner checks the weather forecast, the exchange rate, the plug type and the
             public holidays of your destination. Every product we suggest comes with a clear reason,
             so you only buy what you really need.</p>
-          <br>
-          <h3>What makes us different</h3>
-          <ul class="feature-list">
-            <li>Packing lists made for your city and your dates</li>
-            <li>Live weather and exchange rates</li>
-            <li>Only useful products, each with a reason</li>
-          </ul>
-        </div>
+      </div>
+
+      <!-- Photo strip: travel photos slide slowly to the left (filled by about-slides.js) -->
+      <div class="about-strip" aria-hidden="true">
+        <div class="about-strip-track" id="about-strip"></div>
+      </div>
+
+      <!-- What makes us different on the left, contact form on the right -->
+      <div class="container about-bottom">
+        <div class="about-points">
+            <h3>What makes us different</h3>
+            <ul>
+              <li>
+                <span class="point-icon"><i data-icon="luggage"></i></span>
+                <div><strong>Made for your trip</strong><span>Packing lists for your city and your dates</span></div>
+              </li>
+              <li>
+                <span class="point-icon"><i data-icon="cloud-sun"></i></span>
+                <div><strong>Live data</strong><span>Weather, exchange rates, plugs and holidays</span></div>
+              </li>
+              <li>
+                <span class="point-icon"><i data-icon="check"></i></span>
+                <div><strong>Only what you need</strong><span>Every product comes with a reason</span></div>
+              </li>
+            </ul>
+          </div>
 
         <!-- ===== Contact form (with validation) ===== -->
-        <div class="contact-box" id="contact">
+        <div class="contact-box about-contact" id="contact">
           <h2 class="section-title">Contact Us</h2>
           <p class="muted" style="margin-bottom:18px">Questions about an order or a product? Write to us.</p>
 
           <div id="contact-message"></div>
 
           <form id="contact-form" novalidate>
+            <div class="form-row">
             <div class="form-group">
               <label for="contact-name">Name</label>
               <input class="form-control" type="text" id="contact-name">
@@ -73,6 +91,7 @@
               <label for="contact-email">Email</label>
               <input class="form-control" type="email" id="contact-email">
               <div class="error-text" id="contact-email-error"></div>
+            </div>
             </div>
             <div class="form-group">
               <label for="contact-subject">Subject</label>
@@ -87,7 +106,7 @@
             </div>
             <div class="form-group">
               <label for="contact-text">Message</label>
-              <textarea class="form-control" id="contact-text" rows="5"></textarea>
+              <textarea class="form-control" id="contact-text" rows="4"></textarea>
               <div class="error-text" id="contact-text-error"></div>
             </div>
             <button class="btn btn-primary btn-block" type="submit">Send message</button>
@@ -129,9 +148,11 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224z"></script>
-  <script src="js/common.js?v=20261224z"></script>
-  <script src="js/validation.js?v=20261224z"></script>
-  <script src="js/contact.js?v=20261224z"></script>
+  <script src="js/products.js?v=20261225a"></script>
+  <script src="js/common.js?v=20261225a"></script>
+  <script src="js/icons.js?v=20261225a"></script>
+  <script src="js/validation.js?v=20261225a"></script>
+  <script src="js/about-slides.js?v=20261225a"></script>
+  <script src="js/contact.js?v=20261225a"></script>
 </body>
 </html>

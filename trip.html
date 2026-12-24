@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trip Planner | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224z">
-  <link rel="stylesheet" href="css/apple.css?v=20261224z">
+  <link rel="stylesheet" href="css/style.css?v=20261225a">
+  <link rel="stylesheet" href="css/apple.css?v=20261225a">
 </head>
 <body>
 
@@ -30,22 +30,28 @@
 
   <main>
     <section class="page-head trip-hero" id="trip-hero">
-      <!-- Slideshow: photos of the chosen trip type, filled by trip.js -->
-      <div class="trip-bg" id="trip-bg" aria-hidden="true"></div>
-      <!-- City break and Beach: looping videos instead of photos. The files are stored
-           sideways (portrait), so CSS turns them 90 degrees. -->
+      <!-- One looping video per trip type (trip.js shows the right one) -->
       <div class="trip-video" data-type="city" aria-hidden="true">
         <video muted loop playsinline preload="auto"
-          poster="images/trip/city-video-poster.jpg?v=2" src="images/trip/city-video.mp4"></video>
+          poster="images/trip/city-video-poster.jpg?v=5" src="images/trip/city-video.mp4?v=5"></video>
       </div>
       <div class="trip-video" data-type="beach" aria-hidden="true">
-        <video muted loop playsinline preload="metadata"
-          poster="images/trip/beach-video-poster.jpg" src="images/trip/beach-video.mp4"></video>
+        <video muted loop playsinline preload="none"
+          poster="images/trip/beach-video-poster.jpg?v=6" src="images/trip/beach-video.mp4?v=6"></video>
       </div>
-      <div class="trip-dots" id="trip-dots"></div>
+      <div class="trip-video" data-type="ski" aria-hidden="true">
+        <video muted loop playsinline preload="none"
+          poster="images/trip/ski-video-poster.jpg?v=5" src="images/trip/ski-video.mp4?v=5"></video>
+      </div>
+      <div class="trip-video" data-type="business" aria-hidden="true">
+        <video muted loop playsinline preload="none"
+          poster="images/trip/business-video-poster.jpg?v=7" src="images/trip/business-video.mp4?v=7"></video>
+      </div>
+      <div class="trip-video" data-type="nature" aria-hidden="true">
+        <video muted loop playsinline preload="none"
+          poster="images/trip/nature-video-poster.jpg?v=6" src="images/trip/nature-video.mp4?v=6"></video>
+      </div>
       <div class="container trip-hero-grid">
-        <!-- The same photo, sharp and at its real size (the background is a blurred copy) -->
-        <div class="trip-photo" id="trip-photo" aria-hidden="true"></div>
         <!-- Title and form on the right side -->
         <div class="trip-hero-panel">
         <h1>Trip Planner</h1>
@@ -158,13 +164,13 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224z"></script>
-  <script src="js/common.js?v=20261224z"></script>
-  <script src="js/trips-data.js?v=20261224z"></script>
-  <script src="js/country-data.js?v=20261224z"></script>
-  <script src="js/icons.js?v=20261224z"></script>
-  <script src="js/trip.js?v=20261224z"></script>
+  <script src="js/products.js?v=20261225a"></script>
+  <script src="js/common.js?v=20261225a"></script>
+  <script src="js/trips-data.js?v=20261225a"></script>
+  <script src="js/country-data.js?v=20261225a"></script>
+  <script src="js/icons.js?v=20261225a"></script>
+  <script src="js/trip.js?v=20261225a"></script>
   <!-- Real product ratings from the reviews (Firestore) -->
-  <script type="module" src="js/ratings.js?v=20261224z"></script>
+  <script type="module" async src="js/ratings.js?v=20261225a"></script>
 </body>
 </html>

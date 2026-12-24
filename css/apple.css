@@ -2036,27 +2036,21 @@ body.dark .gallery-stage {
   }
 }
 
-/* City break video. The file is a sideways (portrait) video of a wide city view,
-   so the video is turned 90 degrees: its width is the header height and the other way round. */
+/* City break and Beach videos (wide 1080p videos from Pixabay) fill the header */
 .trip-video {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  container-type: size;
   opacity: 0;
   transition: opacity 0.8s ease;
   pointer-events: none;
 }
 
 .trip-video video {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100cqh;
-  height: 100cqw;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 .page-head.trip-hero .trip-video.is-on {
@@ -2084,5 +2078,340 @@ body.dark .gallery-stage {
 @media (max-width: 900px) {
   .page-head.trip-hero.show-video::before {
     background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Only videos now: the form stays on the right, the dark layer is always the video one */
+.trip-hero-grid {
+  justify-content: flex-end;
+}
+
+.page-head.trip-hero::before {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.5));
+}
+
+@media (max-width: 900px) {
+  .trip-hero-grid {
+    justify-content: center;
+  }
+  .page-head.trip-hero::before {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* =========================================================
+   About Us: text on top, photo slideshow next to the contact form
+   ========================================================= */
+/* Intro card: same width as the photo + form row below */
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 48px;
+  margin-bottom: 32px;
+  padding: 40px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.about-story h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.about-story p {
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+/* Right side: a light panel with three icon rows */
+.about-points {
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--bg);
+}
+
+.about-points h3 {
+  font-size: 1rem;
+  margin-bottom: 18px;
+}
+
+.about-points ul {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+
+.about-points li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.point-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--orange);
+  box-shadow: var(--shadow);
+}
+
+.point-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.about-points strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.about-points li span:not(.point-icon) {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+}
+
+/* Photo frame on the left, contact form on the right, same height */
+.about-contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.about-photo {
+  position: relative;
+  min-height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.about-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.about-photo img.is-visible {
+  opacity: 1;
+}
+
+@media (max-width: 800px) {
+  .about-contact-row {
+    grid-template-columns: 1fr;
+  }
+  .about-photo {
+    min-height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-photo img {
+    transition: none;
+  }
+}
+
+/* About Us: intro card, photo and contact form side by side in one row */
+.about-contact-row {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.about-intro {
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 0;
+  padding: 32px;
+}
+
+.about-story h2 {
+  font-size: 1.6rem;
+}
+
+.about-points {
+  padding: 22px;
+}
+
+.about-contact-row .contact-box {
+  padding: 32px;
+}
+
+/* Tablet: intro card on its own row, photo and form below */
+@media (max-width: 1100px) {
+  .about-contact-row {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+  .about-intro {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .about-contact-row,
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Same heading size in the intro card and the contact form */
+.about-contact-row .contact-box .section-title {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+/* =========================================================
+   About Us (final): centred story, a sliding strip of travel photos,
+   then "what makes us different" next to the contact form
+   ========================================================= */
+.about-lead {
+  max-width: 760px;
+  text-align: center;
+}
+
+.about-lead h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.about-lead p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+/* Full-width strip; soft fade on the left and right edges */
+.about-strip {
+  margin: 48px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.about-strip-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: about-slide 110s linear infinite;
+}
+
+/* Stop when the mouse is on a photo, so it can be looked at */
+.about-strip:hover .about-strip-track {
+  animation-play-state: paused;
+}
+
+.about-strip img {
+  width: 250px;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+.about-strip img:hover {
+  transform: scale(1.04);
+}
+
+/* The track holds the photos twice: moving by half its width is one full loop */
+@keyframes about-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-50% - 8px)); }
+}
+
+/* Bottom row: points card on the left, contact form on the right */
+.about-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.about-bottom .about-points {
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.about-bottom .about-points h3 {
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+}
+
+.about-bottom .about-points ul {
+  gap: 24px;
+}
+
+.about-bottom .point-icon {
+  background: var(--bg);
+  box-shadow: none;
+}
+
+.about-contact {
+  padding: 32px;
+}
+
+.about-contact .section-title {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.about-contact .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .about-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-strip img {
+    width: 180px;
+    height: 260px;
+  }
+  .about-contact,
+  .about-bottom .about-points {
+    padding: 24px;
+  }
+  .about-contact .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* No sliding for people who turned motion off: the strip scrolls by hand instead */
+@media (prefers-reduced-motion: reduce) {
+  .about-strip-track {
+    animation: none;
+  }
+  .about-strip {
+    overflow-x: auto;
   }
 }

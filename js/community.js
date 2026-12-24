@@ -309,7 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
 
     document.getElementById("top-gear").innerHTML = `
-      <div class="kit-cover" style="background-image:url('images/trip/${kitType}-1.jpg')">
+      <div class="kit-cover" style="background-image:url('images/about/${kitType}-1.jpg')">
         <div class="kit-cover-top">
           <span class="kit-type">${icon(info.icon)} ${info.label}</span>
           <h3>The ${info.label.toLowerCase()} kit</h3>

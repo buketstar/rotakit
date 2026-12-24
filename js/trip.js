@@ -790,72 +790,18 @@ document.addEventListener("DOMContentLoaded", () => {
     planTrip();
   }
 
-  // ---------- Background slideshow by trip type ----------
-  // Every trip type has its own photos in images/trip (city-1.jpg, city-2.jpg ...).
-  // One photo fills the header; every 5 seconds the next one fades in.
-  // The photos belong to the type chosen LAST. chosenOrder keeps the order of clicks.
-  const PHOTO_COUNT = { city: 6, beach: 6, ski: 6, business: 5, nature: 5 };
-  const SLIDE_TIME = 5000;
-  const tripBg = document.getElementById("trip-bg");
-  const dotsBox = document.getElementById("trip-dots");
+  // ---------- Background video by trip type ----------
+  // Every trip type has its own looping video. The video belongs to the type chosen LAST;
+  // chosenOrder keeps the order of clicks. With no type chosen, the videos take turns.
+  const TURN_TIME = 8000; // how long each video stays when no type is chosen
+  const videoBoxes = Array.from(document.querySelectorAll(".trip-video"));
+  const allTypes = videoBoxes.map((box) => box.dataset.type);
   let chosenOrder = getTripTypes(); // types already ticked when the page opens
-  let slides = [];
-  let current = 0;
-  let timer = null;
+  let turnTimer = null;
+  let turn = 0;
 
-  // The photo is shown twice: blurred as the background (#trip-bg) and sharp in a frame
-  // (#trip-photo). Each place has two layers, so the new photo fades in on top of the old one.
-  const makeLayers = (box) => [0, 1].map(() => {
-    const img = document.createElement("img");
-    img.alt = "";
-    box.appendChild(img);
-    return img;
-  });
-  const bgLayers = makeLayers(tripBg);
-  const photoLayers = makeLayers(document.getElementById("trip-photo"));
-  let front = 0; // which layer is visible now
-
-  // The list of photo paths for one type, e.g. ["images/trip/ski-1.jpg", ...]
-  const photosOf = (type) =>
-    Array.from({ length: PHOTO_COUNT[type] }, (_, i) => `images/trip/${type}-${i + 1}.jpg`);
-
-  // No type chosen: one photo from each type
-  const mixedPhotos = () => Object.keys(PHOTO_COUNT).map((type) => photosOf(type)[0]);
-
-  const showSlide = (index) => {
-    current = (index + slides.length) % slides.length;
-    const back = 1 - front;
-    // When the new photo has loaded, show it in both places and hide the old one
-    photoLayers[back].onload = () => {
-      [bgLayers, photoLayers].forEach((pair) => {
-        pair[back].classList.add("is-visible");
-        pair[front].classList.remove("is-visible");
-      });
-      front = back;
-    };
-    bgLayers[back].src = slides[current];
-    photoLayers[back].src = slides[current];
-    // Light up the matching dot
-    dotsBox.querySelectorAll("button").forEach((dot, i) => {
-      dot.classList.toggle("active", i === current);
-    });
-    // Load the next photo early, so it is ready when its turn comes
-    new Image().src = slides[(current + 1) % slides.length];
-  };
-
-  const startTimer = () => {
-    clearInterval(timer);
-    timer = setInterval(() => showSlide(current + 1), SLIDE_TIME);
-  };
-
-  // City break and Beach have a video. The other types use the photo slideshow.
-  const tripHeroBox = document.getElementById("trip-hero");
-  const videoBoxes = document.querySelectorAll(".trip-video");
-  const hasVideo = (type) => Array.from(videoBoxes).some((box) => box.dataset.type === type);
-
-  // Show the video of this type (or none) and pause the others
-  const useVideo = (type) => {
-    tripHeroBox.classList.toggle("show-video", hasVideo(type));
+  // Show the video of this type and pause the others
+  const showVideo = (type) => {
     videoBoxes.forEach((box) => {
       const video = box.querySelector("video");
       const on = box.dataset.type === type;
@@ -863,24 +809,21 @@ document.addEventListener("DOMContentLoaded", () => {
       if (on) video.play().catch(() => {}); // the browser may block autoplay: the poster stays
       else video.pause();
     });
-    if (hasVideo(type)) clearInterval(timer);
   };
 
-  // Start the slideshow again with the photos of the newest type
   const updateBackground = () => {
+    clearInterval(turnTimer);
     const lastType = chosenOrder[chosenOrder.length - 1];
-    useVideo(lastType);
-    if (hasVideo(lastType)) return;
-    slides = lastType ? photosOf(lastType) : mixedPhotos();
-    // One dot for each photo; clicking a dot shows that photo
-    dotsBox.innerHTML = slides
-      .map((_, i) => `<button type="button" aria-label="Photo ${i + 1}"></button>`)
-      .join("");
-    dotsBox.querySelectorAll("button").forEach((dot, i) => {
-      dot.addEventListener("click", () => { showSlide(i); startTimer(); });
-    });
-    showSlide(0);
-    startTimer();
+    if (lastType) {
+      showVideo(lastType);
+      return;
+    }
+    // No type chosen: city, beach, ski, business, nature, city ...
+    showVideo(allTypes[turn]);
+    turnTimer = setInterval(() => {
+      turn = (turn + 1) % allTypes.length;
+      showVideo(allTypes[turn]);
+    }, TURN_TIME);
   };
 
   document.querySelectorAll('input[name="trip-type"]').forEach((box) => {

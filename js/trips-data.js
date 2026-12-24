@@ -39,7 +39,7 @@ function flagURL(countryCode, width = 80) {
   return `https://flagcdn.com/w${width}/${countryCode.toLowerCase()}.png`;
 }
 
-// How many photos each trip type has in images/trip (city-1.jpg ... city-6.jpg)
+// How many photos each trip type has in images/about (city-1.jpg ... city-6.jpg)
 const PHOTOS_PER_TYPE = { city: 6, beach: 6, ski: 6, business: 5, nature: 5 };
 
 // Photo of the trip's first type. The city name picks the number,
@@ -47,7 +47,7 @@ const PHOTOS_PER_TYPE = { city: 6, beach: 6, ski: 6, business: 5, nature: 5 };
 function tripPhoto(types, city) {
   const type = types[0] || "city";
   const letters = [...city].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
-  return `images/trip/${type}-${(letters % PHOTOS_PER_TYPE[type]) + 1}.jpg`;
+  return `images/about/${type}-${(letters % PHOTOS_PER_TYPE[type]) + 1}.jpg`;
 }
 
 // "2026-12-25" + 3 days -> "25 Dec – 27 Dec 2026"
