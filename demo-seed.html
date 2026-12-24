@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Demo data</title></head>
+<body style="font-family:system-ui;padding:40px">
+<!-- TEMPORARY demo helper, not part of the project: DELETE BEFORE SUBMITTING.
+     demo-seed.html?clean=1 removes the demo data and restores the backup.
+     demo-seed.html?add=1 only adds 3 completed trips with stories (keeps yours). -->
+<p id="out">Working...</p>
+<script>
+  const out = document.getElementById("out");
+  const keys = ["rk_trips", "rk_orders", "rk_profiles", "rk_wishlist", "rk_currentUser"];
+  const clean = new URLSearchParams(location.search).get("clean") === "1";
+  const addOnly = new URLSearchParams(location.search).get("add") === "1";
+
+  if (clean) {
+    const backup = JSON.parse(localStorage.getItem("rk_demoBackup") || "null");
+    if (!backup) {
+      out.textContent = "No demo backup found: nothing to clean.";
+    } else {
+      keys.forEach((k) => (backup[k] === null ? localStorage.removeItem(k) : localStorage.setItem(k, backup[k])));
+      localStorage.removeItem("rk_demoBackup");
+      out.textContent = "Demo data removed, your old data is back.";
+      setTimeout(() => (location.href = "profile.html"), 800);
+    }
+  } else {
+    // Keep the old values once, so ?clean=1 can put them back
+    if (!localStorage.getItem("rk_demoBackup")) {
+      const backup = {};
+      keys.forEach((k) => (backup[k] = localStorage.getItem(k)));
+      localStorage.setItem("rk_demoBackup", JSON.stringify(backup));
+    }
+
+    let user = JSON.parse(localStorage.getItem("rk_currentUser") || "null");
+    if (!user) {
+      user = { name: "Doruk Demo", email: "demo@rotakit.test", provider: "local" };
+      localStorage.setItem("rk_currentUser", JSON.stringify(user));
+    }
+    const owner = user.email;
+
+    const trips = [
+      { id: "it-rome-2026-12-27", city: "Rome", latitude: 41.89, longitude: 12.48, country: "Italy", countryCode: "IT", days: 3, startDate: "2026-12-27",
+        types: ["city"], flightKm: 1374, adults: 2, children: 0, items: [], completed: false, story: null },
+      { id: "gb-london-2026-10-03", city: "London", latitude: 51.51, longitude: -0.13, country: "United Kingdom", countryCode: "GB", days: 4, startDate: "2026-10-03",
+        types: ["city", "business"], flightKm: 2502, adults: 1, children: 0,
+        items: [{ id: "rain-jacket", qty: 1 }, { id: "travel-umbrella", qty: 1 }, { id: "universal-adapter", qty: 1 }, { id: "laptop-backpack", qty: 1 }],
+        completed: true, story: null },
+      { id: "es-barcelona-2026-08-10", city: "Barcelona", latitude: 41.39, longitude: 2.17, country: "Spain", countryCode: "ES", days: 5, startDate: "2026-08-10",
+        types: ["beach", "city"], flightKm: 2240, adults: 2, children: 0,
+        items: [{ id: "sunscreen", qty: 2 }, { id: "sun-hat", qty: 1 }, { id: "beach-towel", qty: 2 }, { id: "power-bank", qty: 1 }, { id: "universal-adapter", qty: 1 }],
+        completed: true,
+        story: { stars: 5, text: "Sunny every single day. Beaches get crowded after 2 pm, so go early. Sunscreen and the hat were a must; the adapter stayed in the bag because Spain uses the same plugs as Turkey.",
+          useful: ["sunscreen", "sun-hat", "beach-towel", "power-bank"], unused: ["universal-adapter"], regret: "phone-pouch", shared: false } },
+      { id: "jp-tokyo-2026-04-05", city: "Tokyo", latitude: 35.69, longitude: 139.69, country: "Japan", countryCode: "JP", days: 10, startDate: "2026-04-05",
+        types: ["city"], flightKm: 8950, adults: 1, children: 0,
+        items: [{ id: "nc-headphones", qty: 1 }, { id: "compression-socks", qty: 1 }, { id: "neck-pillow", qty: 1 }, { id: "universal-adapter", qty: 1 }, { id: "packing-cubes", qty: 1 }],
+        completed: true,
+        story: { stars: 5, text: "Cherry blossom season, worth every minute of the 11 hour flight. Noise-cancelling headphones made the flight bearable. Walked 25,000 steps a day.",
+          useful: ["nc-headphones", "compression-socks", "universal-adapter", "packing-cubes"], unused: ["neck-pillow"], regret: "luggage-scale", shared: false } },
+      { id: "tr-bursa-2026-02-14", city: "Bursa", latitude: 40.19, longitude: 29.06, country: "Turkey", countryCode: "TR", days: 3, startDate: "2026-02-14",
+        types: ["ski"], flightKm: 0, adults: 2, children: 0,
+        items: [{ id: "ski-goggles", qty: 1 }, { id: "ski-gloves", qty: 2 }, { id: "thermal-set", qty: 2 }, { id: "hand-warmers", qty: 1 }],
+        completed: true,
+        story: { stars: 4, text: "Uludağ had fresh snow on the second day. Thermal layers were the best buy. Lift queues were long on Saturday.",
+          useful: ["ski-goggles", "ski-gloves", "thermal-set"], unused: ["hand-warmers"], regret: "ski-socks", shared: false } },
+    ].map((trip) => ({ ...trip, owner }));
+
+    const orders = trips
+      .filter((trip) => trip.items.length > 0)
+      .map((trip) => ({ owner, date: trip.startDate + "T09:00:00.000Z", items: trip.items, total: 0 }));
+
+    if (addOnly) {
+      // Only add Barcelona, Tokyo and Bursa (completed, with stories); keep everything else
+      const extra = trips.filter((trip) => trip.story);
+      const all = JSON.parse(localStorage.getItem("rk_trips") || "[]").filter((t) => !(t.owner === owner && extra.some((e) => e.id === t.id)));
+      localStorage.setItem("rk_trips", JSON.stringify([...all, ...extra]));
+      out.textContent = "3 demo trips added for " + user.name + ". Opening the profile...";
+      setTimeout(() => (location.href = "profile.html"), 800);
+    } else {
+    // Keep trips/orders of other users; replace this user's
+    const otherTrips = JSON.parse(localStorage.getItem("rk_trips") || "[]").filter((t) => t.owner !== owner);
+    const otherOrders = JSON.parse(localStorage.getItem("rk_orders") || "[]").filter((o) => o.owner !== owner);
+    localStorage.setItem("rk_trips", JSON.stringify([...otherTrips, ...trips]));
+    localStorage.setItem("rk_orders", JSON.stringify([...otherOrders, ...orders]));
+
+    const profiles = JSON.parse(localStorage.getItem("rk_profiles") || "{}");
+    profiles[owner] = { cover: "nature", color: "#0071e3", bio: "Weekend city trips, slow mornings and long walks.", travelerType: "Explorer" };
+    localStorage.setItem("rk_profiles", JSON.stringify(profiles));
+    localStorage.setItem("rk_wishlist", JSON.stringify(["sunglasses", "headlamp", "travel-backpack"]));
+
+    out.textContent = "Demo data added for " + user.name + ". Opening the profile...";
+    setTimeout(() => (location.href = "profile.html"), 800);
+    }
+  }
+</script>
+</body>
+</html>
