@@ -1,9 +1,9 @@
 // =========================================================
-// Packing assistant (chatbot) on the Trip Planner page
+// Packing assistant (chatbot): Home, Shop, product pages, Trip Planner
 //
 // It is a rule-based chatbot, not an AI: every answer comes
 // from the tables below, so we can explain each step.
-//   1. The user picks a need with a button (or types a sentence)
+//   1. The user picks a need with a button
 //   2. The bot asks for a budget
 //   3. The bot shows up to 3 products with "Add to cart" buttons
 // If the user planned a trip, the bot knows the city, the days
@@ -12,71 +12,60 @@
 
 // ---------- What the user can ask for ----------
 // ids: products in order of importance
-// words: if a typed message contains one of them, we choose this need
 const NEEDS = {
   rain: {
     label: "Rain & cold",
     reason: "Keeps you dry and warm",
     ids: ["travel-umbrella", "rain-jacket", "beanie-gloves", "thermal-set", "neck-gaiter", "down-jacket", "hand-warmers"],
-    words: ["rain", "umbrella", "cold", "winter", "jacket", "wet", "warm", "yağmur", "soğuk"],
   },
   sun: {
     label: "Sun & beach",
     reason: "For hot days and the beach",
     ids: ["sunscreen", "sun-hat", "sunglasses", "phone-pouch", "beach-towel", "flip-flops", "mini-fan", "beach-bag", "snorkel-set"],
-    words: ["sun", "beach", "hot", "swim", "summer", "sea", "pool", "plaj", "güneş", "deniz"],
   },
   power: {
     label: "Charging & plugs",
     reason: "Power for your phone and devices",
     ids: ["power-bank", "universal-adapter", "cable-organiser", "nc-headphones"],
-    words: ["charge", "charger", "battery", "plug", "adapter", "socket", "phone", "cable", "şarj", "priz"],
   },
   flight: {
     label: "Flight comfort",
     reason: "Makes a long flight easier",
     ids: ["neck-pillow", "sleep-kit", "compression-socks", "travel-blanket", "nc-headphones"],
-    words: ["flight", "plane", "fly", "sleep", "pillow", "airport", "uçak", "uyku"],
   },
   bags: {
     label: "Bags & packing",
     reason: "Fits more in your bag",
     ids: ["packing-cubes", "compression-bags", "travel-backpack", "cabin-suitcase", "luggage-scale", "duffel-bag", "large-suitcase"],
-    words: ["bag", "suitcase", "luggage", "pack", "backpack", "cabin", "valiz", "çanta"],
   },
   safety: {
     label: "Safety & documents",
     reason: "Keeps your things safe",
     ids: ["passport-wallet", "anti-theft-bag", "tsa-lock", "luggage-tracker", "first-aid"],
-    words: ["safe", "theft", "thief", "passport", "lock", "lost", "document", "wallet", "pasaport", "güvenlik"],
   },
   ski: {
     label: "Ski & snow",
     reason: "For the slopes",
     ids: ["ski-gloves", "ski-socks", "ski-goggles", "hand-warmers", "ski-helmet"],
-    words: ["ski", "snow", "slope", "snowboard", "kayak", "kar"],
   },
   hiking: {
     label: "Hiking & nature",
     reason: "For trails and camping",
     ids: ["water-bottle", "headlamp", "insect-repellent", "trekking-poles", "hiking-boots", "sleeping-bag"],
-    words: ["hike", "hiking", "camp", "nature", "trek", "trail", "mountain", "doğa", "kamp"],
   },
   business: {
     label: "Business",
     reason: "For meetings and work",
     ids: ["laptop-backpack", "garment-bag", "travel-steamer", "cable-organiser"],
-    words: ["business", "meeting", "work", "suit", "laptop", "office", "iş", "toplantı"],
   },
   kids: {
     label: "Kids",
     reason: "Keeps the little ones happy",
     ids: ["kids-activity-kit", "kids-headphones", "travel-stroller"],
-    words: ["kid", "kids", "child", "children", "baby", "family", "çocuk", "bebek"],
   },
 };
 
-// Buttons shown at the start (the other needs can be typed)
+// Buttons shown at the start; the others are under "More…"
 const MAIN_NEEDS = ["rain", "sun", "power", "flight", "bags", "safety"];
 
 // Budget buttons
@@ -103,7 +92,6 @@ const CHAT_ICONS = {
   message: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
   luggage: '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>',
   close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  send: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   restart: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
@@ -176,17 +164,11 @@ document.addEventListener("DOMContentLoaded", () => {
       <button class="chat-close chat-restart" type="button" aria-label="Start over" title="Start over">${chatIcon("restart")}</button>
       <button class="chat-close" id="chat-close" type="button" aria-label="Close">${chatIcon("close")}</button>
     </header>
-    <div class="chat-body" id="chat-body" aria-live="polite"></div>
-    <form class="chat-input" id="chat-form">
-      <input type="text" id="chat-text" placeholder="e.g. I have ₺1000 for my trip" autocomplete="off" maxlength="120">
-      <button type="submit" aria-label="Send">${chatIcon("send")}</button>
-    </form>`;
+    <div class="chat-body" id="chat-body" aria-live="polite"></div>`;
 
   document.body.append(launcher, panel);
 
   const body = panel.querySelector("#chat-body");
-  const form = panel.querySelector("#chat-form");
-  const textInput = panel.querySelector("#chat-text");
 
   let started = false; // the greeting is written only once
   let need = null; // chosen need (key of NEEDS) or "trip"
@@ -209,10 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
     saveChat();
   }
 
-  launcher.addEventListener("click", () => {
-    openChat();
-    textInput.focus();
-  });
+  launcher.addEventListener("click", openChat);
 
   panel.querySelector("#chat-close").addEventListener("click", () => {
     panel.classList.remove("open");
@@ -342,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function greet() {
     const trip = getTrip();
     if (pageProduct) {
-      botSay(`Hi! Looking at the <strong>${pageProduct.name}</strong>? I can show what goes with it or answer questions about it.`, productChips);
+      botSay(`Hi! Looking at the <strong>${pageProduct.name}</strong>? I can show what goes with it or list its key features.`, productChips);
     } else if (trip) {
       botSay(`Hi! I see your <strong>${trip.days}-day trip to ${trip.city}</strong>.${weatherText()} What can I help you find?`, askNeed);
     } else {
@@ -354,8 +333,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const options = MAIN_NEEDS.map((key) => ({ label: NEEDS[key].label, onPick: () => chooseNeed(key) }));
     // With a planned trip, the first button picks gear for that trip
     if (getTrip()) options.unshift({ label: "Pick for my trip", onPick: () => chooseNeed("trip") });
+    options.push({ label: "More…", onPick: askMore });
     if (getCart().length > 0) options.push({ label: "What did I forget?", onPick: checkMissing });
     showChips(options);
+  }
+
+  // The needs that are not on the first buttons (ski, hiking, business, kids)
+  function askMore() {
+    const others = Object.keys(NEEDS).filter((key) => !MAIN_NEEDS.includes(key));
+    botSay("Here are some more:", () => {
+      const options = others.map((key) => ({ label: NEEDS[key].label, onPick: () => chooseNeed(key) }));
+      options.push({ label: "Back", onPick: askAgain });
+      showChips(options);
+    });
   }
 
   function chooseNeed(key) {
@@ -584,84 +574,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showFeatures() {
     const items = pageProduct.features.map((feature) => `<li>${feature}</li>`).join("");
-    botSay(`<ul class="chat-list">${items}</ul>Ask me about it, e.g. <em>"how much does it weigh?"</em>`, productChips);
-  }
-
-  // Finds the features that contain a word of the question
-  function answerAboutProduct(text) {
-    const skip = ["does", "this", "have", "with", "what", "will", "from", "much", "need", "under", "there", "about", "it's"];
-    const words = text.split(/[^a-z0-9]+/).filter((word) => word.length >= 4 && !skip.includes(word));
-    // "weigh" also finds "Weight": we compare the first 5 letters
-    const found = pageProduct.features.filter((feature) =>
-      words.some((word) => feature.toLowerCase().includes(word.slice(0, 5)))
-    );
-    if (found.length === 0) return false;
-    botSay(`From the product details: <strong>${found.join(" · ")}</strong>`, productChips);
-    return true;
-  }
-
-  // ---------- Typed messages ----------
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const text = textInput.value.trim();
-    if (text === "") return;
-    textInput.value = "";
-    userSay(text);
-    answer(text.toLowerCase());
-  });
-
-  function answer(text) {
-    // 1. Greetings and thanks
-    if (/^(hi|hello|hey|merhaba|selam)\b/.test(text)) {
-      botSay("Hello! What are you looking for?", askNeed);
-      return;
-    }
-    if (text.includes("thank") || text.includes("teşekkür")) {
-      botSay("You're welcome, have a great trip!");
-      return;
-    }
-
-    // 2. "What did I forget?"
-    if (["forgot", "forget", "missing", "unuttum", "eksik"].some((word) => text.includes(word))) {
-      checkMissing();
-      return;
-    }
-
-    // 3. On a product page: what goes with it, or a question about it
-    if (pageProduct) {
-      if (["goes with", "together", "pair", "with it"].some((word) => text.includes(word))) {
-        showPairs();
-        return;
-      }
-      if (answerAboutProduct(text)) return;
-    }
-
-    // 4. A number is the budget: "set / total / I have 1000" = the whole set, otherwise one item
-    const number = text.match(/\d+/);
-    if (number) {
-      const isTotal = ["set", "total", "have", "toplam", "kit"].some((word) => text.includes(word));
-      if (isTotal) {
-        setTotal = Number(number[0]);
-        budget = Infinity;
-      } else {
-        budget = Number(number[0]);
-        setTotal = null;
-      }
-    }
-
-    // 5. Find the need whose words appear in the message
-    let key = Object.keys(NEEDS).find((name) => NEEDS[name].words.some((word) => text.includes(word)));
-    // "I have 1000 for my trip": no need word, but there is a planned trip
-    if (!key && number && getTrip()) key = "trip";
-    if (key) {
-      need = key;
-      if (number) showProducts(); // budget is known: show the products now
-      else chooseNeed(key);
-      return;
-    }
-
-    // 6. Nothing matched: offer the buttons again
-    botSay("Sorry, I didn't get that. Try <em>rain</em>, <em>charger</em>, <em>beach</em> or <em>I have 1000 for my trip</em>:", askNeed);
+    botSay(`<ul class="chat-list">${items}</ul>`, productChips);
   }
 
   // Continue the conversation of the previous page (if there is one)
