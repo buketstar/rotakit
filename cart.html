@@ -7,7 +7,7 @@
        version.txt is never cached; if it names a newer version than this page,
        the page reloads once. (Change both with the same ?v= value.) -->
   <script>
-    const PAGE_VERSION = "v=20261225j";
+    const PAGE_VERSION = "v=20261225k";
     fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
       .then((response) => response.text())
       .then((latest) => {
@@ -21,8 +21,8 @@
       .catch(() => {});
   </script>
   <title>Cart | Valiz</title>
-  <link rel="stylesheet" href="css/style.css?v=20261225j">
-  <link rel="stylesheet" href="css/apple.css?v=20261225j">
+  <link rel="stylesheet" href="css/style.css?v=20261225k">
+  <link rel="stylesheet" href="css/apple.css?v=20261225k">
 </head>
 <body>
 
@@ -36,6 +36,7 @@
         <li><a href="community.html">Community</a></li>
         <li><a href="cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
         <li><a href="about.html">About Us</a></li>
+        <li><a href="faq.html">FAQ</a></li>
       </ul>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" title="Dark / light mode" aria-label="Dark / light mode"><span data-icon="moon"></span></button>
@@ -114,6 +115,7 @@
       <nav class="footer-col" aria-label="Company">
         <h4>Company</h4>
         <a href="about.html">About us</a>
+        <a href="faq.html">FAQ</a>
         <a href="about.html#contact">Contact us</a>
       </nav>
     </div>
@@ -123,10 +125,10 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261225j"></script>
-  <script src="js/icons.js?v=20261225j"></script>
-  <script src="js/common.js?v=20261225j"></script>
-  <script src="js/trips-data.js?v=20261225j"></script>
-  <script src="js/cart.js?v=20261225j"></script>
+  <script src="js/products.js?v=20261225k"></script>
+  <script src="js/icons.js?v=20261225k"></script>
+  <script src="js/common.js?v=20261225k"></script>
+  <script src="js/trips-data.js?v=20261225k"></script>
+  <script src="js/cart.js?v=20261225k"></script>
 </body>
 </html>

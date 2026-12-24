@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Fresh page check: GitHub Pages lets the browser keep a page for 10 minutes.
+       version.txt is never cached; if it names a newer version than this page,
+       the page reloads once. (Change both with the same ?v= value.) -->
+  <script>
+    const PAGE_VERSION = "v=20261225k";
+    fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
+      .then((response) => response.text())
+      .then((latest) => {
+        latest = latest.trim();
+        const key = "rk_reloaded_" + latest;
+        if (latest && latest !== PAGE_VERSION && !sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, "1");
+          location.reload();
+        }
+      })
+      .catch(() => {});
+  </script>
+  <title>FAQ | Valiz</title>
+  <link rel="stylesheet" href="css/style.css?v=20261225k">
+  <link rel="stylesheet" href="css/apple.css?v=20261225k">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="6" width="16" height="14" rx="3.5" fill="#ff9f0a"/><path d="M9 9v8M15 9v8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="21.3" r="1.1" fill="currentColor"/><circle cx="16" cy="21.3" r="1.1" fill="currentColor"/></svg>Valiz<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="trip.html">Trip Planner</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Dark / light mode" aria-label="Dark / light mode"><span data-icon="moon"></span></button>
+        <a href="login.html" class="nav-account" id="account-link">Login</a>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu" aria-label="Menu"><span data-icon="menu"></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>FAQ</h1>
+        <p class="muted">Short answers about the Trip Planner, orders and your account.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container faq">
+        <h2 class="faq-group">Trip Planner</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How does the Trip Planner choose products?<span data-icon="plus"></span></summary>
+            <p>You enter a city, a start date, the number of days and the trip type. We check the weather forecast, the exchange rate, the plug type and the public holidays of that city. Each suggested product shows the reason, for example “Rain is likely on 2 of 3 days”.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where does the weather and currency data come from?<span data-icon="plus"></span></summary>
+            <p>Weather comes from Open-Meteo, exchange rates from ExchangeRate-API (Frankfurter as a backup) and public holidays from Nager.Date. Plug types are taken from our own country table.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How far ahead can I plan?<span data-icon="plus"></span></summary>
+            <p>The forecast covers the next 16 days, and a trip can be 1 to 14 days long. For a later trip you still get the plug type, currency and holidays.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I add the whole packing list to my cart?<span data-icon="plus"></span></summary>
+            <p>Yes. Every item in the list has a tick box. Untick what you already own and press “Add selected to cart”; the rest goes into your cart in one click.</p>
+          </details>
+        </div>
+
+        <h2 class="faq-group">Orders and delivery</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How much is shipping?<span data-icon="plus"></span></summary>
+            <p>Shipping is free for orders over ₺1.500. Below that it costs ₺79,90. The cart shows how much more you need for free shipping.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When will my order arrive?<span data-icon="plus"></span></summary>
+            <p>Orders are delivered in 2 business days. The exact date is shown on every product page.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I return a product?<span data-icon="plus"></span></summary>
+            <p>Yes, you can return a product within 14 days. Every product also has a 2-year warranty.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I choose a size or colour?<span data-icon="plus"></span></summary>
+            <p>Clothes and shoes ask for a size before they go into the cart. Use “Size guide” on the product page if you are not sure.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is the payment real?<span data-icon="plus"></span></summary>
+            <p>No. Valiz is a university project, so checkout is a demo and no money is taken.</p>
+          </details>
+        </div>
+
+        <h2 class="faq-group">Account and community</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need an account to shop?<span data-icon="plus"></span></summary>
+            <p>No, you can shop and plan trips without one. With an account you can write reviews, save your trips to your profile and share them in the Community.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I log in with Google?<span data-icon="plus"></span></summary>
+            <p>Yes. On the Login page choose “Continue with Google”, or register with your email and a password of at least 6 characters.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the Community page?<span data-icon="plus"></span></summary>
+            <p>Travellers share what they packed, what they used and what they wished they had. You can add a whole trip kit to your cart from there.</p>
+          </details>
+        </div>
+
+        <div class="faq-contact">
+          <p><strong>Still have a question?</strong> Write to us and we answer within one day.</p>
+          <a class="btn btn-primary" href="about.html#contact">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="6" width="16" height="14" rx="3.5" fill="#ff9f0a"/><path d="M9 9v8M15 9v8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="21.3" r="1.1" fill="currentColor"/><circle cx="16" cy="21.3" r="1.1" fill="currentColor"/></svg>Valiz<span>.</span></a>
+        <p>Travel gear picked for your trip: tell us where you go, we pack your suitcase.</p>
+      </div>
+      <nav class="footer-col" aria-label="Shop">
+        <h4>Shop</h4>
+        <a href="shop.html">All products</a>
+        <a href="shop.html?category=Luggage%20%26%20Bags">Luggage &amp; Bags</a>
+        <a href="shop.html?category=Electronics">Electronics</a>
+        <a href="shop.html?category=Sun%20%26%20Beach">Sun &amp; Beach</a>
+      </nav>
+      <nav class="footer-col" aria-label="Plan">
+        <h4>Plan</h4>
+        <a href="trip.html">Trip Planner</a>
+        <a href="community.html">Community</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <nav class="footer-col" aria-label="Company">
+        <h4>Company</h4>
+        <a href="about.html">About us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html#contact">Contact us</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Valiz - MIS326 Web Programming Final Project</p>
+      <p>Photos and videos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a>, Pinterest</p>
+    </div>
+  </footer>
+
+  <script src="js/products.js?v=20261225k"></script>
+  <script src="js/icons.js?v=20261225k"></script>
+  <script src="js/common.js?v=20261225k"></script>
+</body>
+</html>
