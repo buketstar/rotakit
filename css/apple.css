@@ -2701,3 +2701,24 @@ body.dark .product-category {
   height: 12px;
   vertical-align: -1px;
 }
+
+/* Log out button next to the user's name in the header */
+.nav-logout {
+  display: grid;
+  place-items: center;
+}
+
+.nav-logout .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.nav-logout:hover {
+  color: #ff3b30;
+}
+
+/* Hints inside the login and register fields */
+.form-control::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}

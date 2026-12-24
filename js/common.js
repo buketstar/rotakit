@@ -508,6 +508,15 @@ function setupNavbar() {
     const firstName = document.createElement("span");
     firstName.textContent = user.name.split(" ")[0];
     accountLink.appendChild(firstName);
+
+    // Logout button right after the name
+    const logoutBtn = document.createElement("button");
+    logoutBtn.className = "icon-btn nav-logout";
+    logoutBtn.title = "Log out";
+    logoutBtn.setAttribute("aria-label", "Log out");
+    logoutBtn.innerHTML = icon("log-out");
+    logoutBtn.addEventListener("click", logout);
+    accountLink.after(logoutBtn);
     accountLink.href = "profile.html"; // logged in: the link opens the profile
     if (page === "profile.html") accountLink.classList.add("active");
   }
