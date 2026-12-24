@@ -92,6 +92,23 @@ function getCurrentUser() {
   return loadData(KEYS.currentUser, null);
 }
 
+// The last planned trip (saved by trip.js), used by the home page and the chatbot.
+// A logged-in user may have deleted it in the profile: then we forget it.
+function getLastTrip() {
+  const last = loadData(KEYS.lastTrip, null);
+  const user = getCurrentUser();
+  if (!last || !user) return last;
+
+  const stillThere = loadData(KEYS.trips, []).some(
+    (trip) => trip.owner === user.email && trip.city === last.city && trip.startDate === last.startDate
+  );
+  if (stillThere) return last;
+
+  localStorage.removeItem(KEYS.lastTrip);
+  localStorage.removeItem(KEYS.lastWeather);
+  return null;
+}
+
 function logout() {
   localStorage.removeItem(KEYS.currentUser);
   // login.html also signs out of Firebase (Google) when it sees ?logout=1

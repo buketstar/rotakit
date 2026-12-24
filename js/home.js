@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 2. Card of the last planned trip (saved by trip.js)
-  const lastTrip = loadData(KEYS.lastTrip, null);
+  const lastTrip = getLastTrip();
   if (lastTrip) {
     const box = document.getElementById("last-trip");
     // Older saved trips have one "type", new ones a list of "types"

@@ -316,7 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- The planned trip (from trip.js) and the cart ----------
   function getTrip() {
-    return loadData(KEYS.lastTrip, null);
+    return getLastTrip();
   }
 
   function cartIds() {
