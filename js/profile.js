@@ -55,7 +55,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("profile-bio").textContent = profile.bio || "Add a short bio with “Edit profile”.";
     document.getElementById("profile-bio").classList.toggle("muted", !profile.bio);
     document.getElementById("profile-meta").textContent =
-      `${user.email} · ${user.provider === "google" ? "Signed in with Google" : "Valiz account"}`;
+      user.provider === "guest"
+        ? "Guest · your trips are saved in this browser only"
+        : `${user.email} · ${user.provider === "google" ? "Signed in with Google" : "Valiz account"}`;
   }
 
   // ---------- Travel globe ----------
@@ -624,7 +626,9 @@ document.addEventListener("DOMContentLoaded", () => {
       submit.disabled = false;
       if (!ok) {
         showFormMessage("story-message", "error",
-          firebaseUser === null
+          user.provider === "guest"
+            ? `Guests cannot share stories. <a href="login.html">Create an account</a> to share.`
+            : firebaseUser === null
             ? `To share, please <a href="login.html?logout=1">log out</a> and log in again.`
             : "The story could not be shared. Please try again.");
         return;
@@ -842,7 +846,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Firebase remembers the login of login.html
   onAuthStateChanged(auth, (userOfFirebase) => {
-    firebaseUser = userOfFirebase;
+    firebaseUser = user.provider === "guest" ? null : userOfFirebase; // a guest has no online copy
     syncTrips();
   });
 });

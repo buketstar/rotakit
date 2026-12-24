@@ -15,7 +15,7 @@ import {
   updateProfile,
   signOut,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { firebaseConfig } from "./firebase-config.js?v=20261225i"; // ?v= : load the newest version, not a cached one
+import { firebaseConfig } from "./firebase-config.js?v=20261225j"; // ?v= : load the newest version, not a cached one
 
 const googleButton = document.getElementById("google-btn");
 
@@ -33,6 +33,9 @@ if (firebaseConfig.apiKey.startsWith("YOUR_")) {
   if (new URLSearchParams(window.location.search).get("logout") === "1") {
     signOut(auth);
   }
+
+  // "Continue as guest" (auth.js) also signs out of Firebase
+  window.firebaseSignOut = () => signOut(auth);
 
   googleButton.addEventListener("click", async () => {
     googleButton.disabled = true;

@@ -114,7 +114,10 @@ onPageReady(() => {
   function renderForm() {
     // Not logged in to Firebase: no form
     if (firebaseUser === null) {
-      formBox.innerHTML = getCurrentUser()
+      const user = getCurrentUser();
+      formBox.innerHTML = user && user.provider === "guest"
+        ? `<p class="muted">Guests cannot write reviews. <a href="login.html">Log in or create an account</a>.</p>`
+        : user
         ? `<p class="muted">To write a review, please <a href="login.html?logout=1">log out</a> and log in again.</p>`
         : `<p class="muted"><a href="login.html">Log in</a> to write a review.</p>`;
       return;

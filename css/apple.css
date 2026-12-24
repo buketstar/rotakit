@@ -2740,3 +2740,15 @@ body.dark .product-category {
     color: #fff;
   }
 }
+
+/* "Continue as guest" under the Google button (login page) */
+.guest-btn {
+  margin-top: 10px;
+}
+
+.guest-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}

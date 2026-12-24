@@ -36,13 +36,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const user = getCurrentUser();
 
   // ---------- Logged IN: the account page is profile.html ----------
-  if (user) {
+  // (a guest stays here, so they can log in or create an account)
+  if (user && user.provider !== "guest") {
     window.location.replace("profile.html");
     return;
   }
 
   // ---------- Logged OUT: show forms ----------
   authSection.classList.remove("hidden");
+  if (user) showFormMessage("auth-message", "success", "You are shopping as a guest. Log in or create an account to save your trips.");
+
+  // ---------- Guest ----------
+  // A guest can shop, order and plan trips. The data stays in this browser.
+  // Not logged in to Firebase, so no reviews and no shared stories.
+  document.getElementById("guest-btn").addEventListener("click", () => {
+    if (window.firebaseSignOut) window.firebaseSignOut(); // forget an old Firebase login
+    loginUser({ name: "Guest", email: "guest@valiz.local", provider: "guest" });
+  });
 
   // Tabs: switch between login and register forms
   document.querySelectorAll(".tab").forEach((tab) => {

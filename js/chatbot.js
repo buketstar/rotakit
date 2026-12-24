@@ -78,6 +78,18 @@ const BUDGETS = [
   { label: "A set for ₺2.500", total: 2500 },
 ];
 
+// Frequently asked questions: the same facts as the cart and product pages
+const FAQ = [
+  { q: "How much is shipping?", a: "Shipping is ₺79,90. Orders over ₺1.500 ship for free." },
+  { q: "When will my order arrive?", a: "Delivery takes 1–3 business days anywhere in Türkiye." },
+  { q: "Can I return a product?", a: "Yes. Send it back within 14 days in its original box, the return is free." },
+  { q: "Is there a warranty?", a: "Every product has a 2-year warranty." },
+  { q: "Do I need an account?", a: "No, you can shop as a guest. To write reviews or share trip stories you need an account." },
+  { q: "How do I pay?", a: "This is a student demo shop: checkout saves your order, but no real payment is taken." },
+  { q: "How does the Trip Planner work?", a: "Enter a city, a date and a trip type. We check the weather, currency, plug type and holidays live and build your packing list. <a href=\"trip.html\">Try it</a>." },
+  { q: "What are the cabin bag rules?", a: "Most airlines allow a 55 × 40 × 20 cm cabin bag. Liquids must be 100 ml or less each, in a clear bag." },
+];
+
 // "What did I forget?" without a planned trip: things most travellers take
 const ESSENTIALS = ["power-bank", "universal-adapter", "packing-cubes", "passport-wallet", "toiletry-bag"];
 
@@ -334,6 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // With a planned trip, the first button picks gear for that trip
     if (getTrip()) options.unshift({ label: "Pick for my trip", onPick: () => chooseNeed("trip") });
     options.push({ label: "More…", onPick: askMore });
+    options.push({ label: "FAQ", onPick: askFaq });
     if (getCart().length > 0) options.push({ label: "What did I forget?", onPick: checkMissing });
     showChips(options);
   }
@@ -526,6 +539,21 @@ document.addEventListener("DOMContentLoaded", () => {
     botSay("What else do you need?", askNeed);
   }
 
+  // ---------- Frequently asked questions ----------
+  function askFaq() {
+    botSay("What would you like to know?", () => showFaqChips(null));
+  }
+
+  // All questions except the one just answered, and a way back
+  function showFaqChips(askedIndex) {
+    const options = [];
+    FAQ.forEach((item, index) => {
+      if (index !== askedIndex) options.push({ label: item.q, onPick: () => botSay(item.a, () => showFaqChips(index)) });
+    });
+    options.push({ label: "Back", onPick: askAgain });
+    showChips(options);
+  }
+
   // ---------- "What did I forget?" ----------
   // Compares the cart with the trip's gear (or with the essentials)
   function checkMissing() {
@@ -552,6 +580,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showChips([
       { label: "What goes with it?", onPick: showPairs },
       { label: "Key features", onPick: showFeatures },
+      { label: "FAQ", onPick: askFaq },
       { label: "Something else", onPick: askAgain },
     ]);
   }
