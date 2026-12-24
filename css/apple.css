@@ -2751,6 +2751,7 @@ body.dark .product-category {
   font-size: 0.8rem;
   color: var(--muted);
   text-align: center;
+}
 
 /* Log out button next to the user's name in the header */
 .nav-logout {
