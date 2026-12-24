@@ -688,6 +688,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // localStorage is still the main place of the trips. Firestore keeps a copy:
   //   trips/{userId}_{tripId}  (only the owner can read or write it)
 
+  // Ids of trips deleted before Firebase was ready (one list per user)
+  const DELETED_KEY = "rk_deletedTrips_" + user.email;
+
   // Save in localStorage, and in Firestore when logged in to Firebase
   function storeTrip(trip) {
     saveTrip(trip);
@@ -702,7 +705,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function deleteTripOnline(trip) {
-    if (firebaseUser === null) return;
+    if (firebaseUser === null) {
+      // Not signed in to Firebase yet: remember it, syncTrips deletes it later
+      // (otherwise the online copy would come back at the next sync)
+      const waiting = loadData(DELETED_KEY, []);
+      waiting.push(trip.id);
+      saveData(DELETED_KEY, waiting);
+      return;
+    }
     deleteDoc(doc(db, "trips", firebaseUser.uid + "_" + trip.id))
       .catch((error) => console.warn("Trip not deleted online: " + error.code));
   }
@@ -713,7 +723,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (firebaseUser === null) return;
     try {
       const result = await getDocs(query(collection(db, "trips"), where("uid", "==", firebaseUser.uid)));
-      const online = result.docs.map((tripDoc) => tripDoc.data());
+      let online = result.docs.map((tripDoc) => tripDoc.data());
+
+      // Trips deleted while Firebase was not ready: delete them online now, do not load them back
+      const waiting = loadData(DELETED_KEY, []);
+      for (const id of waiting) {
+        if (online.some((item) => item.id === id)) await deleteDoc(doc(db, "trips", firebaseUser.uid + "_" + id));
+      }
+      online = online.filter((item) => !waiting.includes(item.id));
+      localStorage.removeItem(DELETED_KEY);
 
       const all = loadData(KEYS.trips, []);
       let added = 0;
