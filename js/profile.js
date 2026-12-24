@@ -11,6 +11,8 @@
 // A story can be shared: then it is also saved in Firestore,
 // collection "stories", so everybody sees it on community.html.
 //   id = userId + "_" + tripId
+// Trips are also copied to Firestore, collection "trips" (only the owner
+// can read them), so the profile is the same on every computer.
 // =========================================================
 
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -21,6 +23,10 @@ import {
   setDoc,
   deleteDoc,
   serverTimestamp,
+  collection,
+  getDocs,
+  query,
+  where,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -249,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!place) continue;
         trip.latitude = place.latitude;
         trip.longitude = place.longitude;
-        saveTrip(trip);
+        storeTrip(trip);
       } catch (error) {
         console.warn("No coordinates for " + trip.city);
       }
@@ -414,7 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (button.dataset.action === "complete") {
       trip.completed = true;
-      saveTrip(trip);
+      storeTrip(trip);
       showToast(`Welcome back from ${trip.city}!`);
       tripFilter = "completed";
       renderAll();
@@ -424,6 +430,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (button.dataset.action === "delete" && confirm(`Delete the trip to ${trip.city}?`)) {
       if (trip.story && trip.story.shared) await unshareStory(trip);
       deleteTrip(trip.id);
+      deleteTripOnline(trip);
       renderAll();
     }
   });
@@ -625,7 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Photos take space; localStorage has about 5 MB per site
       try {
-        saveTrip(trip);
+        storeTrip(trip);
       } catch (error) {
         showFormMessage("story-message", "error", "The photos are too big to save in this browser. Please remove one.");
         return;
@@ -674,6 +681,66 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       console.warn("Story could not be removed: " + error.code);
       return false;
+    }
+  }
+
+  // ---------- Trips in Firestore (the same profile on every computer) ----------
+  // localStorage is still the main place of the trips. Firestore keeps a copy:
+  //   trips/{userId}_{tripId}  (only the owner can read or write it)
+
+  // Save in localStorage, and in Firestore when logged in to Firebase
+  function storeTrip(trip) {
+    saveTrip(trip);
+    if (firebaseUser !== null) {
+      saveTripOnline(trip).catch((error) => console.warn("Trip not saved online: " + error.code));
+    }
+  }
+
+  function saveTripOnline(trip) {
+    const { owner, ...data } = trip; // the e-mail is not needed in Firestore
+    return setDoc(doc(db, "trips", firebaseUser.uid + "_" + trip.id), { ...data, uid: firebaseUser.uid });
+  }
+
+  function deleteTripOnline(trip) {
+    if (firebaseUser === null) return;
+    deleteDoc(doc(db, "trips", firebaseUser.uid + "_" + trip.id))
+      .catch((error) => console.warn("Trip not deleted online: " + error.code));
+  }
+
+  // After login: take the trips from Firestore that this browser does not have
+  // (or has an older copy of), then send the trips that are newer here.
+  async function syncTrips() {
+    if (firebaseUser === null) return;
+    try {
+      const result = await getDocs(query(collection(db, "trips"), where("uid", "==", firebaseUser.uid)));
+      const online = result.docs.map((tripDoc) => tripDoc.data());
+
+      const all = loadData(KEYS.trips, []);
+      let added = 0;
+      online.forEach((saved) => {
+        const { uid, ...trip } = saved;
+        trip.owner = user.email;
+        const index = all.findIndex((t) => t.id === trip.id && t.owner === user.email);
+        if (index < 0) {
+          all.push(trip);
+          added++;
+        } else if ((trip.updatedAt || 0) > (all[index].updatedAt || 0)) {
+          all[index] = trip;
+        }
+      });
+      saveData(KEYS.trips, all); // saveData, not saveTrip: keep their updatedAt
+
+      for (const trip of getMyTrips()) {
+        const saved = online.find((item) => item.id === trip.id);
+        if (!saved || (trip.updatedAt || 0) > (saved.updatedAt || 0)) await saveTripOnline(trip);
+      }
+
+      if (added > 0) {
+        renderAll();
+        showToast(`${added} trip${added > 1 ? "s" : ""} loaded from your account`);
+      }
+    } catch (error) {
+      console.warn("Trips could not be synced: " + error.code);
     }
   }
 
@@ -758,5 +825,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Firebase remembers the login of login.html
   onAuthStateChanged(auth, (userOfFirebase) => {
     firebaseUser = userOfFirebase;
+    syncTrips();
   });
 });

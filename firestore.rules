@@ -1,6 +1,7 @@
 // Firestore security rules (copied into Firebase Console -> Firestore -> Rules)
 // Everyone can read reviews and trip stories. Only logged-in users can write,
 // one review per product / one story per trip, and only their own.
+// Trips (profile page) are private: only their owner can read and write them.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -43,6 +44,17 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
 
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Copy of the trips of the profile page: private, only the owner
+    match /trips/{tripDoc} {
+      allow read, delete: if request.auth != null && resource.data.uid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && tripDoc == request.auth.uid + "_" + request.resource.data.id
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.city is string
+        && request.resource.data.city.size() <= 100;
     }
   }
 }

@@ -145,6 +145,7 @@ function getTrip(id) {
 
 // Add a new trip or replace the old version of it
 function saveTrip(trip) {
+  trip.updatedAt = Date.now(); // the newer copy wins when trips are synced (profile.js)
   const all = loadData(KEYS.trips, []);
   const index = all.findIndex((t) => t.id === trip.id && t.owner === trip.owner);
   if (index >= 0) all[index] = trip;
