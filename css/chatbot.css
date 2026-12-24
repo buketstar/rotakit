@@ -146,6 +146,10 @@ body.dark .chat-panel {
   border-bottom-left-radius: 6px;
 }
 
+.chat-msg.bot > a {
+  color: var(--primary);
+}
+
 .chat-msg.user {
   align-self: flex-end;
   background: var(--primary);

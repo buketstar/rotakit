@@ -86,30 +86,88 @@ const BUDGETS = [
   { label: "Any budget", max: Infinity },
 ];
 
+// ---------- Icons of the chat (Lucide line icons) ----------
+// The chat keeps its own icons, so it works on every page
+// (product-detail.js has its own icon() function)
+const CHAT_ICONS = {
+  message: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  luggage: '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>',
+  close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  send: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+};
+
+function chatIcon(name) {
+  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CHAT_ICONS[name]}</svg>`;
+}
+
+// ---------- "Pick for my trip" on pages without the Trip Planner ----------
+// On trip.html we use buildPackingList (trip.js). The other pages do not
+// load trip.js, so these simple rules pick gear from the saved trip.
+function simpleTripPicks(trip, weather) {
+  const picks = [];
+  const add = (id, reason) => picks.push({ id: id, reason: reason });
+
+  // Plug type
+  const info = COUNTRY_INFO[trip.countryCode];
+  if (info && needsAdapter(info.plugs)) add("universal-adapter", `Sockets in ${trip.country} are type ${info.plugs.join("/")}`);
+
+  // Weather
+  if (weather && weather.length > 0) {
+    const rainyDays = weather.filter((day) => day.rain >= 50).length;
+    const maxTemp = Math.round(Math.max(...weather.map((day) => day.max)));
+    const minTemp = Math.round(Math.min(...weather.map((day) => day.min)));
+    if (rainyDays > 0) add("travel-umbrella", `Rain likely on ${rainyDays} of ${weather.length} days`);
+    if (maxTemp >= 28) add("sunscreen", `Up to ${maxTemp}°C`);
+    if (minTemp <= 5) add("beanie-gloves", `Down to ${minTemp}°C`);
+  }
+
+  // Trip type
+  const types = trip.types || [trip.type || "city"];
+  const typeGear = {
+    city: ["anti-theft-bag", "A city break means crowds"],
+    beach: ["sun-hat", "Beach days"],
+    ski: ["ski-gloves", "Ski trip"],
+    business: ["laptop-backpack", "Business trip"],
+    nature: ["water-bottle", "Long walks in nature"],
+  };
+  types.forEach((type) => {
+    if (typeGear[type]) add(typeGear[type][0], typeGear[type][1]);
+  });
+
+  // Flight and basics
+  if (trip.flightKm >= 2500) add("neck-pillow", "Long flight");
+  add("power-bank", "Maps and photos drain your battery");
+  add("packing-cubes", `Keeps ${trip.days} days of clothes organised`);
+  return picks;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // ---------- Build the chat window ----------
   const launcher = document.createElement("button");
   launcher.className = "chat-launcher";
   launcher.type = "button";
   launcher.setAttribute("aria-label", "Open the packing assistant");
-  launcher.innerHTML = `${icon("message-circle")}<span>Ask the assistant</span>`;
+  launcher.innerHTML = `${chatIcon("message")}<span>Ask the assistant</span>`;
 
   const panel = document.createElement("section");
   panel.className = "chat-panel";
   panel.setAttribute("aria-label", "Packing assistant");
   panel.innerHTML = `
     <header class="chat-head">
-      <span class="chat-avatar">${icon("luggage")}</span>
+      <span class="chat-avatar">${chatIcon("luggage")}</span>
       <div>
         <strong>Packing assistant</strong>
         <small>Helps you choose the right gear</small>
       </div>
-      <button class="chat-close" type="button" aria-label="Close">${icon("x")}</button>
+      <button class="chat-close" type="button" aria-label="Close">${chatIcon("close")}</button>
     </header>
     <div class="chat-body" id="chat-body" aria-live="polite"></div>
     <form class="chat-input" id="chat-form">
       <input type="text" id="chat-text" placeholder="e.g. I need a charger" autocomplete="off" maxlength="120">
-      <button type="submit" aria-label="Send">${icon("arrow-right")}</button>
+      <button type="submit" aria-label="Send">${chatIcon("send")}</button>
     </form>`;
 
   document.body.append(launcher, panel);
@@ -219,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (trip) {
       botSay(`Hi! I see your <strong>${trip.days}-day trip to ${trip.city}</strong>.${weatherText()} What can I help you find?`, askNeed);
     } else {
-      botSay("Hi! I'm your packing assistant. Tell me what you need, or plan a trip above and I'll tailor my tips to it.", askNeed);
+      botSay("Hi! I'm your packing assistant. Tell me what you need, or plan a trip in the <a href=\"trip.html\">Trip Planner</a> and I'll tailor my tips to it.", askNeed);
     }
   }
 
@@ -248,9 +306,11 @@ document.addEventListener("DOMContentLoaded", () => {
   function findProducts() {
     const trip = getTrip();
 
-    // "Pick for my trip": the same scoring as the packing list (trip.js)
+    // "Pick for my trip": on trip.html the same scoring as the packing list (trip.js),
+    // on the other pages the simple rules above
     if (need === "trip" && trip) {
       const weather = loadData(KEYS.lastWeather, null);
+      if (typeof buildPackingList !== "function") return simpleTripPicks(trip, weather);
       const countryInfo = COUNTRY_INFO[trip.countryCode] || null;
       return buildPackingList(trip, weather, countryInfo).map((item) => ({ id: item.id, reason: item.reasons[0] }));
     }
@@ -310,7 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <small>${reason}</small>
           <span>${formatPrice(product.price)}</span>
         </div>
-        <button class="chat-add" type="button" data-id="${product.id}" aria-label="Add ${product.name} to cart">${icon("plus")}</button>
+        <button class="chat-add" type="button" data-id="${product.id}" aria-label="Add ${product.name} to cart">${chatIcon("plus")}</button>
       </div>`;
   }
 
@@ -322,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
         addToCart(button.dataset.id); // common.js: saves the cart and shows a toast
         updateCartBadge();
         button.classList.add("added");
-        button.innerHTML = icon("check");
+        button.innerHTML = chatIcon("check");
       });
     });
   }
