@@ -1,5 +1,5 @@
 // =========================================================
-// Trip Planner (main feature of RotaKit)
+// Trip Planner (main feature of Valiz)
 //
 // APIs used (all free, no API key needed):
 //  1. Open-Meteo Geocoding  -> city name to coordinates + country

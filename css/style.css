@@ -1,5 +1,5 @@
 /* =========================================================
-   RotaKit - Main stylesheet
+   Valiz - Main stylesheet
    1. Variables (light / dark theme)
    2. Base
    3. Header & navigation
@@ -2191,7 +2191,7 @@ body.dark .trip-hero .trip-form .form-control {
 
   /* Mobile menu: links hidden until the hamburger button is pressed */
   .menu-toggle {
-    display: block;
+    display: grid;
   }
 
   .nav-links {

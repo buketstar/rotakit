@@ -1,5 +1,5 @@
 /* =========================================================
-   RotaKit - "Apple style" design layer
+   Valiz - "Apple style" design layer
    Loaded AFTER style.css, so these rules win.
    Ideas taken from Apple's design language:
      - system font, big bold headlines with tight letter spacing
@@ -2531,22 +2531,175 @@ body.dark .gallery-stage {
 }
 
 /* =========================================================
-   Account link: on the right, next to the theme button
+   Header: logo on the left, page links in the middle,
+   dark mode button and account (Login or the user's name) on the right
    ========================================================= */
-.account-link {
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--text);
-  padding: 6px 14px;
+.nav-account {
+  display: inline-flex;
+  align-items: center;
+  max-width: 160px;
+  padding: 8px 16px;
   border-radius: 980px;
   background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
   white-space: nowrap;
-  transition: background 0.2s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.account-link:hover,
-.account-link.active {
-  background: var(--border);
+.nav-account:hover,
+.nav-account.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .nav-account {
+    max-width: 110px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Small suitcase in front of the Valiz name (inline SVG in every header and footer) */
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-mark {
+  margin-right: 7px;
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  transform: translateY(-1px);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover .logo-mark {
+  transform: translateY(-1px) rotate(-8deg);
+}
+
+/* =========================================================
+   Quieter product cards and SVG icons instead of emoji
+   ========================================================= */
+/* Category: a calm grey label instead of orange */
+.product-category,
+body.dark .product-category {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Price on the left, a small bag button on the right */
+.card-buy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.card-buy .stock {
+  display: block;
+  margin-top: 2px;
+}
+
+.card-add {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-add .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.card-add:hover,
+.card-add:focus-visible {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.card-add:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Wishlist heart: outline, filled red when saved */
+.wish-btn {
+  display: grid;
+  place-items: center;
+  color: #1d1d1f;
+}
+
+.wish-btn .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.wish-btn.on .icon {
+  fill: #ff3b30;
+  stroke: #ff3b30;
+}
+
+.quick-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quick-view-btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Header icons */
+#theme-toggle {
+  display: grid;
+  place-items: center;
+}
+
+/* The menu button keeps its own show/hide rule (only on small screens) */
+#menu-toggle {
+  place-items: center;
+}
+
+#theme-toggle .icon,
+#menu-toggle .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-account {
+  gap: 6px;
+}
+
+.nav-account .icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.filter-tag .icon {
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
 }
 
 /* Home hero form: frosted glass like the Trip Planner form.

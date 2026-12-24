@@ -42,9 +42,31 @@ function flagURL(countryCode, width = 80) {
 // How many photos each trip type has in images/about (city-1.jpg ... city-6.jpg)
 const PHOTOS_PER_TYPE = { city: 6, beach: 6, ski: 6, business: 5, nature: 5 };
 
-// Photo of the trip's first type. The city name picks the number,
-// so different cities get different photos (and a city always the same one).
+// Our own photo of a city (images/community). "london:business" is a
+// work trip to London; plain "london" is every other trip there.
+const CITY_PHOTOS = {
+  tokyo: "tokyo",
+  london: "london",
+  "london:business": "london-business",
+  paris: "paris",
+  amsterdam: "amsterdam",
+  bursa: "bursa",
+  bodrum: "bodrum",
+  interlaken: "interlaken",
+};
+
+function cityPhoto(types, city) {
+  const name = (city || "").trim().toLowerCase();
+  const file = CITY_PHOTOS[`${name}:${types[0]}`] || CITY_PHOTOS[name];
+  return file ? `images/community/${file}.jpg?v=3` : null;
+}
+
+// Photo of a trip: the city's own photo if we have one. Otherwise a photo
+// of the trip's first type; the city name picks the number, so different
+// cities get different photos (and a city always the same one).
 function tripPhoto(types, city) {
+  const ownPhoto = cityPhoto(types, city);
+  if (ownPhoto) return ownPhoto;
   const type = types[0] || "city";
   const letters = [...city].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
   return `images/about/${type}-${(letters % PHOTOS_PER_TYPE[type]) + 1}.jpg`;
@@ -69,9 +91,13 @@ function avatarHTML(name, color, photo) {
 
 // Photos a traveller added to a story. Only pictures made by resizePhoto
 // ("data:image/...") or our own images are shown, never links to other sites.
+// When the city has its own photo, our general travel photos (images/about)
+// are left out, so a Tokyo story never shows New York.
 function storyPhotos(story) {
   const photos = story.photos || [];
-  return photos.filter((src) => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("images/")));
+  const hasCityPhoto = cityPhoto(story.types || [], story.city) !== null;
+  return photos.filter((src) => typeof src === "string" &&
+    (src.startsWith("data:image/") || (src.startsWith("images/") && !(hasCityPhoto && src.startsWith("images/about/")))));
 }
 
 // Make a chosen photo smaller (max 900 px, JPEG) so it fits in

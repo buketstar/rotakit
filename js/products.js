@@ -1,5 +1,5 @@
 // =========================================================
-// Product catalogue (RotaKit's own product database)
+// Product catalogue (Valiz's own product database)
 //
 // Fields of a product:
 //   id          unique text id, also used in URLs and the cart
@@ -495,7 +495,7 @@ const PHOTO_FOCUS = {
 // Fill in the fields every product needs
 PRODUCTS.forEach((product, index) => {
   if (!product.image) product.image = `images/products/${product.id}.jpg`;
-  product.sku = `RK-${String(index + 1).padStart(4, "0")}`; // product code, e.g. RK-0001
+  product.sku = `VZ-${String(index + 1).padStart(4, "0")}`; // product code, e.g. VZ-0001
   const variant = VARIANTS[product.id] || {};
   const colorPhotos = COLOR_PHOTOS[product.id] || [];
   product.colors = (variant.colors || []).map(([name, hex], i) => ({

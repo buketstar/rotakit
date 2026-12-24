@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     tagBox.innerHTML = tags
-      .map((tag) => `<button class="filter-tag" data-key="${tag.key}">${tag.label} <span>✕</span></button>`)
+      .map((tag) => `<button class="filter-tag" data-key="${tag.key}">${tag.label} <span>${icon("x")}</span></button>`)
       .join("");
     if (tags.length > 1) tagBox.innerHTML += `<button class="link-btn" data-key="all">Clear all</button>`;
 

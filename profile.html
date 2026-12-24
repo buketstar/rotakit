@@ -3,16 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Profile | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261225f">
-  <link rel="stylesheet" href="css/apple.css?v=20261225f">
-  <link rel="stylesheet" href="css/profile.css?v=20261225f">
+  <!-- Fresh page check: GitHub Pages lets the browser keep a page for 10 minutes.
+       version.txt is never cached; if it names a newer version than this page,
+       the page reloads once. (Change both with the same ?v= value.) -->
+  <script>
+    const PAGE_VERSION = "v=20261225i";
+    fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
+      .then((response) => response.text())
+      .then((latest) => {
+        latest = latest.trim();
+        const key = "rk_reloaded_" + latest;
+        if (latest && latest !== PAGE_VERSION && !sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, "1");
+          location.reload();
+        }
+      })
+      .catch(() => {});
+  </script>
+  <title>My Profile | Valiz</title>
+  <link rel="stylesheet" href="css/style.css?v=20261225i">
+  <link rel="stylesheet" href="css/apple.css?v=20261225i">
+  <link rel="stylesheet" href="css/profile.css?v=20261225i">
 </head>
 <body>
 
   <header class="site-header">
     <nav class="container nav">
-      <a href="index.html" class="logo">Rota<span>Kit</span></a>
+      <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="6" width="16" height="14" rx="3.5" fill="#ff9f0a"/><path d="M9 9v8M15 9v8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="21.3" r="1.1" fill="currentColor"/><circle cx="16" cy="21.3" r="1.1" fill="currentColor"/></svg>Valiz<span>.</span></a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="shop.html">Shop</a></li>
@@ -22,9 +39,9 @@
         <li><a href="about.html">About Us</a></li>
       </ul>
       <div class="nav-actions">
-        <a href="login.html" id="account-link" class="account-link">Login</a>
-        <button class="icon-btn" id="theme-toggle" title="Dark / light mode">🌙</button>
-        <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">☰</button>
+        <button class="icon-btn" id="theme-toggle" title="Dark / light mode" aria-label="Dark / light mode"><span data-icon="moon"></span></button>
+        <a href="login.html" class="nav-account" id="account-link">Login</a>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu" aria-label="Menu"><span data-icon="menu"></span></button>
       </div>
     </nav>
   </header>
@@ -107,7 +124,7 @@
   <footer class="site-footer">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a href="index.html" class="logo">Rota<span>Kit</span></a>
+        <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="6" width="16" height="14" rx="3.5" fill="#ff9f0a"/><path d="M9 9v8M15 9v8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="21.3" r="1.1" fill="currentColor"/><circle cx="16" cy="21.3" r="1.1" fill="currentColor"/></svg>Valiz<span>.</span></a>
         <p>Travel gear picked for your trip: tell us where you go, we pack your suitcase.</p>
       </div>
       <nav class="footer-col" aria-label="Shop">
@@ -131,19 +148,19 @@
       </nav>
     </div>
     <div class="container footer-bottom">
-      <p>© <span id="year"></span> RotaKit - MIS326 Web Programming Final Project</p>
-      <p>Banner photos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a></p>
+      <p>© <span id="year"></span> Valiz - MIS326 Web Programming Final Project</p>
+      <p>Photos and videos: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a>, Pinterest</p>
     </div>
   </footer>
 
   <!-- globe.gl: 3D globe for the travel globe (https://globe.gl) -->
   <script src="https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
-  <script src="js/products.js?v=20261225f"></script>
-  <script src="js/common.js?v=20261225f"></script>
-  <script src="js/validation.js?v=20261225f"></script>
-  <script src="js/icons.js?v=20261225f"></script>
-  <script src="js/trips-data.js?v=20261225f"></script>
+  <script src="js/products.js?v=20261225i"></script>
+  <script src="js/icons.js?v=20261225i"></script>
+  <script src="js/common.js?v=20261225i"></script>
+  <script src="js/validation.js?v=20261225i"></script>
+  <script src="js/trips-data.js?v=20261225i"></script>
   <!-- type="module": profile.js imports Firebase to share stories -->
-  <script type="module" src="js/profile.js?v=20261225f"></script>
+  <script type="module" src="js/profile.js?v=20261225i"></script>
 </body>
 </html>

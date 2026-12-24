@@ -1,5 +1,5 @@
 /* =========================================================
-   RotaKit - Profile and Community pages
+   Valiz - Profile and Community pages
    Loaded after style.css and apple.css on profile.html and
    community.html. Uses the same colours, radius and shadows
    (CSS variables from apple.css), so dark mode works too.
@@ -2253,4 +2253,16 @@ body.dark .globe-city {
   .gear-row .segmented {
     grid-column: 1 / -1;
   }
+}
+
+/* City photos are cropped to 3:2 around their subject (images/community).
+   Taller photo boxes, so less of each photo is cut off. */
+.story-photo {
+  height: 240px;
+}
+
+/* Story window: the photo box has the same 3:2 shape as the photos */
+.detail-photo {
+  height: auto;
+  aspect-ratio: 3 / 2;
 }

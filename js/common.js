@@ -128,7 +128,7 @@ function toggleWishlist(productId) {
     showToast("Removed from wishlist");
   } else {
     list.push(productId);
-    showToast("Added to wishlist ❤️");
+    showToast("Added to your wishlist");
   }
   saveData(KEYS.wishlist, list);
   return list.includes(productId);
@@ -172,10 +172,11 @@ function calculateRatings(reviews) {
 }
 
 // Stars and text of a rating, e.g. "★★★★☆ 4.5 (2 reviews)"
-function ratingHTML(productId) {
+function ratingHTML(productId, emptyText = "") {
   const rating = getRating(productId);
+  // No reviews: nothing on product cards, a short text where data-empty asks for it
   if (rating.count === 0) {
-    return `<span class="stars">${renderStars(0)} <small class="muted">No reviews yet</small></span>`;
+    return emptyText ? `<small class="muted">${emptyText}</small>` : "";
   }
   const countText = rating.count === 1 ? "1 review" : `${rating.count} reviews`;
   return `<span class="stars">${renderStars(rating.average)}
@@ -185,7 +186,7 @@ function ratingHTML(productId) {
 // Redraw every rating on the page (cards and product detail)
 function updateRatings() {
   document.querySelectorAll("[data-rating]").forEach((box) => {
-    box.innerHTML = ratingHTML(box.dataset.rating);
+    box.innerHTML = ratingHTML(box.dataset.rating, box.dataset.empty);
   });
   // Tell the page that the ratings changed (shop.js sorts again)
   document.dispatchEvent(new Event("ratingsloaded"));
@@ -212,11 +213,11 @@ function priceHTML(product) {
     <del class="old-price">${formatPrice(product.oldPrice)}</del></span>`;
 }
 
-// Small stock text under the price
+// Small stock text under the price: only when stock is low or gone
 function stockHTML(product) {
   if (product.stock === 0) return `<span class="stock out">Sold out</span>`;
   if (product.stock <= 10) return `<span class="stock low">Only ${product.stock} left</span>`;
-  return `<span class="stock">In stock</span>`;
+  return "";
 }
 
 // HTML of one product card (used on home, shop and detail pages)
@@ -226,14 +227,13 @@ function productCardHTML(product) {
   return `
     <article class="product-card">
       ${discount ? `<span class="sale-badge">-${discount}%</span>` : ""}
-      <button class="wish-btn" data-wish="${product.id}" title="Wishlist">
-        ${inWishlist ? "❤️" : "🤍"}
-      </button>
+      <button class="wish-btn ${inWishlist ? "on" : ""}" data-wish="${product.id}"
+        title="Wishlist" aria-label="Wishlist">${icon("heart")}</button>
       <div class="card-media">
         <a href="product-detail.html?id=${product.id}">
           ${productImageHTML(product)}
         </a>
-        <button class="quick-view-btn" data-quick="${product.id}">👁 Quick View</button>
+        <button class="quick-view-btn" data-quick="${product.id}">${icon("eye")} Quick view</button>
       </div>
       <div class="product-body">
         <span class="product-category">${product.category}</span>
@@ -242,10 +242,13 @@ function productCardHTML(product) {
         </a>
         ${swatchDotsHTML(product)}
         <div data-rating="${product.id}">${ratingHTML(product.id)}</div>
-        ${priceHTML(product)}
-        ${stockHTML(product)}
-        <button class="btn btn-primary" data-add="${product.id}" ${product.stock === 0 ? "disabled" : ""}>
-          ${product.sizes.length > 0 ? "Choose Size" : "Add to Cart"}</button>
+        <div class="card-buy">
+          <div>${priceHTML(product)}${stockHTML(product)}</div>
+          <!-- Small bag button; clothes open Quick View to choose a size -->
+          <button class="card-add" data-add="${product.id}" ${product.stock === 0 ? "disabled" : ""}
+            title="${product.sizes.length > 0 ? "Choose size" : "Add to cart"}"
+            aria-label="${product.sizes.length > 0 ? "Choose size" : "Add to cart"}">${icon("shopping-bag")}</button>
+        </div>
       </div>
     </article>`;
 }
@@ -286,7 +289,7 @@ function enableGridButtons(container) {
     }
     if (wishBtn) {
       const added = toggleWishlist(wishBtn.dataset.wish);
-      wishBtn.textContent = added ? "❤️" : "🤍";
+      wishBtn.classList.toggle("on", added);
     }
     if (quickBtn) {
       openQuickView(quickBtn.dataset.quick);
@@ -519,10 +522,14 @@ function setupNavbar() {
   const accountLink = document.getElementById("account-link");
   const user = getCurrentUser();
   if (accountLink && user) {
-    accountLink.textContent = "👤 " + user.name.split(" ")[0];
+    accountLink.innerHTML = icon("user");
+    const firstName = document.createElement("span");
+    firstName.textContent = user.name.split(" ")[0];
+    accountLink.appendChild(firstName);
     accountLink.href = "profile.html"; // logged in: the link opens the profile
     if (page === "profile.html") accountLink.classList.add("active");
   }
+  if (accountLink && !user && page === "login.html") accountLink.classList.add("active");
 
   // 3. Mobile menu (hamburger button)
   const toggle = document.getElementById("menu-toggle");
@@ -537,11 +544,11 @@ function setupNavbar() {
     document.body.classList.add("dark");
   }
   if (themeBtn) {
-    themeBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    themeBtn.innerHTML = icon(document.body.classList.contains("dark") ? "sun" : "moon");
     themeBtn.addEventListener("click", () => {
       const isDark = document.body.classList.toggle("dark");
       saveData(KEYS.theme, isDark ? "dark" : "light");
-      themeBtn.textContent = isDark ? "☀️" : "🌙";
+      themeBtn.innerHTML = icon(isDark ? "sun" : "moon");
     });
   }
 

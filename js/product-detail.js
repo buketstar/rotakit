@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  document.title = `${product.name} | RotaKit`;
+  document.title = `${product.name} | Valiz`;
   document.getElementById("crumb").textContent = product.name;
 
   let quantity = 1;
@@ -27,8 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <h1>${product.name}</h1>
       <div class="detail-meta">
         <!-- Average of the customer reviews (updated by reviews.js) -->
-        <a href="#reviews" class="rating-link" data-rating="${product.id}">${ratingHTML(product.id)}</a>
-        <span class="muted">· Brand: <strong>RotaKit</strong> · SKU: ${product.sku}</span>
+        <a href="#reviews" class="rating-link" data-rating="${product.id}" data-empty="No reviews yet">${ratingHTML(product.id, "No reviews yet")}</a>
+        <span class="muted">· Brand: <strong>Valiz</strong> · SKU: ${product.sku}</span>
       </div>
       <div class="detail-price">${priceHTML(product)}
         ${getDiscount(product) ? `<span class="sale-badge" style="position:static">-${getDiscount(product)}%</span>` : ""}
@@ -144,18 +144,6 @@ document.addEventListener("DOMContentLoaded", () => {
   enableGridButtons(relatedGrid);
 });
 
-// Small line icons (SVG) for the detail page
-function icon(name) {
-  const paths = {
-    truck: '<path d="M3 6h11v9H3z"/><path d="M14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-    box: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
-    return: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/>',
-    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
-    heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
-  };
-  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
-}
-
 // Delivery date = today + 2 business days (Saturday and Sunday are skipped)
 function deliveryDate() {
   const date = new Date();
@@ -171,7 +159,7 @@ function deliveryDate() {
 function specsTableHTML(product) {
   const rows = [
     ["Product code", product.sku],
-    ["Brand", "RotaKit"],
+    ["Brand", "Valiz"],
     ["Category", product.category],
   ];
   if (product.colors.length) rows.push(["Colours", product.colors.map((c) => c.name).join(", ")]);
