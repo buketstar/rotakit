@@ -2314,7 +2314,7 @@ body.dark .gallery-stage {
   display: flex;
   gap: 16px;
   width: max-content;
-  animation: about-slide 110s linear infinite;
+  animation: about-slide 70s linear infinite;
 }
 
 /* Stop when the mouse is on a photo, so it can be looked at */
