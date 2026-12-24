@@ -8,7 +8,7 @@
        version.txt is never cached; if it names a newer version than this page,
        the page reloads once. (Change both with the same ?v= value.) -->
   <script>
-    const PAGE_VERSION = "v=20261225m";
+    const PAGE_VERSION = "v=20261225n";
     fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
       .then((response) => response.text())
       .then((latest) => {
@@ -22,9 +22,9 @@
       .catch(() => {});
   </script>
   <title>Valiz | Travel gear for the trip you are taking</title>
-  <link rel="stylesheet" href="css/style.css?v=20261225m">
-  <link rel="stylesheet" href="css/apple.css?v=20261225m">
-  <link rel="stylesheet" href="css/chatbot.css?v=20261225m">
+  <link rel="stylesheet" href="css/style.css?v=20261225n">
+  <link rel="stylesheet" href="css/apple.css?v=20261225n">
+  <link rel="stylesheet" href="css/chatbot.css?v=20261225n">
 </head>
 <body>
 
@@ -268,14 +268,14 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261225m"></script>
-  <script src="js/icons.js?v=20261225m"></script>
-  <script src="js/common.js?v=20261225m"></script>
-  <script src="js/country-data.js?v=20261225m"></script>
-  <script src="js/chatbot.js?v=20261225m"></script>
-  <script src="js/slider.js?v=20261225m"></script>
-  <script src="js/home.js?v=20261225m"></script>
+  <script src="js/products.js?v=20261225n"></script>
+  <script src="js/icons.js?v=20261225n"></script>
+  <script src="js/common.js?v=20261225n"></script>
+  <script src="js/country-data.js?v=20261225n"></script>
+  <script src="js/chatbot.js?v=20261225n"></script>
+  <script src="js/slider.js?v=20261225n"></script>
+  <script src="js/home.js?v=20261225n"></script>
   <!-- type="module" lets us import Firebase from its CDN; async: the page does not wait for it -->
-  <script type="module" async src="js/ratings.js?v=20261225m"></script>
+  <script type="module" async src="js/ratings.js?v=20261225n"></script>
 </body>
 </html>

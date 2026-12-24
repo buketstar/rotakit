@@ -7,7 +7,7 @@
        version.txt is never cached; if it names a newer version than this page,
        the page reloads once. (Change both with the same ?v= value.) -->
   <script>
-    const PAGE_VERSION = "v=20261225m";
+    const PAGE_VERSION = "v=20261225n";
     fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
       .then((response) => response.text())
       .then((latest) => {
@@ -21,9 +21,9 @@
       .catch(() => {});
   </script>
   <title>My Profile | Valiz</title>
-  <link rel="stylesheet" href="css/style.css?v=20261225m">
-  <link rel="stylesheet" href="css/apple.css?v=20261225m">
-  <link rel="stylesheet" href="css/profile.css?v=20261225m">
+  <link rel="stylesheet" href="css/style.css?v=20261225n">
+  <link rel="stylesheet" href="css/apple.css?v=20261225n">
+  <link rel="stylesheet" href="css/profile.css?v=20261225n">
 </head>
 <body>
 
@@ -156,12 +156,12 @@
 
   <!-- globe.gl: 3D globe for the travel globe (https://globe.gl) -->
   <script src="https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
-  <script src="js/products.js?v=20261225m"></script>
-  <script src="js/icons.js?v=20261225m"></script>
-  <script src="js/common.js?v=20261225m"></script>
-  <script src="js/validation.js?v=20261225m"></script>
-  <script src="js/trips-data.js?v=20261225m"></script>
+  <script src="js/products.js?v=20261225n"></script>
+  <script src="js/icons.js?v=20261225n"></script>
+  <script src="js/common.js?v=20261225n"></script>
+  <script src="js/validation.js?v=20261225n"></script>
+  <script src="js/trips-data.js?v=20261225n"></script>
   <!-- type="module": profile.js imports Firebase to share stories -->
-  <script type="module" src="js/profile.js?v=20261225m"></script>
+  <script type="module" src="js/profile.js?v=20261225n"></script>
 </body>
 </html>

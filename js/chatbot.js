@@ -66,7 +66,7 @@ const NEEDS = {
 };
 
 // Buttons shown at the start; the others are under "More…"
-const MAIN_NEEDS = ["rain", "sun", "power", "flight", "bags", "safety"];
+const MAIN_NEEDS = ["rain", "sun", "power", "flight"];
 
 // Budget buttons
 // max: the highest price of ONE product; total: the price of the whole set
@@ -95,21 +95,11 @@ const ESSENTIALS = ["power-bank", "universal-adapter", "packing-cubes", "passpor
 // so it continues on the next page
 const CHAT_KEY = "rk_chat";
 
-// ---------- Icons of the chat (Lucide line icons) ----------
-// The chat keeps its own icons, so it works on every page
-// (product-detail.js has its own icon() function)
-const CHAT_ICONS = {
-  message: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
-  luggage: '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>',
-  close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
-  check: '<path d="M20 6 9 17l-5-5"/>',
-  restart: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
-};
-
+// ---------- Icons of the chat ----------
+// The chat uses the shared icon set of js/icons.js
+const CHAT_ICON_NAMES = { close: "x", restart: "rotate-ccw" };
 function chatIcon(name) {
-  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CHAT_ICONS[name]}</svg>`;
+  return icon(CHAT_ICON_NAMES[name] || name);
 }
 
 // ---------- "Pick for my trip" on pages without the Trip Planner ----------
@@ -244,7 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollDown();
 
     // New page: say something about it, or offer the buttons again
-    if (pageProduct) botSay(`Now you're looking at the <strong>${pageProduct.name}</strong>. Anything about it?`, productChips);
+    if (pageProduct) botSay(`This is the <strong>${pageProduct.name}</strong>. Anything about it?`, productChips);
     else askNeed();
   }
 
@@ -331,11 +321,11 @@ document.addEventListener("DOMContentLoaded", () => {
   function greet() {
     const trip = getTrip();
     if (pageProduct) {
-      botSay(`Hi! Looking at the <strong>${pageProduct.name}</strong>? I can show what goes with it or list its key features.`, productChips);
+      botSay(`This is the <strong>${pageProduct.name}</strong>. I can show what goes with it or list its key features.`, productChips);
     } else if (trip) {
-      botSay(`Hi! I see your <strong>${trip.days}-day trip to ${trip.city}</strong>.${weatherText()} What can I help you find?`, askNeed);
+      botSay(`Your <strong>${trip.days}-day trip to ${trip.city}</strong> is saved.${weatherText()} What do you need?`, askNeed);
     } else {
-      botSay("Hi! I'm your packing assistant. Tell me what you need, or plan a trip in the <a href=\"trip.html\">Trip Planner</a> and I'll tailor my tips to it.", askNeed);
+      botSay("What do you need for your trip? If you plan it in the <a href=\"trip.html\">Trip Planner</a>, I can pick gear for that trip.", askNeed);
     }
   }
 
@@ -352,7 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // The needs that are not on the first buttons (ski, hiking, business, kids)
   function askMore() {
     const others = Object.keys(NEEDS).filter((key) => !MAIN_NEEDS.includes(key));
-    botSay("Here are some more:", () => {
+    botSay("More topics:", () => {
       const options = others.map((key) => ({ label: NEEDS[key].label, onPick: () => chooseNeed(key) }));
       options.push({ label: "Back", onPick: askAgain });
       showChips(options);
@@ -361,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function chooseNeed(key) {
     need = key;
-    const text = key === "trip" ? "Sure, I'll check your trip." : `${NEEDS[key].label}, good choice.`;
+    const text = key === "trip" ? "Your trip, then." : `${NEEDS[key].label}.`;
     botSay(`${text} What is your budget?`, () => {
       showChips(BUDGETS.map((option) => ({
         label: option.label,
@@ -446,7 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const picks = setTotal ? buildSet(list, setTotal) : list.filter((pick) => getProductById(pick.id).price <= budget).slice(0, 3);
 
     if (picks.length === 0) {
-      const why = list.length === 0 ? "You already have everything I'd suggest here in your cart!" : "I couldn't find anything in that budget.";
+      const why = list.length === 0 ? "Your cart already has everything I would suggest here." : "I couldn't find anything in that budget.";
       botSay(`${why} Want to try something else?`, () => {
         showChips([
           { label: "Any budget", onPick: () => chooseBudget(Infinity) },
@@ -564,7 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTotal = null; // the next buttons are for single items again
 
     if (missing.length === 0) {
-      botSay("Your cart looks complete. Have a great trip!", askNeed);
+      botSay("Your cart has the basics covered.", askNeed);
       return;
     }
     const where = trip ? ` for ${trip.city}` : "";

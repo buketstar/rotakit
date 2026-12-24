@@ -367,7 +367,7 @@ function buildPackingList(trip, weather, countryInfo) {
 
   // ---------- 6. Travelling with children ----------
   if (hasChildren) {
-    suggest("kids-activity-kit", 3, "Keep children busy on the journey");
+    suggest("kids-activity-kit", 3, "Keeps children busy on the way");
     if (isAbroad) suggest("kids-headphones", 3, "Cartoons on the plane, safe volume");
     if (types.includes("city") || types.includes("beach")) suggest("travel-stroller", 2, "Long walking days with a child");
     suggest("first-aid", 1, "Travelling with children");

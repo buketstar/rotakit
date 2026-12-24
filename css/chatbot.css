@@ -47,7 +47,8 @@
   bottom: 24px;
   z-index: 150;
   width: 370px;
-  height: min(560px, calc(100vh - 110px));
+  height: auto; /* grows with the conversation */
+  max-height: min(560px, calc(100vh - 110px));
   display: flex;
   flex-direction: column;
   border-radius: 22px;
@@ -123,7 +124,8 @@ body.dark .chat-panel {
 
 /* ---------- Messages ---------- */
 .chat-body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding: 16px;
   display: flex;
@@ -342,6 +344,7 @@ body.chat-open .toast {
     left: 8px;
     bottom: 8px;
     width: auto;
-    height: calc(100vh - 80px);
+    height: auto;
+    max-height: calc(100vh - 80px);
   }
 }
