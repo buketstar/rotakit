@@ -2415,3 +2415,112 @@ body.dark .gallery-stage {
     overflow-x: auto;
   }
 }
+
+/* =========================================================
+   Home: "Where to next?" as five tall video cards.
+   The card under the mouse grows a little and its video plays.
+   ========================================================= */
+.trip-reels {
+  display: flex;
+  gap: 14px;
+  height: 500px;
+}
+
+.trip-reel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #1d1d1f;
+  color: #fff;
+  box-shadow: var(--shadow);
+  transition: flex-grow 0.5s ease;
+}
+
+.trip-reel:hover,
+.trip-reel:focus-visible {
+  flex-grow: 1.7;
+}
+
+.trip-reel video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark fade at the bottom so the white text is easy to read */
+.trip-reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 45%, transparent 70%);
+}
+
+.trip-reel-text {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1;
+}
+
+.trip-reel-text h3 {
+  font-size: 1.35rem;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.trip-reel-text p {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 12px;
+}
+
+.trip-reel-text span {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d1d1f;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.trip-reel:hover .trip-reel-text span {
+  background: var(--orange);
+  color: #fff;
+}
+
+/* Tablet and phone: cards in a row that scrolls sideways */
+@media (max-width: 900px) {
+  .trip-reels {
+    height: 440px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+  }
+  .trip-reel {
+    flex: 0 0 62%;
+    scroll-snap-align: start;
+  }
+  .trip-reel:hover {
+    flex-grow: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .trip-reel {
+    flex-basis: 78%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-reel {
+    transition: none;
+  }
+}

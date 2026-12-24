@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="RotaKit - travel gear shop that packs your suitcase for you.">
   <title>RotaKit | Smart Travel Gear</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224v">
-  <link rel="stylesheet" href="css/apple.css?v=20261224v">
+  <link rel="stylesheet" href="css/style.css?v=20261224w">
+  <link rel="stylesheet" href="css/apple.css?v=20261224w">
 </head>
 <body>
 
@@ -112,26 +112,47 @@
       <div class="container">
         <h2 class="section-title">Where to next?</h2>
         <p class="section-subtitle">Pick a trip type and we prepare the right packing list.</p>
-        <div class="trip-cards">
-          <a class="trip-card big" href="trip.html?type=city">
-            <img src="images/banners/city.jpg" alt="Friends walking in a city" loading="lazy">
-            <div class="trip-card-text"><h3>City break</h3><span>Plan a city trip →</span></div>
+        <!-- Five tall video cards: the video plays when the mouse is on the card (home.js) -->
+        <div class="trip-reels">
+          <a class="trip-reel" href="trip.html?type=city">
+            <video muted loop playsinline preload="none" poster="images/trip/city-video-poster.jpg?v=5" src="images/trip/city-video.mp4?v=5"></video>
+            <div class="trip-reel-text">
+              <h3>City break</h3>
+              <p>Rain jackets, comfy shoes and a power bank for long days out.</p>
+              <span>Plan this trip →</span>
+            </div>
           </a>
-          <a class="trip-card" href="trip.html?type=beach">
-            <img src="images/banners/beach.jpg" alt="Relaxing on a beach" loading="lazy">
-            <div class="trip-card-text"><h3>Beach</h3><span>Plan a beach trip →</span></div>
+          <a class="trip-reel" href="trip.html?type=beach">
+            <video muted loop playsinline preload="none" poster="images/trip/beach-video-poster.jpg?v=6" src="images/trip/beach-video.mp4?v=6"></video>
+            <div class="trip-reel-text">
+              <h3>Beach</h3>
+              <p>Quick-dry towels, SPF 50+ and waterproof phone pouches.</p>
+              <span>Plan this trip →</span>
+            </div>
           </a>
-          <a class="trip-card" href="trip.html?type=ski">
-            <img src="images/banners/ski.jpg" alt="Skier on a snowy slope" loading="lazy">
-            <div class="trip-card-text"><h3>Ski / Winter</h3><span>Plan a ski trip →</span></div>
+          <a class="trip-reel" href="trip.html?type=ski">
+            <video muted loop playsinline preload="none" poster="images/trip/ski-video-poster.jpg?v=5" src="images/trip/ski-video.mp4?v=5"></video>
+            <div class="trip-reel-text">
+              <h3>Ski / Winter</h3>
+              <p>Goggles, merino layers and gloves for cold mountain days.</p>
+              <span>Plan this trip →</span>
+            </div>
           </a>
-          <a class="trip-card" href="trip.html?type=business">
-            <img src="images/banners/business.jpg" alt="Suits on hangers" loading="lazy">
-            <div class="trip-card-text"><h3>Business</h3><span>Plan a work trip →</span></div>
+          <a class="trip-reel" href="trip.html?type=business">
+            <video muted loop playsinline preload="none" poster="images/trip/business-video-poster.jpg?v=7" src="images/trip/business-video.mp4?v=7"></video>
+            <div class="trip-reel-text">
+              <h3>Business</h3>
+              <p>Wrinkle-free bags, adapters and chargers for work trips.</p>
+              <span>Plan this trip →</span>
+            </div>
           </a>
-          <a class="trip-card" href="trip.html?type=nature">
-            <img src="images/banners/hiking.jpg" alt="Hikers resting on a mountain" loading="lazy">
-            <div class="trip-card-text"><h3>Nature &amp; Hiking</h3><span>Plan a hiking trip →</span></div>
+          <a class="trip-reel" href="trip.html?type=nature">
+            <video muted loop playsinline preload="none" poster="images/trip/nature-video-poster.jpg?v=6" src="images/trip/nature-video.mp4?v=6"></video>
+            <div class="trip-reel-text">
+              <h3>Nature &amp; Hiking</h3>
+              <p>Boots, headlamps and light gear for the trail.</p>
+              <span>Plan this trip →</span>
+            </div>
           </a>
         </div>
       </div>
@@ -225,11 +246,11 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224v"></script>
-  <script src="js/common.js?v=20261224v"></script>
-  <script src="js/slider.js?v=20261224v"></script>
-  <script src="js/home.js?v=20261224v"></script>
+  <script src="js/products.js?v=20261224w"></script>
+  <script src="js/common.js?v=20261224w"></script>
+  <script src="js/slider.js?v=20261224w"></script>
+  <script src="js/home.js?v=20261224w"></script>
   <!-- type="module" lets us import Firebase from its CDN; async: the page does not wait for it -->
-  <script type="module" async src="js/ratings.js?v=20261224v"></script>
+  <script type="module" async src="js/ratings.js?v=20261224w"></script>
 </body>
 </html>
