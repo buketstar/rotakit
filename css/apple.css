@@ -2524,3 +2524,8 @@ body.dark .gallery-stage {
     transition: none;
   }
 }
+
+/* Shorter video cards, so the page feels calmer */
+.trip-reels {
+  height: 400px;
+}
