@@ -708,6 +708,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Remember the trip for the home page and for "My trips" in the profile
       saveData(KEYS.lastTrip, trip);
+      saveData(KEYS.lastWeather, weather); // the chatbot uses it for its tips
       rememberTrip(trip);
     } catch (error) {
       result.innerHTML = `<p class="form-message error" style="margin-top:20px">Something went wrong. Check your internet connection and try again.</p>`;

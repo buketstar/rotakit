@@ -14,6 +14,7 @@ const KEYS = {
   wishlist: "rk_wishlist",
   theme: "rk_theme",
   lastTrip: "rk_lastTrip",
+  lastWeather: "rk_lastWeather", // forecast of the last trip (chatbot.js)
   trips: "rk_trips", // profile: my trips and stories (trips-data.js)
   orders: "rk_orders",
   profiles: "rk_profiles",

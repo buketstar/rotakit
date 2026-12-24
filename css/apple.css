@@ -2529,3 +2529,61 @@ body.dark .gallery-stage {
 .trip-reels {
   height: 400px;
 }
+
+/* =========================================================
+   Account link: on the right, next to the theme button
+   ========================================================= */
+.account-link {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 980px;
+  background: var(--surface-2);
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.account-link:hover,
+.account-link.active {
+  background: var(--border);
+}
+
+/* Home hero form: frosted glass like the Trip Planner form.
+   Only on wide screens: on phones the form sits under the photo */
+@media (min-width: 901px) {
+  .hero-form-wrap .hero-card {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-card h3,
+  .hero-label,
+  .hero-note {
+    color: #fff;
+  }
+
+  .hero-note {
+    opacity: 0.85;
+  }
+
+  /* Inputs stay almost solid, so what you type is easy to read */
+  .hero-card .form-control {
+    background: rgba(255, 255, 255, 0.92);
+    color: #1d1d1f;
+  }
+
+  body.dark .hero-card .form-control {
+    background: rgba(28, 28, 30, 0.85);
+    color: #f5f5f7;
+  }
+
+  .hero-card .greeting {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+}
