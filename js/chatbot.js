@@ -79,12 +79,22 @@ const NEEDS = {
 // Buttons shown at the start (the other needs can be typed)
 const MAIN_NEEDS = ["rain", "sun", "power", "flight", "bags", "safety"];
 
-// Budget buttons: the highest price of ONE product
+// Budget buttons
+// max: the highest price of ONE product; total: the price of the whole set
 const BUDGETS = [
-  { label: "Under ₺500", max: 500 },
-  { label: "₺500 – ₺1.500", max: 1500 },
+  { label: "Under ₺500 each", max: 500 },
+  { label: "Under ₺1.500 each", max: 1500 },
   { label: "Any budget", max: Infinity },
+  { label: "A set for ₺1.000", total: 1000 },
+  { label: "A set for ₺2.500", total: 2500 },
 ];
+
+// "What did I forget?" without a planned trip: things most travellers take
+const ESSENTIALS = ["power-bank", "universal-adapter", "packing-cubes", "passport-wallet", "toiletry-bag"];
+
+// The conversation is kept while the tab is open (sessionStorage),
+// so it continues on the next page
+const CHAT_KEY = "rk_chat";
 
 // ---------- Icons of the chat (Lucide line icons) ----------
 // The chat keeps its own icons, so it works on every page
@@ -96,6 +106,7 @@ const CHAT_ICONS = {
   send: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
+  restart: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 };
 
 function chatIcon(name) {
@@ -162,11 +173,12 @@ document.addEventListener("DOMContentLoaded", () => {
         <strong>Packing assistant</strong>
         <small>Helps you choose the right gear</small>
       </div>
-      <button class="chat-close" type="button" aria-label="Close">${chatIcon("close")}</button>
+      <button class="chat-close chat-restart" type="button" aria-label="Start over" title="Start over">${chatIcon("restart")}</button>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Close">${chatIcon("close")}</button>
     </header>
     <div class="chat-body" id="chat-body" aria-live="polite"></div>
     <form class="chat-input" id="chat-form">
-      <input type="text" id="chat-text" placeholder="e.g. I need a charger" autocomplete="off" maxlength="120">
+      <input type="text" id="chat-text" placeholder="e.g. I have ₺1000 for my trip" autocomplete="off" maxlength="120">
       <button type="submit" aria-label="Send">${chatIcon("send")}</button>
     </form>`;
 
@@ -178,10 +190,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let started = false; // the greeting is written only once
   let need = null; // chosen need (key of NEEDS) or "trip"
-  let budget = Infinity; // chosen budget
+  let budget = Infinity; // highest price of one product
+  let setTotal = null; // price of the whole set, or null
 
-  // ---------- Open / close ----------
-  launcher.addEventListener("click", () => {
+  // On a product page the bot talks about that product
+  const pageId = new URLSearchParams(window.location.search).get("id");
+  const pageProduct = window.location.pathname.endsWith("product-detail.html") && pageId ? getProductById(pageId) : null;
+
+  // ---------- Open / close / start over ----------
+  function openChat() {
     panel.classList.add("open");
     launcher.classList.add("hidden");
     document.body.classList.add("chat-open");
@@ -189,14 +206,58 @@ document.addEventListener("DOMContentLoaded", () => {
       started = true;
       greet();
     }
+    saveChat();
+  }
+
+  launcher.addEventListener("click", () => {
+    openChat();
     textInput.focus();
   });
 
-  panel.querySelector(".chat-close").addEventListener("click", () => {
+  panel.querySelector("#chat-close").addEventListener("click", () => {
     panel.classList.remove("open");
     launcher.classList.remove("hidden");
     document.body.classList.remove("chat-open");
+    saveChat();
   });
+
+  panel.querySelector(".chat-restart").addEventListener("click", () => {
+    body.innerHTML = "";
+    need = null;
+    budget = Infinity;
+    setTotal = null;
+    greet();
+  });
+
+  // ---------- Keeping the conversation between pages ----------
+  // We save the messages as HTML. Buttons lose their click events,
+  // so after loading we connect them again (enableAddButtons).
+  function saveChat() {
+    const copy = body.cloneNode(true);
+    copy.querySelectorAll(".chat-chips, .typing").forEach((element) => element.remove());
+    sessionStorage.setItem(CHAT_KEY, JSON.stringify({ html: copy.innerHTML, open: panel.classList.contains("open") }));
+  }
+
+  function restoreChat() {
+    const saved = JSON.parse(sessionStorage.getItem(CHAT_KEY) || "null");
+    if (!saved || !saved.html) return;
+
+    body.innerHTML = saved.html;
+    body.querySelectorAll(".ready").forEach((button) => button.classList.remove("ready"));
+    enableAddButtons();
+    started = true;
+
+    if (saved.open) {
+      panel.classList.add("open");
+      launcher.classList.add("hidden");
+      document.body.classList.add("chat-open");
+    }
+    scrollDown();
+
+    // New page: say something about it, or offer the buttons again
+    if (pageProduct) botSay(`Now you're looking at the <strong>${pageProduct.name}</strong>. Anything about it?`, productChips);
+    else askNeed();
+  }
 
   // ---------- Writing messages ----------
   function scrollDown() {
@@ -218,6 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
       msg.innerHTML = html;
       body.appendChild(msg);
       if (then) then();
+      saveChat();
       scrollDown();
     }, 450);
   }
@@ -228,6 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
     msg.className = "chat-msg user";
     msg.textContent = text;
     body.appendChild(msg);
+    saveChat();
     scrollDown();
   }
 
@@ -251,9 +314,13 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollDown();
   }
 
-  // ---------- The planned trip (from trip.js) ----------
+  // ---------- The planned trip (from trip.js) and the cart ----------
   function getTrip() {
     return loadData(KEYS.lastTrip, null);
+  }
+
+  function cartIds() {
+    return getCart().map((item) => item.id);
   }
 
   // One short sentence about the forecast, e.g. "rain is likely on 2 days"
@@ -274,7 +341,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------- Conversation steps ----------
   function greet() {
     const trip = getTrip();
-    if (trip) {
+    if (pageProduct) {
+      botSay(`Hi! Looking at the <strong>${pageProduct.name}</strong>? I can show what goes with it or answer questions about it.`, productChips);
+    } else if (trip) {
       botSay(`Hi! I see your <strong>${trip.days}-day trip to ${trip.city}</strong>.${weatherText()} What can I help you find?`, askNeed);
     } else {
       botSay("Hi! I'm your packing assistant. Tell me what you need, or plan a trip in the <a href=\"trip.html\">Trip Planner</a> and I'll tailor my tips to it.", askNeed);
@@ -285,35 +354,48 @@ document.addEventListener("DOMContentLoaded", () => {
     const options = MAIN_NEEDS.map((key) => ({ label: NEEDS[key].label, onPick: () => chooseNeed(key) }));
     // With a planned trip, the first button picks gear for that trip
     if (getTrip()) options.unshift({ label: "Pick for my trip", onPick: () => chooseNeed("trip") });
+    if (getCart().length > 0) options.push({ label: "What did I forget?", onPick: checkMissing });
     showChips(options);
   }
 
   function chooseNeed(key) {
     need = key;
     const text = key === "trip" ? "Sure, I'll check your trip." : `${NEEDS[key].label}, good choice.`;
-    botSay(`${text} What is your budget for one item?`, () => {
-      showChips(BUDGETS.map((option) => ({ label: option.label, onPick: () => chooseBudget(option.max) })));
+    botSay(`${text} What is your budget?`, () => {
+      showChips(BUDGETS.map((option) => ({
+        label: option.label,
+        onPick: () => (option.total ? chooseSet(option.total) : chooseBudget(option.max)),
+      })));
     });
   }
 
   function chooseBudget(max) {
     budget = max;
+    setTotal = null;
+    showProducts();
+  }
+
+  function chooseSet(total) {
+    setTotal = total;
+    budget = Infinity;
     showProducts();
   }
 
   // ---------- Choosing the products ----------
-  // Returns [{ id, reason }], best first
+  // The gear for the planned trip, best first: [{ id, reason }]
+  function tripPicks() {
+    const trip = getTrip();
+    const weather = loadData(KEYS.lastWeather, null);
+    // trip.html: the same scoring as the packing list (trip.js); other pages: simple rules
+    if (typeof buildPackingList !== "function") return simpleTripPicks(trip, weather);
+    const countryInfo = COUNTRY_INFO[trip.countryCode] || null;
+    return buildPackingList(trip, weather, countryInfo).map((item) => ({ id: item.id, reason: item.reasons[0] }));
+  }
+
+  // All products for the chosen need, best first: [{ id, reason }]
   function findProducts() {
     const trip = getTrip();
-
-    // "Pick for my trip": on trip.html the same scoring as the packing list (trip.js),
-    // on the other pages the simple rules above
-    if (need === "trip" && trip) {
-      const weather = loadData(KEYS.lastWeather, null);
-      if (typeof buildPackingList !== "function") return simpleTripPicks(trip, weather);
-      const countryInfo = COUNTRY_INFO[trip.countryCode] || null;
-      return buildPackingList(trip, weather, countryInfo).map((item) => ({ id: item.id, reason: item.reasons[0] }));
-    }
+    if (need === "trip" && trip) return tripPicks();
 
     let ids = NEEDS[need].ids.slice();
 
@@ -332,16 +414,39 @@ document.addEventListener("DOMContentLoaded", () => {
     return ids.map((id) => ({ id: id, reason: NEEDS[need].reason }));
   }
 
+  // Remove products that are sold out, already in the cart or listed twice
+  function cleanList(picks) {
+    const inCart = cartIds();
+    const seen = [];
+    return picks.filter((pick) => {
+      const product = getProductById(pick.id);
+      if (!product || product.stock === 0 || inCart.includes(pick.id) || seen.includes(pick.id)) return false;
+      seen.push(pick.id);
+      return true;
+    });
+  }
+
+  // A set: take the best products one by one while the total still fits
+  function buildSet(picks, total) {
+    const chosen = [];
+    let sum = 0;
+    picks.forEach((pick) => {
+      const price = getProductById(pick.id).price;
+      if (chosen.length < 5 && sum + price <= total) {
+        chosen.push(pick);
+        sum += price;
+      }
+    });
+    return chosen;
+  }
+
   function showProducts() {
-    const picks = findProducts()
-      .filter((pick) => {
-        const product = getProductById(pick.id);
-        return product && product.stock > 0 && product.price <= budget;
-      })
-      .slice(0, 3);
+    const list = cleanList(findProducts());
+    const picks = setTotal ? buildSet(list, setTotal) : list.filter((pick) => getProductById(pick.id).price <= budget).slice(0, 3);
 
     if (picks.length === 0) {
-      botSay("I couldn't find anything in that budget. Want to try a bigger one?", () => {
+      const why = list.length === 0 ? "You already have everything I'd suggest here in your cart!" : "I couldn't find anything in that budget.";
+      botSay(`${why} Want to try something else?`, () => {
         showChips([
           { label: "Any budget", onPick: () => chooseBudget(Infinity) },
           { label: "Something else", onPick: askAgain },
@@ -350,11 +455,26 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const cards = picks.map((pick) => productRowHTML(getProductById(pick.id), pick.reason)).join("");
-    botSay(`Here ${picks.length > 1 ? "are my top picks" : "is my top pick"}:<div class="chat-products">${cards}</div>`, () => {
+    const intro = setTotal
+      ? `Here is a set within ${formatPrice(setTotal)}:`
+      : `Here ${picks.length > 1 ? "are my top picks" : "is my top pick"}:`;
+    showPicks(intro, picks);
+  }
+
+  // Product rows + "Add all" + the next buttons
+  function showPicks(intro, picks) {
+    const rows = picks.map((pick) => productRowHTML(getProductById(pick.id), pick.reason)).join("");
+    const total = picks.reduce((sum, pick) => sum + getProductById(pick.id).price, 0);
+    const addAll = picks.length > 1
+      ? `<button class="chat-add-all" type="button">Add all ${picks.length} · ${formatPrice(total)}</button>`
+      : "";
+
+    botSay(`${intro}<div class="chat-products">${rows}</div>${addAll}`, () => {
       enableAddButtons();
       const options = [{ label: "Something else", onPick: askAgain }];
-      if (budget > 500) options.push({ label: "Show cheaper", onPick: () => chooseBudget(budget === Infinity ? 1500 : 500) });
+      if (!setTotal && budget > 500) options.push({ label: "Show cheaper", onPick: () => chooseBudget(budget === Infinity ? 1500 : 500) });
+      options.push({ label: "What did I forget?", onPick: checkMissing });
+      if (pageProduct) options.push({ label: "Key features", onPick: showFeatures });
       options.push({ label: "Go to cart", onPick: () => (window.location.href = "cart.html") });
       showChips(options);
     });
@@ -374,21 +494,110 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>`;
   }
 
+  // Turn a + button into a green tick
+  function markAdded(button) {
+    button.classList.add("added");
+    button.innerHTML = chatIcon("check");
+  }
+
   function enableAddButtons() {
+    // + button of one product
     body.querySelectorAll(".chat-add:not(.ready)").forEach((button) => {
       button.classList.add("ready"); // so the click is not added twice
       button.addEventListener("click", () => {
         if (button.classList.contains("added")) return;
         addToCart(button.dataset.id); // common.js: saves the cart and shows a toast
         updateCartBadge();
+        markAdded(button);
+        saveChat();
+      });
+    });
+
+    // "Add all": every product of the same message that is not added yet
+    body.querySelectorAll(".chat-add-all:not(.ready)").forEach((button) => {
+      button.classList.add("ready");
+      button.addEventListener("click", () => {
+        const buttons = button.parentElement.querySelectorAll(".chat-add:not(.added)");
+        if (buttons.length === 0) return;
+        buttons.forEach((plus) => {
+          addToCart(plus.dataset.id);
+          markAdded(plus);
+        });
+        updateCartBadge();
+        showToast(`${buttons.length} item${buttons.length > 1 ? "s" : ""} added to cart`);
         button.classList.add("added");
-        button.innerHTML = chatIcon("check");
+        button.textContent = "All added to cart";
+        saveChat();
       });
     });
   }
 
   function askAgain() {
     botSay("What else do you need?", askNeed);
+  }
+
+  // ---------- "What did I forget?" ----------
+  // Compares the cart with the trip's gear (or with the essentials)
+  function checkMissing() {
+    const trip = getTrip();
+    const candidates = trip
+      ? tripPicks()
+      : ESSENTIALS.map((id) => ({ id: id, reason: "Most travellers pack it" }));
+    const missing = cleanList(candidates).slice(0, 3);
+    setTotal = null; // the next buttons are for single items again
+
+    if (missing.length === 0) {
+      botSay("Your cart looks complete. Have a great trip!", askNeed);
+      return;
+    }
+    const where = trip ? ` for ${trip.city}` : "";
+    const intro = getCart().length === 0
+      ? `Your cart is empty. I'd start with these${where}:`
+      : `You don't have these yet${where}:`;
+    showPicks(intro, missing);
+  }
+
+  // ---------- Product page: what goes with it, questions ----------
+  function productChips() {
+    showChips([
+      { label: "What goes with it?", onPick: showPairs },
+      { label: "Key features", onPick: showFeatures },
+      { label: "Something else", onPick: askAgain },
+    ]);
+  }
+
+  // Products of the same need (or category) go well together
+  function showPairs() {
+    const group = Object.keys(NEEDS).find((key) => NEEDS[key].ids.includes(pageProduct.id));
+    const ids = group
+      ? NEEDS[group].ids
+      : PRODUCTS.filter((product) => product.category === pageProduct.category).map((product) => product.id);
+    const pairs = cleanList(ids.filter((id) => id !== pageProduct.id).map((id) => ({ id: id, reason: "Goes well with it" }))).slice(0, 3);
+    setTotal = null;
+
+    if (pairs.length === 0) {
+      botSay("You already have the things that go with it in your cart.", productChips);
+      return;
+    }
+    showPicks(`Travellers often take these with the ${pageProduct.name}:`, pairs);
+  }
+
+  function showFeatures() {
+    const items = pageProduct.features.map((feature) => `<li>${feature}</li>`).join("");
+    botSay(`<ul class="chat-list">${items}</ul>Ask me about it, e.g. <em>"how much does it weigh?"</em>`, productChips);
+  }
+
+  // Finds the features that contain a word of the question
+  function answerAboutProduct(text) {
+    const skip = ["does", "this", "have", "with", "what", "will", "from", "much", "need", "under", "there", "about", "it's"];
+    const words = text.split(/[^a-z0-9]+/).filter((word) => word.length >= 4 && !skip.includes(word));
+    // "weigh" also finds "Weight": we compare the first 5 letters
+    const found = pageProduct.features.filter((feature) =>
+      words.some((word) => feature.toLowerCase().includes(word.slice(0, 5)))
+    );
+    if (found.length === 0) return false;
+    botSay(`From the product details: <strong>${found.join(" · ")}</strong>`, productChips);
+    return true;
   }
 
   // ---------- Typed messages ----------
@@ -412,12 +621,38 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 2. A number in the message is the budget, e.g. "under 500"
-    const number = text.match(/\d+/);
-    if (number) budget = Number(number[0]);
+    // 2. "What did I forget?"
+    if (["forgot", "forget", "missing", "unuttum", "eksik"].some((word) => text.includes(word))) {
+      checkMissing();
+      return;
+    }
 
-    // 3. Find the need whose words appear in the message
-    const key = Object.keys(NEEDS).find((name) => NEEDS[name].words.some((word) => text.includes(word)));
+    // 3. On a product page: what goes with it, or a question about it
+    if (pageProduct) {
+      if (["goes with", "together", "pair", "with it"].some((word) => text.includes(word))) {
+        showPairs();
+        return;
+      }
+      if (answerAboutProduct(text)) return;
+    }
+
+    // 4. A number is the budget: "set / total / I have 1000" = the whole set, otherwise one item
+    const number = text.match(/\d+/);
+    if (number) {
+      const isTotal = ["set", "total", "have", "toplam", "kit"].some((word) => text.includes(word));
+      if (isTotal) {
+        setTotal = Number(number[0]);
+        budget = Infinity;
+      } else {
+        budget = Number(number[0]);
+        setTotal = null;
+      }
+    }
+
+    // 5. Find the need whose words appear in the message
+    let key = Object.keys(NEEDS).find((name) => NEEDS[name].words.some((word) => text.includes(word)));
+    // "I have 1000 for my trip": no need word, but there is a planned trip
+    if (!key && number && getTrip()) key = "trip";
     if (key) {
       need = key;
       if (number) showProducts(); // budget is known: show the products now
@@ -425,7 +660,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 4. Nothing matched: offer the buttons again
-    botSay("Sorry, I didn't get that. Try words like <em>rain</em>, <em>charger</em> or <em>beach</em>, or pick one:", askNeed);
+    // 6. Nothing matched: offer the buttons again
+    botSay("Sorry, I didn't get that. Try <em>rain</em>, <em>charger</em>, <em>beach</em> or <em>I have 1000 for my trip</em>:", askNeed);
   }
+
+  // Continue the conversation of the previous page (if there is one)
+  restoreChat();
 });

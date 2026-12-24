@@ -109,6 +109,7 @@ body.dark .chat-panel {
 }
 
 .chat-close {
+  flex-shrink: 0;
   width: 30px;
   height: 30px;
   border: none;
@@ -287,6 +288,36 @@ body.dark .chat-panel {
 
 .chat-add.added {
   background: #34c759; /* green tick after adding */
+}
+
+/* "Add all" under the products */
+.chat-add-all {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 980px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-add-all.added {
+  background: #34c759;
+  cursor: default;
+}
+
+/* Feature list on product pages */
+.chat-list {
+  margin: 0 0 6px;
+  padding-left: 18px;
+}
+
+.chat-list li {
+  margin-bottom: 2px;
 }
 
 /* ---------- Typing area ---------- */
