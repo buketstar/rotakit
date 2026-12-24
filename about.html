@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | RotaKit</title>
-  <link rel="stylesheet" href="css/style.css?v=20261224u">
-  <link rel="stylesheet" href="css/apple.css?v=20261224u">
+  <link rel="stylesheet" href="css/style.css?v=20261224v">
+  <link rel="stylesheet" href="css/apple.css?v=20261224v">
 </head>
 <body>
 
@@ -36,23 +36,25 @@
     </section>
 
     <section class="section">
-      <div class="container">
-        <!-- Showcase: blurred photo in the background, our story on top of it,
-             the same photo sharp on the right (filled by about-slides.js) -->
-        <div class="about-showcase">
-          <div class="about-blur" id="about-blur" aria-hidden="true"></div>
-          <div class="about-glass">
-          <div class="about-story">
-            <h2>Packing should not be stressful</h2>
-            <p>Every traveller asks the same questions before a trip: Will it rain? Do I need an
-              adapter? How much is the local money worth? RotaKit answers these questions with live
-              data and turns the answers into a packing list.</p>
-            <p>Our Trip Planner checks the weather forecast, the exchange rate, the plug type and the
-              public holidays of your destination. Every product we suggest comes with a clear reason,
-              so you only buy what you really need.</p>
-          </div>
+      <!-- Our story: a centred heading and two short paragraphs -->
+      <div class="container about-lead">
+          <h2>Packing should not be stressful</h2>
+          <p>Every traveller asks the same questions before a trip: Will it rain? Do I need an
+            adapter? How much is the local money worth? RotaKit answers these questions with live
+            data and turns the answers into a packing list.</p>
+          <p>Our Trip Planner checks the weather forecast, the exchange rate, the plug type and the
+            public holidays of your destination. Every product we suggest comes with a clear reason,
+            so you only buy what you really need.</p>
+      </div>
 
-          <div class="about-points">
+      <!-- Photo strip: travel photos slide slowly to the left (filled by about-slides.js) -->
+      <div class="about-strip" aria-hidden="true">
+        <div class="about-strip-track" id="about-strip"></div>
+      </div>
+
+      <!-- What makes us different on the left, contact form on the right -->
+      <div class="container about-bottom">
+        <div class="about-points">
             <h3>What makes us different</h3>
             <ul>
               <li>
@@ -69,9 +71,6 @@
               </li>
             </ul>
           </div>
-          </div>
-          <div class="about-photo" id="about-photo" aria-hidden="true"></div>
-        </div>
 
         <!-- ===== Contact form (with validation) ===== -->
         <div class="contact-box about-contact" id="contact">
@@ -147,11 +146,11 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261224u"></script>
-  <script src="js/common.js?v=20261224u"></script>
-  <script src="js/icons.js?v=20261224u"></script>
-  <script src="js/validation.js?v=20261224u"></script>
-  <script src="js/about-slides.js?v=20261224u"></script>
-  <script src="js/contact.js?v=20261224u"></script>
+  <script src="js/products.js?v=20261224v"></script>
+  <script src="js/common.js?v=20261224v"></script>
+  <script src="js/icons.js?v=20261224v"></script>
+  <script src="js/validation.js?v=20261224v"></script>
+  <script src="js/about-slides.js?v=20261224v"></script>
+  <script src="js/contact.js?v=20261224v"></script>
 </body>
 </html>
