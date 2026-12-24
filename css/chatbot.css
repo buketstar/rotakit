@@ -1,0 +1,347 @@
+/* =========================================================
+   Packing assistant (chatbot) – js/chatbot.js
+   Same look as the rest of the site: frosted glass, round
+   corners, blue accent. Uses the colour variables of apple.css
+   ========================================================= */
+
+/* ---------- Round button in the corner ---------- */
+.chat-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 980px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 113, 227, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.chat-launcher:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 113, 227, 0.45);
+}
+
+.chat-launcher .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.chat-launcher.hidden {
+  display: none;
+}
+
+/* ---------- Chat window ---------- */
+.chat-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 150;
+  width: 370px;
+  height: min(560px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  /* closed: invisible and a little lower */
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+body.dark .chat-panel {
+  background: rgba(29, 29, 31, 0.88);
+}
+
+.chat-panel.open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-head div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.chat-head strong {
+  font-size: 0.95rem;
+}
+
+.chat-head small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #fff;
+}
+
+.chat-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* ---------- Messages ---------- */
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 9px 13px;
+  border-radius: 18px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  animation: chat-in 0.25s ease-out;
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+  background: var(--surface-2);
+  color: var(--text);
+  border-bottom-left-radius: 6px;
+}
+
+.chat-msg.bot > a {
+  color: var(--primary);
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Three dots while the bot is "typing" */
+.chat-msg.typing {
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.chat-msg.typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: chat-dot 1s infinite;
+}
+
+.chat-msg.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.chat-msg.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes chat-dot {
+  50% {
+    opacity: 0.3;
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------- Answer buttons ---------- */
+.chat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.chat-chips button {
+  padding: 7px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 980px;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.chat-chips button:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Suggested products ---------- */
+.chat-products {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chat-product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.chat-product .product-image.chat-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  font-size: 1.4rem;
+}
+
+.chat-product-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.chat-product-info a {
+  color: var(--text);
+}
+
+.chat-product-info strong {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.chat-product-info small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.chat-product-info span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.chat-add {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.chat-add.added {
+  background: #34c759; /* green tick after adding */
+}
+
+/* "Add all" under the products */
+.chat-add-all {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 980px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-add-all.added {
+  background: #34c759;
+  cursor: default;
+}
+
+/* Feature list on product pages */
+.chat-list {
+  margin: 0 0 6px;
+  padding-left: 18px;
+}
+
+.chat-list li {
+  margin-bottom: 2px;
+}
+
+/* The "added to cart" message appears above the chat, not under it */
+body.chat-open .toast {
+  bottom: auto;
+  top: 70px;
+}
+
+/* ---------- Phones: the chat fills the screen width ---------- */
+@media (max-width: 600px) {
+  .chat-launcher {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .chat-launcher span {
+    display: none; /* only the icon */
+  }
+
+  .chat-panel {
+    right: 8px;
+    left: 8px;
+    bottom: 8px;
+    width: auto;
+    height: calc(100vh - 80px);
+  }
+}

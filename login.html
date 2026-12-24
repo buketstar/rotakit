@@ -7,7 +7,7 @@
        version.txt is never cached; if it names a newer version than this page,
        the page reloads once. (Change both with the same ?v= value.) -->
   <script>
-    const PAGE_VERSION = "v=20261225k";
+    const PAGE_VERSION = "v=20261225l";
     fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
       .then((response) => response.text())
       .then((latest) => {
@@ -21,8 +21,8 @@
       .catch(() => {});
   </script>
   <title>Login | Valiz</title>
-  <link rel="stylesheet" href="css/style.css?v=20261225k">
-  <link rel="stylesheet" href="css/apple.css?v=20261225k">
+  <link rel="stylesheet" href="css/style.css?v=20261225l">
+  <link rel="stylesheet" href="css/apple.css?v=20261225l">
 </head>
 <body>
 
@@ -111,6 +111,10 @@
             </svg>
             Continue with Google
           </button>
+
+          <!-- Guest: shop and plan trips without an account (auth.js) -->
+          <button class="btn btn-outline btn-block guest-btn" id="guest-btn" type="button">Continue as guest</button>
+          <p class="guest-note">No account needed to shop and plan trips. Reviews and community stories need an account.</p>
         </div>
 
       </div>
@@ -150,13 +154,13 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261225k"></script>
-  <script src="js/icons.js?v=20261225k"></script>
-  <script src="js/common.js?v=20261225k"></script>
-  <script src="js/validation.js?v=20261225k"></script>
-  <script src="js/auth.js?v=20261225k"></script>
+  <script src="js/products.js?v=20261225l"></script>
+  <script src="js/icons.js?v=20261225l"></script>
+  <script src="js/common.js?v=20261225l"></script>
+  <script src="js/validation.js?v=20261225l"></script>
+  <script src="js/auth.js?v=20261225l"></script>
   <!-- type="module" lets us import Firebase from its CDN; async: the page does not wait for it -->
-  <script type="module" async src="js/firebase-auth.js?v=20261225k"></script>
-  <script type="module" async src="js/ratings.js?v=20261225k"></script>
+  <script type="module" async src="js/firebase-auth.js?v=20261225l"></script>
+  <script type="module" async src="js/ratings.js?v=20261225l"></script>
 </body>
 </html>

@@ -2702,6 +2702,56 @@ body.dark .product-category {
   vertical-align: -1px;
 }
 
+/* Home hero form: frosted glass like the Trip Planner form.
+   Only on wide screens: on phones the form sits under the photo */
+@media (min-width: 901px) {
+  .hero-form-wrap .hero-card {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-card h3,
+  .hero-label,
+  .hero-note {
+    color: #fff;
+  }
+
+  .hero-note {
+    opacity: 0.85;
+  }
+
+  /* Inputs stay almost solid, so what you type is easy to read */
+  .hero-card .form-control {
+    background: rgba(255, 255, 255, 0.92);
+    color: #1d1d1f;
+  }
+
+  body.dark .hero-card .form-control {
+    background: rgba(28, 28, 30, 0.85);
+    color: #f5f5f7;
+  }
+
+  .hero-card .greeting {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+}
+
+/* "Continue as guest" under the Google button (login page) */
+.guest-btn {
+  margin-top: 10px;
+}
+
+.guest-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+
 /* Log out button next to the user's name in the header */
 .nav-logout {
   display: grid;

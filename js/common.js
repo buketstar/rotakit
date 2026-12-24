@@ -14,6 +14,7 @@ const KEYS = {
   wishlist: "rk_wishlist",
   theme: "rk_theme",
   lastTrip: "rk_lastTrip",
+  lastWeather: "rk_lastWeather", // forecast of the last trip (chatbot.js)
   trips: "rk_trips", // profile: my trips and stories (trips-data.js)
   orders: "rk_orders",
   profiles: "rk_profiles",
@@ -89,6 +90,23 @@ function getCartCount() {
 
 function getCurrentUser() {
   return loadData(KEYS.currentUser, null);
+}
+
+// The last planned trip (saved by trip.js), used by the home page and the chatbot.
+// A logged-in user may have deleted it in the profile: then we forget it.
+function getLastTrip() {
+  const last = loadData(KEYS.lastTrip, null);
+  const user = getCurrentUser();
+  if (!last || !user) return last;
+
+  const stillThere = loadData(KEYS.trips, []).some(
+    (trip) => trip.owner === user.email && trip.city === last.city && trip.startDate === last.startDate
+  );
+  if (stillThere) return last;
+
+  localStorage.removeItem(KEYS.lastTrip);
+  localStorage.removeItem(KEYS.lastWeather);
+  return null;
 }
 
 function logout() {
