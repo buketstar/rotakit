@@ -7,7 +7,7 @@
        version.txt is never cached; if it names a newer version than this page,
        the page reloads once. (Change both with the same ?v= value.) -->
   <script>
-    const PAGE_VERSION = "v=20261225p";
+    const PAGE_VERSION = "v=20261225q";
     fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
       .then((response) => response.text())
       .then((latest) => {
@@ -21,8 +21,8 @@
       .catch(() => {});
   </script>
   <title>Community | Valiz</title>
-  <link rel="stylesheet" href="css/style.css?v=20261225p">
-  <link rel="stylesheet" href="css/profile.css?v=20261225p">
+  <link rel="stylesheet" href="css/style.css?v=20261225q">
+  <link rel="stylesheet" href="css/profile.css?v=20261225q">
 </head>
 <body>
 
@@ -159,11 +159,11 @@
     </div>
   </footer>
 
-  <script src="js/products.js?v=20261225p"></script>
-  <script src="js/icons.js?v=20261225p"></script>
-  <script src="js/common.js?v=20261225p"></script>
-  <script src="js/trips-data.js?v=20261225p"></script>
+  <script src="js/products.js?v=20261225q"></script>
+  <script src="js/icons.js?v=20261225q"></script>
+  <script src="js/common.js?v=20261225q"></script>
+  <script src="js/trips-data.js?v=20261225q"></script>
   <!-- type="module": community.js reads the stories from Firestore -->
-  <script type="module" src="js/community.js?v=20261225p"></script>
+  <script type="module" src="js/community.js?v=20261225q"></script>
 </body>
 </html>

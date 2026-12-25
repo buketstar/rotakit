@@ -31,6 +31,35 @@
   box-shadow: 0 14px 34px rgba(0, 113, 227, 0.45);
 }
 
+/* Small round button: only the icon. The text slides out on hover
+   (or keyboard focus), so it does not cover the page */
+.chat-launcher {
+  gap: 0;
+  padding: 12px;
+  transition: transform 0.2s, box-shadow 0.2s, padding 0.3s;
+}
+
+.chat-launcher span {
+  max-width: 0;
+  overflow: hidden;
+  line-height: 20px; /* same as the icon, so the button is a circle */
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.3s, opacity 0.2s, margin 0.3s;
+}
+
+.chat-launcher:hover,
+.chat-launcher:focus-visible {
+  padding: 12px 18px;
+}
+
+.chat-launcher:hover span,
+.chat-launcher:focus-visible span {
+  max-width: 160px;
+  margin-left: 8px;
+  opacity: 1;
+}
+
 .chat-launcher .icon {
   width: 20px;
   height: 20px;
@@ -342,7 +371,7 @@ body.chat-open .toast {
   }
 
   .chat-launcher span {
-    display: none; /* only the icon */
+    display: none; /* phones: always only the icon */
   }
 
   body:has(.pack-footer) .chat-launcher {
