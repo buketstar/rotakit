@@ -40,6 +40,12 @@
   display: none;
 }
 
+/* Trip Planner: the sticky "Add selected to cart" bar sits at the
+   bottom, so the button moves up above it instead of covering it */
+body:has(.pack-footer) .chat-launcher {
+  bottom: 110px;
+}
+
 /* ---------- Chat window ---------- */
 .chat-panel {
   position: fixed;
@@ -337,6 +343,10 @@ body.chat-open .toast {
 
   .chat-launcher span {
     display: none; /* only the icon */
+  }
+
+  body:has(.pack-footer) .chat-launcher {
+    bottom: 150px; /* the bar is taller on phones */
   }
 
   .chat-panel {
